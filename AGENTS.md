@@ -360,7 +360,8 @@ Homepage carousel covers live in `public/home-albums` as compact WebP assets. Do
 - Review pages and assets use `X-Robots-Tag: noindex, nofollow, noarchive`, no referrer and no store headers. This is link based access, not authentication. Anyone holding the URL can open or share it.
 - The repository remote is public. Keep client review directories ignored and never push their files or unique URLs to that remote. Deploy local review assets directly to the linked Vercel project.
 - Review navigation always returns to the three directions. The optional Modern Day website link opens in a separate tab.
-- To retire this review, delete its entire directory and redeploy. Keep the generic `/review` headers and unavailable page so retired links return 404 rather than the homepage. Previously saved copies cannot be revoked.
+- The readable review entrance is `/90-north-logo-directions/`, served from the ignored `public/90-north-logo-directions` directory with noindex and no store headers. Its reading views use the original review assets. `modernday.in` currently forwards only its root to the canonical domain; its path forwarding needs registrar configuration.
+- To retire this review, delete its entire directory and the readable entrance directory, then redeploy. Keep the generic `/review` headers and unavailable page so retired links return 404 rather than the homepage. Previously saved copies cannot be revoked.
 - The shared work header includes a small Back row (`src/work-back.jsx`, `src/work-back.css`) for work indexes and case studies. Return through browser history when arriving from this site; direct visits fall back to the relevant practice or the homepage entrance anchor.
 
 ### 6.1 Work index

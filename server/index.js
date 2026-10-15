@@ -1,8 +1,8 @@
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
-    if (url.pathname === '/review' || url.pathname.startsWith('/review/')) {
-      if (/^\/review\/[a-f0-9]{32}$/.test(url.pathname)) {
+    if (url.pathname === '/review' || url.pathname.startsWith('/review/') || /^\/90-north-logo-directions(?:\/|$)/.test(url.pathname)) {
+      if (/^\/review\/[a-f0-9]{32}$/.test(url.pathname) || url.pathname === '/90-north-logo-directions') {
         return new Response(null, {status: 308, headers: {
           Location: url.pathname + '/' + url.search,
           'X-Robots-Tag': 'noindex, nofollow, noarchive',
@@ -11,7 +11,7 @@ export default {
         }});
       }
       const assetUrl = new URL(request.url);
-      if (/^\/review\/[a-f0-9]{32}\/?$/.test(assetUrl.pathname)) {
+      if (/^\/review\/[a-f0-9]{32}\/?$/.test(assetUrl.pathname) || assetUrl.pathname === '/90-north-logo-directions/') {
         assetUrl.pathname = assetUrl.pathname.replace(/\/$/, '') + '/index.html';
       }
       let response = await env.ASSETS.fetch(new Request(assetUrl, request));

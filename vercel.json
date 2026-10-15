@@ -2,6 +2,27 @@
   "framework": "vite",
   "routes": [
     {
+      "src": "/90-north-logo-directions(?:/.*)?",
+      "headers": {
+        "X-Robots-Tag": "noindex, nofollow, noarchive",
+        "Referrer-Policy": "no-referrer",
+        "Cache-Control": "private, no-store"
+      },
+      "continue": true
+    },
+    {
+      "src": "/90-north-logo-directions",
+      "headers": {
+        "Location": "/90-north-logo-directions/"
+      },
+      "status": 308
+    },
+    {
+      "src": "/90-north-logo-directions/",
+      "dest": "/90-north-logo-directions/index.html",
+      "check": true
+    },
+    {
       "src": "/review(?:/.*)?",
       "headers": {
         "X-Robots-Tag": "noindex, nofollow, noarchive",
@@ -24,6 +45,11 @@
     },
     {
       "handle": "filesystem"
+    },
+    {
+      "src": "/90-north-logo-directions(?:/.*)?",
+      "dest": "/review-unavailable.html",
+      "status": 404
     },
     {
       "src": "/review(?:/.*)?",
