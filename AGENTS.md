@@ -353,6 +353,16 @@ Homepage carousel covers live in `public/home-albums` as compact WebP assets. Do
 
 ## 6. Work and case study rules
 
+### Temporary client presentations (16 October 2026)
+
+- Ninety North has an unlisted client review in a randomly named directory under `public/review`. This is a temporary presentation of three proposals, separate from the existing public Ninety North case study.
+- Serve the standalone introduction, three reading views, page previews and original supplied PDFs from this directory. Keep the review URL out of the public application bundle, navigation, portfolio and sitemap.
+- Review pages and assets use `X-Robots-Tag: noindex, nofollow, noarchive`, no referrer and no store headers. This is link based access, not authentication. Anyone holding the URL can open or share it.
+- The repository remote is public. Keep client review directories ignored and never push their files or unique URLs to that remote. Deploy local review assets directly to the linked Vercel project.
+- Review navigation always returns to the three directions. The optional Modern Day website link opens in a separate tab.
+- To retire this review, delete its entire directory and redeploy. Keep the generic `/review` headers and unavailable page so retired links return 404 rather than the homepage. Previously saved copies cannot be revoked.
+- The shared work header includes a small Back row (`src/work-back.jsx`, `src/work-back.css`) for work indexes and case studies. Return through browser history when arriving from this site; direct visits fall back to the relevant practice or the homepage entrance anchor.
+
 ### 6.1 Work index
 
 The `/work` index is typography led and intentionally has no project images. Images appear only after entering a case study.

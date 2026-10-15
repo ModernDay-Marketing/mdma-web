@@ -6,6 +6,7 @@ import { publicAssetUrl, useCaseStudy, usePublishedProjectSlugs } from './supaba
 import projectCatalog from './project-catalog.json';
 import { applyProjectCopy } from './project-copy';
 import './styles.css';
+import WorkBack from './work-back';
 
 gsap.registerPlugin(ScrollTrigger);
 const Studio = React.lazy(() => import('./cms'));
@@ -50,6 +51,7 @@ function Header() {
           <a className="nav-cta" href="/contact" onClick={() => setOpen(false)}>Start a conversation <Arrow /></a>
         </nav>
       </header>
+      <WorkBack path={path} wing={activeWing} />
       {activeWing && (
         <a className={`wing-switch-tab wing-switch-${oppositeWing.toLowerCase()}${path === '/work/sleeping-tiger' ? ' wing-switch-sleeping-tiger' : ''}`} href={`/work/${oppositeWing.toLowerCase()}`}>
           <span>Switch to {oppositeWing}</span><i>↔</i>

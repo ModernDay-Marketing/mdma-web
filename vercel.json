@@ -1,8 +1,42 @@
 {
   "framework": "vite",
   "routes": [
-    { "handle": "filesystem" },
-    { "src": "/images/(.*)", "dest": "https://pshfjfewkbbgybevofio.supabase.co/storage/v1/object/public/site-media/images/$1" },
-    { "src": "/.*", "dest": "/index.html" }
+    {
+      "src": "/review(?:/.*)?",
+      "headers": {
+        "X-Robots-Tag": "noindex, nofollow, noarchive",
+        "Referrer-Policy": "no-referrer",
+        "Cache-Control": "private, no-store"
+      },
+      "continue": true
+    },
+    {
+      "src": "/review/([a-f0-9]{32})",
+      "headers": {
+        "Location": "/review/$1/"
+      },
+      "status": 308
+    },
+    {
+      "src": "/review/([a-f0-9]{32})/?",
+      "dest": "/review/$1/index.html",
+      "check": true
+    },
+    {
+      "handle": "filesystem"
+    },
+    {
+      "src": "/review(?:/.*)?",
+      "dest": "/review-unavailable.html",
+      "status": 404
+    },
+    {
+      "src": "/images/(.*)",
+      "dest": "https://pshfjfewkbbgybevofio.supabase.co/storage/v1/object/public/site-media/images/$1"
+    },
+    {
+      "src": "/.*",
+      "dest": "/index.html"
+    }
   ]
 }
