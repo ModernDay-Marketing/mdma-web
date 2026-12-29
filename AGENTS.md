@@ -639,6 +639,18 @@ Use the `dcr-` selector prefix within `.decorama-case`; the earlier `dc-` prefix
 
 Decorama is published on the canonical domain and the equivalent Vercel route. The release preserves the previous homepage HTML and existing exhibition files, adds the two work index entrances and sitemap entry, and serves all fifty four selected media assets locally. Live media responses and film range playback were verified. The primary source commit is `ec6c6b3ae8122b6efb898bba72b0f39cc8b9f71e`. The secondary Sites publication also succeeded, from source commit `1977ff632242e590ff2614cf9c550e96375bbef0`, while retaining its existing homepage and access settings.
 
+## 7N. Vilasa global furniture curation
+
+Vilasa has a custom Digital exhibition at `/work/vilasa-social`, implemented in `src/vilasa-case.jsx`, `src/vilasa-data.js` and its scoped stylesheet. Dharma supplied the Vilasa Drive archive and confirmed that Modern Day handles social media for the global furniture curator. The founder is Manasa Vadepally, identified in the supplied introduction film. The central line is “A world through her eye.”
+
+The story connects the pieces, the perspective and the person behind them. Lead with the strongest artistic creatives: Meet the masterpiece, The Aurelia and The Ripple Table. Follow with Manasa’s introduction, lighting and material studies, global observation and conversations with makers, then practical curation judgment. Preserve the distinction between Modern Day’s social media creative work and the furniture being curated. Do not imply Modern Day designed or manufactured the furniture, established the Vilasa identity or achieved unverified audience or commercial results.
+
+The selected exhibition contains six complete creative series and twenty three frames: Meet the masterpiece (3), The Aurelia (3), The Ripple Table (4), Lights that look like art (5), Material language (4) and How a curator pairs (4). Preserve every supplied frame at its original 4:5 ratio and in authored order. The opening is a triptych on desktop and a swipeable sequence on mobile. A full frame viewer supports keyboard navigation, swipe, Escape and restored focus. Keep source references and unselected archive material outside public assets.
+
+Five complete source films cover Manasa’s introduction, Salone del Mobile in Milan, Curator meets creator in Foshan, different sourcing expertise and the art of curating a space. Preserve their original edits, portrait proportions, subtitles and audio. Load posters first and create players only on request. Starting another film or moving a player offscreen pauses it. The maker film uses its supplied designed cover. Founder stills should show clear, open eyed expressions. Web optimised media lives in `public/vilasa`; source downloads, curation and verification records remain in `output/vilasa-source`.
+
+Use the shared reading hierarchy, Manrope, DM Mono and existing studio colours. Local plum `#5c1734` is sampled from the supplied How a curator pairs artwork and stays scoped to this exhibition. The shared navigation remains sticky, with Back and the practice switch in a compact sticky row beneath it. Keep Digital work and the main work index image free. The isolated release builder is `.codex-build/vilasa-production/build-case.mjs`; production integration must reuse the current production files so the approved homepage, existing exhibitions and unrelated pending work remain intact.
+
 ## 8. Services architecture
 
 ### 8.1 Overview routes

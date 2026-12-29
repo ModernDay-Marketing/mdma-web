@@ -10,6 +10,7 @@ import WorkBack from './work-back';
 import EvolveLaunch from './evolve-launch';
 
 import DecoramaCase, { DecoramaHeader } from './decorama-case';
+import VilasaCase from './vilasa-case';
 
 gsap.registerPlugin(ScrollTrigger);
 const Studio = React.lazy(() => import('./cms'));
@@ -37,7 +38,7 @@ function Header() {
   const path = window.location.pathname;
   const lightHeader = path === '/about' || path.startsWith('/about/');
   const designWork = ['/work/design', '/work/egg-break', '/work/social-battery', '/work/sleeping-tiger', '/work/eagle-stone', '/work/the-sanctuary', '/work/ghar-culture', '/work/design-commune', '/work/sasyaa'];
-  const digitalWork = ['/work/decorama-social', '/work/evolve', '/work/digital', '/work/dat-social', '/work/modcon-social', '/work/malle-social', '/work/helios-social', '/work/grey-rose-social', '/work/agartha-social'];
+  const digitalWork = ['/work/vilasa-social', '/work/decorama-social', '/work/evolve', '/work/digital', '/work/dat-social', '/work/modcon-social', '/work/malle-social', '/work/helios-social', '/work/grey-rose-social', '/work/agartha-social'];
   const activeWing = designWork.includes(path) ? 'Design' : digitalWork.includes(path) ? 'Digital' : null;
   const oppositeWing = activeWing === 'Design' ? 'Digital' : 'Design';
   return (
@@ -2100,8 +2101,8 @@ function NotFound() {
   );
 }
 
-const codedProjects = new Set(['decorama-social', 'evolve', 'egg-break', 'social-battery', 'sleeping-tiger', 'eagle-stone', 'the-sanctuary', 'ghar-culture', 'design-commune', 'dat-social', 'modcon-social', 'malle-social', 'helios-social', 'grey-rose-social', 'agartha-social', 'pandora', 'sasyaa', 'luma', 'millet', 'shriyasom', 'hera', 'sepal', 'briskev', 'vian-valley', 'restaurant-showcase', 'wilderness-retreat', 'orka']);
-const projectOrder = ['decorama-social', 'evolve', 'sleeping-tiger', 'egg-break', 'social-battery', 'design-commune', 'ghar-culture', 'pandora', 'eagle-stone', 'sasyaa', 'millet', 'dat-social', 'modcon-social', 'malle-social', 'helios-social', 'grey-rose-social', 'agartha-social', 'the-sanctuary'];
+const codedProjects = new Set(['vilasa-social', 'decorama-social', 'evolve', 'egg-break', 'social-battery', 'sleeping-tiger', 'eagle-stone', 'the-sanctuary', 'ghar-culture', 'design-commune', 'dat-social', 'modcon-social', 'malle-social', 'helios-social', 'grey-rose-social', 'agartha-social', 'pandora', 'sasyaa', 'luma', 'millet', 'shriyasom', 'hera', 'sepal', 'briskev', 'vian-valley', 'restaurant-showcase', 'wilderness-retreat', 'orka']);
+const projectOrder = ['vilasa-social', 'decorama-social', 'evolve', 'sleeping-tiger', 'egg-break', 'social-battery', 'design-commune', 'ghar-culture', 'pandora', 'eagle-stone', 'sasyaa', 'millet', 'dat-social', 'modcon-social', 'malle-social', 'helios-social', 'grey-rose-social', 'agartha-social', 'the-sanctuary'];
 const portfolioExcludedProjects = new Set(['luma']);
 const retiredProjectEntries = new Set(['egg-break-packing-designing', 'egg-break-logo', 'fmn', 'pinnaki', 'lazy-chair', 'grey-rose', 'vianproperties', 'spice-hub', 'taamara', 'f45', 'handcraftfoods', 'autumn-leaf', 'greenpark', 'one-cloud', 'ultron', 'shriyasom', 'hera', 'sepal', 'vian-valley', 'restaurant-showcase', 'wilderness-retreat', 'orka']);
 const eggBreakProject = {
@@ -2159,7 +2160,11 @@ const decoramaProject = {
   summary: 'Interior finishes told through considered rooms, material pairings, tactile details and product films.',
   sourceUrl: 'https://www.instagram.com/decorama_luxuryliving/'
 };
-const projects = [decoramaProject, evolveProject, sleepingTigerProject, eggBreakProject, socialBatteryProject, designCommuneProject, datProject, modconProject, malleProject, heliosProject, greyRoseSocialProject, agarthaProject, ...projectCatalog.filter(project => !retiredProjectEntries.has(project.slug)).map(applyProjectCopy)].map((project, index) => ({
+const vilasaProject = {
+  slug: 'vilasa-social', title: 'Vilasa', category: 'Social media and founder led content', wing: 'Digital',
+  summary: 'A global furniture curator brought into focus through artistic social creatives, founder led films and the thinking behind each selection.'
+};
+const projects = [vilasaProject, decoramaProject, evolveProject, sleepingTigerProject, eggBreakProject, socialBatteryProject, designCommuneProject, datProject, modconProject, malleProject, heliosProject, greyRoseSocialProject, agarthaProject, ...projectCatalog.filter(project => !retiredProjectEntries.has(project.slug)).map(applyProjectCopy)].map((project, index) => ({
   name: project.title === 'Sanctuary' ? 'The Sanctuary' : project.title,
   type: project.category,
   wing: project.wing,
@@ -2181,13 +2186,13 @@ function WorkPage({ fixedWing = null }) {
   const [filter, setFilter] = useState(fixedWing || 'All');
   const registry = usePublishedProjectSlugs();
   const registryIsComplete = registry.loaded && registry.slugs.length >= Math.floor(projects.length * .5);
-  const activeProjects = registryIsComplete ? projects.filter(project => registry.slugs.includes(project.slug) || ['decorama-social', 'evolve', 'design-commune', 'sleeping-tiger', 'egg-break', 'social-battery', 'ghar-culture', 'pandora', 'eagle-stone', 'sasyaa', 'millet', 'dat-social', 'modcon-social', 'grey-rose-social', 'malle-social', 'helios-social', 'agartha-social'].includes(project.slug)) : projects;
+  const activeProjects = registryIsComplete ? projects.filter(project => registry.slugs.includes(project.slug) || ['vilasa-social', 'decorama-social', 'evolve', 'design-commune', 'sleeping-tiger', 'egg-break', 'social-battery', 'ghar-culture', 'pandora', 'eagle-stone', 'sasyaa', 'millet', 'dat-social', 'modcon-social', 'grey-rose-social', 'malle-social', 'helios-social', 'agartha-social'].includes(project.slug)) : projects;
   const activeFilter = fixedWing || filter;
   const visibleProjects = (activeFilter === 'All' ? activeProjects : activeProjects.filter(project => project.wing === activeFilter))
     .filter(project => !portfolioExcludedProjects.has(project.slug));
   const isDesign = fixedWing === 'Design';
   const isDigital = fixedWing === 'Digital';
-  const digitalFeaturedOrder = ['decorama-social', 'evolve', 'dat-social', 'malle-social', 'helios-social'];
+  const digitalFeaturedOrder = ['vilasa-social', 'decorama-social', 'evolve', 'dat-social', 'malle-social', 'helios-social'];
   const designFeaturedOrder = ['sleeping-tiger', 'egg-break', 'social-battery', 'design-commune', 'ghar-culture', 'pandora'];
   const featured = isDigital
     ? digitalFeaturedOrder.map(slug => visibleProjects.find(project => project.slug === slug)).filter(Boolean)
@@ -2234,6 +2239,10 @@ function WorkPage({ fixedWing = null }) {
           <div className="featured-grid">
             {featured.map((project, index) => {
               const presentation = {
+                'vilasa-social': {
+                  title: <>Vilasa</>,
+                  note: 'A world through her eye. Artistic social creatives and founder led films reveal the pieces, perspective and person behind a global furniture curator.'
+                },
                 'decorama-social': {
                   title: <>Decorama</>,
                   note: 'A feeling for living. Interior finishes become a considered world through material pairings, tactile details and product films.'
@@ -4852,6 +4861,7 @@ function Router() {
   if (path === '/work') return <WorkPage />;
   if (path === '/work/design') return <WorkPage fixedWing="Design" />;
   if (path === '/work/digital') return <WorkPage fixedWing="Digital" />;
+  if (path === '/work/vilasa-social') return <VilasaCase Seo={Seo} PageFooter={PageFooter} />;
   if (path === '/work/decorama-social') return <DecoramaCase Header={DecoramaHeader} Seo={Seo} PageFooter={PageFooter} />;
   if (path === '/work/evolve') return <EvolveLaunch Header={Header} Seo={Seo} PageFooter={PageFooter} />;
   if (path === '/work/egg-break') return <EggBreakPage />;
