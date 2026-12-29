@@ -693,6 +693,8 @@ Local review copies must include the complete `public/social-battery` directory 
 
 The approved release is live at `https://moderndaymarketingagency.com/work/social-battery-social` and the equivalent Vercel route. Publication includes the reviewed homepage, About hierarchy and shared inline Back navigation. The production release retains the existing exhibition files, private pricing and client review routing. Live navigation, artwork loading, the nine film controls and the removal of both running low variants were verified. The application source is recorded in commit `4c43be249d0ac59c7db27f9c3d6b54b39771ba68`; production deployment `dpl_9zpCBhyPjNWMCkyANPJ1BFU1ATN9` is ready.
 
+The secondary Site publication also succeeded as version 61 from source commit `2d0e7619ddba7c0c63f61c86e939353044ee8094`, retaining its existing audience. Public project media on the secondary Site is served from the canonical website, preserving range requests without forwarding visitor cookies or authorisation headers.
+
 ## 8. Services architecture
 
 ### 8.1 Overview routes
