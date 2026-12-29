@@ -56,8 +56,8 @@
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://moderndaymarketingagency.com/work/the-sanctuary</loc>
-    <changefreq>yearly</changefreq>
+    <loc>https://moderndaymarketingagency.com/work/slaab</loc>
+    <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
@@ -101,6 +101,11 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://moderndaymarketingagency.com/work/ninety-north</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://moderndaymarketingagency.com/about</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -111,18 +116,15 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://moderndaymarketingagency.com/work/evolve</loc>
-    <changefreq>yearly</changefreq>
+    <loc>https://moderndaymarketingagency.com/careers</loc>
+    <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://moderndaymarketingagency.com/work/decorama-social</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://moderndaymarketingagency.com/work/sleeping-tiger-social</loc>
   </url>
-  <url>
-    <loc>https://moderndaymarketingagency.com/work/vilasa-social</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.8</priority>
-  </url>
+  <url><loc>https://moderndaymarketingagency.com/work/evolve</loc><changefreq>yearly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://moderndaymarketingagency.com/work/decorama-social</loc><changefreq>yearly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://moderndaymarketingagency.com/work/vilasa-social</loc><changefreq>yearly</changefreq><priority>0.8</priority></url>
+<url><loc>https://moderndaymarketingagency.com/work/social-battery-social</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
 </urlset>

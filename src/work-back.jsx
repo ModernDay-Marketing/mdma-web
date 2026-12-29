@@ -14,5 +14,5 @@ export default function WorkBack({ path, wing }) {
       }
     } catch { /* A direct visit uses the explicit fallback link. */ }
   };
-  return <div className="work-return-bar"><a href={fallback} onClick={goBack}><span aria-hidden="true">←</span> Back</a></div>;
+  return <div className="work-return"><a href={fallback} onClick={goBack}><span aria-hidden="true">←</span> Back</a></div>;
 }

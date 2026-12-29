@@ -279,6 +279,24 @@ Do not recreate the logo with live text. Use the supplied logo assets. Preserve 
 
 ## 5. Homepage specification
 
+### Approved website publication (29 December 2026)
+
+Dharma approved publishing the reviewed homepage, shared reading hierarchy, compact inline Back control and Social Battery public introduction on the primary website and existing secondary Site. This supersedes the local only status for the reviewed homepage. Preserve unrelated unfinished case studies and the already published Evolve, Decorama, Vilasa and Sleeping Tiger exhibitions. Social Battery uses the smiling That first sip face cover, nine original films, six campaign artworks and 28 selected cover concepts. Both running low variants remain excluded.
+
+### Reading hierarchy and restraint revision (29 December 2026)
+
+Dharma rejected the repeated decorative arrows, oversized empty gaps, forced line breaks and competing text sizes across the website. The mobile About page was the explicit example: a section title, oversized article headings, tiny numbered labels and differently coloured headings competed for attention. This revision supersedes the earlier instruction to append SVG arrows to text links.
+
+- Shared public page typography is defined in `src/site-hierarchy.css`, imported after the page styles in `src/main.jsx`. Use five roles: page title (48 to 104px), section title (32 to 64px), article heading (22 to 30px), body (16 to 18px), and utility information (12px). Use comfortable line heights and restrained tracking. Do not reintroduce a separate display scale in every section.
+- The homepage statement and the Design and Digital entrance names have deliberate role specific exceptions. Preserve “Business as unusual.”, “Choose an entrance.”, the two distinct practices, their plain scope descriptions, the supplied logo and the interactive brand artwork.
+- Allow narrative titles and sentences to wrap naturally. Do not insert manual line breaks to make ordinary copy feel designed. Authored artwork, addresses and purposeful graphic compositions may retain necessary line breaks.
+- Remove decorative arrows from text links and the repeated extra captions and rules around them. Functional controls such as play, carousel direction, disclosure, menu and browser return remain usable and recognisable.
+- Ordinary content sections use approximately 48 to 80px of vertical space. Do not impose full screen heights or empty card tracks on text chapters. Image and interactive stages retain the dimensions their content needs.
+- The homepage project entrances are a compact, image free list with project names, a quiet practice label and a factual description. Keep the links clear through type, hover and keyboard focus rather than a repeated arrow or outlined row.
+- The About independence chapter uses one section heading, a short introduction and three equal article headings with normal body copy. Keep its article headings the same size and colour. Founder details, two verified studio facts and native principle disclosures remain available.
+- Apply the shared hierarchy to the public studio pages and custom case study narration. Preserve the supplied project artwork, aspect ratios, identity palettes, source films and interactive controls. Studio administration and private pricing content retain their existing access model.
+
+
 ### 5.1 Purpose
 
 The homepage opens as a rotating exhibition of selected work. It should establish Modern Day through evidence, then ask the visitor to choose between Digital and Design below the opening viewport.
@@ -366,7 +384,7 @@ Homepage carousel covers live in `public/home-albums` as compact WebP assets. Do
 - Review navigation always returns to the three directions. The optional Modern Day website link opens in a separate tab.
 - The readable review entrance is `/90-north-logo-directions/`, served from the ignored `public/90-north-logo-directions` directory with noindex and no store headers. Its reading views use the original review assets. `modernday.in` currently forwards only its root to the canonical domain; its path forwarding needs registrar configuration.
 - To retire this review, delete its entire directory and the readable entrance directory, then redeploy. Keep the generic `/review` headers and unavailable page so retired links return 404 rather than the homepage. Previously saved copies cannot be revoked.
-- The shared work header includes a small Back row (`src/work-back.jsx`, `src/work-back.css`) for work indexes and case studies. Return through browser history when arriving from this site; direct visits fall back to the relevant practice or the homepage entrance anchor.
+- The shared work header includes an inline Back control (`src/work-back.jsx`, `src/work-back.css`) for work indexes and case studies. Dharma rejected a separate full width Back strip on 29 December 2026. Keep Back beside the logo in the existing navigation, with a 44px touch target and no extra row or divider. On work pages it takes the mobile About shortcut’s place; About remains available in Menu. Other pages keep the About shortcut. Return through browser history when arriving from this site; direct visits fall back to the relevant practice or the homepage entrance anchor.
 
 ### 6.1 Work index
 
@@ -652,6 +670,26 @@ Five complete source films cover Manasa’s introduction, Salone del Mobile in M
 Use the shared reading hierarchy, Manrope, DM Mono and existing studio colours. Local plum `#5c1734` is sampled from the supplied How a curator pairs artwork and stays scoped to this exhibition. The shared navigation remains sticky, with Back and the practice switch in a compact sticky row beneath it. Keep Digital work and the main work index image free. The isolated release builder is `.codex-build/vilasa-production/build-case.mjs`; production integration must reuse the current production files so the approved homepage, existing exhibitions and unrelated pending work remain intact.
 
 Published on the primary website on 29 December 2026 at `https://moderndaymarketingagency.com/work/vilasa-social`, with Vilasa leading Digital work and included in the main work index and sitemap. All five films are served as 720 by 1280 web copies with complete source durations and unchanged audio. The production addition reuses the existing live files, preserving the homepage and earlier exhibitions. Sites source pushes have a 64 MiB per push limit: transfer media in separate source commits when needed, then build and publish only the complete case study.
+
+## 7J. Social Battery public introduction case study memory
+
+Social Battery has separate Design and Digital exhibitions. `/work/social-battery` retains the identity and packaging story. `/work/social-battery-social` tells the ongoing public introduction through events, first encounters, event films and social content. Both pages link to each other. The Digital case study belongs in the Digital work index and published project registry fallback.
+
+Dharma clarified the launch sequence on 29 December 2026: first take the brand into public through events and social presence, then move into the wider product launch once production is complete. The central line is “First, the people.” State the current phase near the opening and preserve the distinction between existing public activity and a future wider product launch. Do not imply completed production, retail availability, a finished launch, verified commercial results or that every event was organised by Modern Day.
+
+The source material is Dharma’s supplied Social Battery Creatives Drive folder and `https://www.instagram.com/drink_socialbattery/`. Local web assets live in `public/social-battery/social`. Four complete source event films cover court encounters, Run’Rave in Hyderabad, a Bengaluru event and Bengaluru reactions. Preserve their portrait format, original edit and audio. Render posters first and create players only after a visitor chooses to play. Starting another film pauses the previous player.
+
+The full 29 cover family is supplied at `~/Desktop/Social-Battery-Instagram-Covers-Final`, with exact original post links in `Post-Cover-Map.csv`. Prepared assets live in `public/social-battery/social/covers`, and `src/social-battery-content.json` records dimensions, source links and collaboration credit. `scripts/prepare-social-battery-content.py` converts the supplied assets without cropping or changing their content. Preserve the original 9:16 and 4:5 artwork ratios. These are cover designs, including proposed replacements, so do not imply that all supplied designs have already been published on Instagram. Keep the Run’Rave account’s collaboration credited. Assets remain local and do not depend on expiring Instagram media URLs or embeds.
+
+Dharma’s latest cover refinement on 29 December 2026 supersedes the Game Energy opening. Use the supplied smiling “That first sip face” December cover at the top. Keep it as artwork; do not attach a different film to it. The four complete original event films follow with their matching designed covers. Game Energy’s large percentages belong on its event card, not in the hero. Do not repeat Catch the beat, keep the charge in the hero or galleries. The opening copy flows naturally with compact margins, no full screen minimum height, and no duplicate status strip.
+
+Show the wider work in distinct chapters: four event films, five existing campaign films (including the supplied coming soon motion study), six campaign artworks, then the remaining cover designs grouped around people, plans and product stories. Each of the 28 selected cover concepts appears once in the main story, using the supplied December smiling face version for the opening. The three cover groups contain 23 designs; the other five are the opening and four event posters. Campaign films live under the existing `/social-battery/films/` paths, with the local coming soon copy under `/social-battery/social/films/`. Preserve source edits, original audio and native film proportions. All players remain click to play and pause other players when started.
+
+Dharma removed the “Ever feel like your social battery is running low?” creative from the exhibition. Exclude both the original November carousel cover (`november-1.webp`) and its redesigned cover 08 (`08-running-low-carousel.webp`) from the galleries and preparation manifest. Do not restore either variant when refreshing the source archive.
+
+The artwork rails support native scrolling, swipe, keyboard navigation and visible Previous and Next controls. Selecting artwork opens a native dialog with the full uncropped design and its original Instagram post link when available. Escape closes it and restores focus. Keep the supplied concept artwork separate from claims about completed production, public availability or campaign performance.
+
+Local review copies must include the complete `public/social-battery` directory for both linked exhibitions. A preview containing only the new `social` and `logo` directories breaks the existing Design labels, campaign artwork and films. Verify actual image and video responses on both routes before returning a review link. A successful application build alone does not verify those assets.
 
 ## 8. Services architecture
 

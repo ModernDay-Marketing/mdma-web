@@ -6,10 +6,19 @@ import { publicAssetUrl, useCaseStudy, usePublishedProjectSlugs } from './supaba
 import projectCatalog from './project-catalog.json';
 import { applyProjectCopy } from './project-copy';
 import './styles.css';
-import WorkBack from './work-back';
-import EvolveLaunch from './evolve-launch';
 
-import DecoramaCase, { DecoramaHeader } from './decorama-case';
+
+import SocialBatterySocialCase from './social-battery-social';
+import BrandWorldHome from './brand-world-home';
+import SiteNavigation from './site-navigation';
+import Arrow from './arrow';
+import PricingPage from './pricing-page';
+import WorkBack from './work-back';
+import SleepingTigerSocial from './sleeping-tiger-social';
+import EvolveLaunch from './evolve-launch';
+import DecoramaCase from './decorama-case';
+import './site-hierarchy.css';
+
 import VilasaCase from './vilasa-case';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -23,7 +32,6 @@ const loadThree = () => {
   return threeModulePromise;
 };
 
-const Arrow = () => <span className="motion-arrow" aria-hidden="true">↗</span>;
 
 function Logo() {
   return (
@@ -34,28 +42,14 @@ function Logo() {
 }
 
 function Header() {
-  const [open, setOpen] = useState(false);
   const path = window.location.pathname;
-  const lightHeader = path === '/about' || path.startsWith('/about/');
-  const designWork = ['/work/design', '/work/egg-break', '/work/social-battery', '/work/sleeping-tiger', '/work/eagle-stone', '/work/the-sanctuary', '/work/ghar-culture', '/work/design-commune', '/work/sasyaa'];
-  const digitalWork = ['/work/vilasa-social', '/work/decorama-social', '/work/evolve', '/work/digital', '/work/dat-social', '/work/modcon-social', '/work/malle-social', '/work/helios-social', '/work/grey-rose-social', '/work/agartha-social'];
+  const designWork = ['/work/design', '/work/egg-break', '/work/social-battery', '/work/sleeping-tiger', '/work/eagle-stone', '/work/ghar-culture', '/work/design-commune', '/work/sasyaa'];
+  const digitalWork = ['/work/vilasa-social', '/work/digital', '/work/decorama-social', '/work/evolve', '/work/social-battery-social', '/work/sleeping-tiger-social', '/work/the-sanctuary', '/work/dat-social', '/work/modcon-social', '/work/malle-social', '/work/helios-social', '/work/grey-rose-social', '/work/agartha-social'];
   const activeWing = designWork.includes(path) ? 'Design' : digitalWork.includes(path) ? 'Digital' : null;
   const oppositeWing = activeWing === 'Design' ? 'Digital' : 'Design';
   return (
     <>
-      <header className={`site-header site-header-home${lightHeader ? ' site-header-light' : ''}`}>
-        <Logo />
-        <button className="menu-button" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="main-navigation" aria-label={open ? 'Close navigation' : 'Open navigation'}>
-          <span className="menu-mark" aria-hidden="true"><i /><i /></span>
-        </button>
-        <nav id="main-navigation" className={open ? 'nav open' : 'nav'} aria-label="Main navigation">
-          <a href="/#work-gate" onClick={() => setOpen(false)}>Work</a>
-          <a href="/services" onClick={() => setOpen(false)}>Services</a>
-          <a href="/about" onClick={() => setOpen(false)}>About</a>
-          <a className="nav-cta" href="/contact" onClick={() => setOpen(false)}>Start a conversation <Arrow /></a>
-        </nav>
-      </header>
-      <WorkBack path={path} wing={activeWing} />
+      <SiteNavigation back={path.startsWith('/work') ? <WorkBack path={path} wing={activeWing} /> : null} />
       {activeWing && (
         <a className={`wing-switch-tab wing-switch-${oppositeWing.toLowerCase()}${path === '/work/sleeping-tiger' ? ' wing-switch-sleeping-tiger' : ''}`} href={`/work/${oppositeWing.toLowerCase()}`}>
           <span>Switch to {oppositeWing}</span><i>↔</i>
@@ -325,10 +319,10 @@ function SignalInstrument() {
       </div>
       <div className="instrument-controls" aria-label="Explore our two disciplines">
         <a className={active === 'design' ? 'active' : ''} href="/services/design" onPointerEnter={() => select('design')} onFocus={() => select('design')}>
-          <span>Design</span><small>Build the world</small><Arrow />
+          <span>Design</span><small>Build the world</small>
         </a>
         <a className={active === 'digital' ? 'active' : ''} href="/services/digital" onPointerEnter={() => select('digital')} onFocus={() => select('digital')}>
-          <span>Digital</span><small>Move the market</small><Arrow />
+          <span>Digital</span><small>Move the market</small>
         </a>
       </div>
     </div>
@@ -923,10 +917,10 @@ function ConversionHero() {
       <div className="conversion-hero-top"><span>Modern Day / Independent creative company</span><span>Design + Digital / Hyderabad</span></div>
       <div className="conversion-hero-main">
         <div className="conversion-hero-copy">
-          <h1 id="conversion-hero-title">Build a brand<br />people recognise.<br /><em>Move the market<br />around it.</em></h1>
+          <h1 id="conversion-hero-title">Build a brand{' '}people recognise.{' '}<em>Move the market{' '}around it.</em></h1>
           <div className="conversion-hero-intro">
             <p>Modern Day brings identity, digital experiences, social content and campaigns into one connected system for ambitious companies.</p>
-            <div><a className="conversion-primary" href="/work">View selected work <Arrow /></a><a className="conversion-secondary" href="/contact">Start a conversation</a></div>
+            <div><a className="conversion-primary" href="/work">View selected work </a><a className="conversion-secondary" href="/contact">Start a conversation</a></div>
           </div>
         </div>
         <div className="conversion-work-wall" aria-label="Selected Modern Day work">
@@ -937,7 +931,7 @@ function ConversionHero() {
         <div><span>Practice 01</span><strong>Design</strong><small>Identity / Brand world / Experience</small></div>
         <div><span>Practice 02</span><strong>Digital</strong><small>Strategy / Content / Influence</small></div>
         <div><span>Completed</span><strong>50+</strong><small>Projects across sectors</small></div>
-        <div><span>Established</span><strong>2020</strong><small>Founder led from Hyderabad</small></div>
+        <div><span>Established</span><strong>2022</strong><small>Founder led from Hyderabad</small></div>
       </div>
     </section>
   );
@@ -958,7 +952,7 @@ function MuseumHero() {
     return (
       <section className="mobile-home-hero" aria-labelledby="mobile-home-title">
         <p className="mobile-home-kicker">ModernDay / Independent creative company</p>
-        <h1 id="mobile-home-title">Make the<br />company in<br />your head<br /><em>visible.</em></h1>
+        <h1 id="mobile-home-title">Make the{' '}company in{' '}your head{' '}<em>visible.</em></h1>
         <MobileAtmosphere />
         <div className="mobile-home-proof">
           <span>What we make possible</span>
@@ -977,7 +971,7 @@ function MuseumHero() {
           <p>ModernDay / Independent creative company</p>
           <span>Independent / Founder led</span>
         </div>
-        <h1 id="museum-hero-title">Make the<br />company in<br />your head<br /><em>visible.</em></h1>
+        <h1 id="museum-hero-title">Make the{' '}company in{' '}your head{' '}<em>visible.</em></h1>
         <div className="museum-hero-bottom">
           <p>We turn founder conviction into a brand people recognise and a presence they keep noticing.</p>
         </div>
@@ -989,7 +983,7 @@ function MuseumHero() {
           ? 'Logos, identity systems, brand worlds, websites and apps.'
           : mode === 'digital'
             ? 'Go to market strategy, social media, content and influence.'
-            : 'Move across the field to see what each practice changes.'}</p>
+            : 'Build recognition on one side. Create momentum on the other.'}</p>
       </div>
       <div className="museum-lens-controls" onPointerLeave={() => setMode('neutral')}>
         <button className={mode === 'digital' ? 'active' : ''} onPointerEnter={() => setMode('digital')} onFocus={() => setMode('digital')} onClick={() => setMode('digital')}>Digital</button>
@@ -1032,27 +1026,27 @@ function HomeWingGate() {
     <section ref={gateRef} className={`home-wing-gate${entering ? ` is-entering entering-${entering}` : ''}`} id="work-gate" aria-label="Choose an entrance">
       <div className="home-wing-choice">
         <b>Choose an entrance.</b>
-        <span>Two practices. Pick the one you need.</span>
+        <span>Recognition first. Momentum every day.</span>
       </div>
       <a className="home-wing-card home-wing-design" href="/work/design" onClick={event => enterWing(event, 'design')}>
-        <span className="home-wing-top"><i>Build the world.</i><i>Design / Brand systems</i></span>
+        <span className="home-wing-top"><i>Design</i><i>Brand systems</i></span>
         <div>
           <span>Brand strategy, identity, packaging and digital experiences</span>
-          <h2>Give ambition<br />a form.</h2>
+          <h2>Build the{' '}world.</h2>
           <span className="home-wing-enter">
-            <strong>Enter Design</strong>
+            <strong>See Design Work</strong>
             <i aria-hidden="true">→</i>
           </span>
           <p>We translate the company in your head into a strategic and visual system the market can recognise, leadership can defend and teams can carry forward.</p>
         </div>
       </a>
       <a className="home-wing-card home-wing-digital" href="/work/digital" onClick={event => enterWing(event, 'digital')}>
-        <span className="home-wing-top"><i>Move the market.</i><i>Digital / Market presence</i></span>
+        <span className="home-wing-top"><i>Digital</i><i>Market presence</i></span>
         <div>
           <span>Social strategy, content production and campaigns</span>
-          <h2>Create<br />market pull.</h2>
+          <h2>Move the{' '}market.</h2>
           <span className="home-wing-enter">
-            <strong>Enter Digital</strong>
+            <strong>See Digital Work</strong>
             <i aria-hidden="true">→</i>
           </span>
           <p>We turn positioning into an editorial engine that earns attention, builds memory and gives the brand a living presence between its biggest moments.</p>
@@ -1440,7 +1434,7 @@ function SensoryHero() {
     <section className={`work-carousel-hero${activeIndex === projects.length - 1 ? ' is-at-end' : ''}`} aria-labelledby="work-carousel-title">
       <div className="work-carousel-heading">
         <p>Modern Day / Selected work</p>
-        <h1 id="work-carousel-title">Be the company<br /><em>people remember.</em></h1>
+        <h1 id="work-carousel-title">Be the company{' '}<em>people remember.</em></h1>
         <p className="work-carousel-subtext">We help ambitious companies look distinct, speak clearly and feel worth choosing.</p>
       </div>
       <div className="work-carousel-stage" ref={stageRef} tabIndex="0" role="region" aria-roledescription="carousel" aria-label="Selected Modern Day work. Drag, scroll or use arrow keys to browse.">
@@ -1468,10 +1462,10 @@ function SensoryHero() {
         </div>
         <div className="work-carousel-project"><span data-carousel-output>{activeProject.output}</span><strong data-carousel-name>{activeProject.name}</strong></div>
         <p data-carousel-note>{activeProject.note}</p>
-        <a data-carousel-link href={activeProject.href}>View project <Arrow /></a>
+        <a data-carousel-link href={activeProject.href}>View project </a>
       </div>
       <div className="work-carousel-instruction"><span>Drag</span><i /><span>Scroll</span><i /><span>Arrow keys</span></div>
-      <a className="work-carousel-more" href="#work-gate">See more work <span aria-hidden="true">↓</span></a>
+      <a className="work-carousel-more" href="#work-gate">See more work </a>
     </section>
   );
 }
@@ -1479,32 +1473,17 @@ function SensoryHero() {
 function WorldsPrelude() {
   return (
     <section className="worlds-prelude" id="worlds-prelude" aria-labelledby="worlds-prelude-title">
-      <div className="worlds-prelude-top"><span>The logic / 01 + 02</span><span>Recognition  → Momentum</span></div>
       <div className="worlds-prelude-copy" data-reveal>
         <p>Every enduring company is built twice.</p>
-        <h2 id="worlds-prelude-title">First, it becomes<br /><em>unmistakable.</em><br />Then, <strong>unmissable.</strong></h2>
+        <h2 id="worlds-prelude-title">First, it becomes{' '}<em>unmistakable.</em>{' '}Then, <strong>unmissable.</strong></h2>
         <div><span>Design gives the business a form only it can own.</span><span>Digital gives that form rhythm, reach and a place in people’s minds.</span></div>
       </div>
-      <div className="worlds-prelude-foot"><span>Two practices. One standard.</span><a href="#work-gate">Choose an entrance <span aria-hidden="true">↓</span></a></div>
+      <div className="worlds-prelude-foot"><span>Two practices. One standard.</span><a href="#work-gate">Choose an entrance </a></div>
     </section>
   );
 }
 
 function HomePage() {
-  useEffect(() => {
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduced) return;
-    const reveals = gsap.utils.toArray('[data-reveal]');
-    reveals.forEach(el => gsap.from(el, {
-      y: 32,
-      opacity: 0,
-      duration: .8,
-      ease: 'power3.out',
-      scrollTrigger: { trigger: el, start: 'top 86%', once: true }
-    }));
-    return () => ScrollTrigger.getAll().forEach(t => t.kill());
-  }, []);
-
   return (
     <>
       <Seo
@@ -1512,14 +1491,7 @@ function HomePage() {
         description="Modern Day helps ambitious companies build a distinctive brand and a disciplined digital presence through Design and Digital."
         path="/"
       />
-      <Header />
-      <main id="top">
-        <SensoryHero />
-        <WorldsPrelude />
-        <HomeWingGate />
-        <ContactBand />
-      </main>
-      <PageFooter />
+      <BrandWorldHome />
     </>
   );
 }
@@ -1675,73 +1647,21 @@ function Seo({ title, description, path }) {
 
 function SiteMotion() {
   useEffect(() => {
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduced) return undefined;
-
-    let context;
-    let frame;
-    const listeners = [];
-
-    frame = window.requestAnimationFrame(() => {
-      context = gsap.context(() => {
-        const headerItems = document.querySelectorAll('.site-header .logo, .site-header .menu-button, .site-header .nav > *');
-        if (headerItems.length) {
-          gsap.fromTo(headerItems,
-            { y: -12 },
-            { y: 0, duration: .62, stagger: .045, ease: 'power3.out', clearProps: 'transform' }
-          );
-        }
-
-        const main = document.querySelector('main');
-        const firstSection = main?.querySelector(':scope > section');
-        const firstHeading = firstSection?.querySelector('h1');
-        if (firstHeading) {
-          gsap.fromTo(firstHeading,
-            { y: 24 },
-            { y: 0, duration: .82, delay: .08, ease: 'power4.out', clearProps: 'transform' }
-          );
-        }
-
-        const sections = main ? Array.from(main.querySelectorAll(':scope > section')).slice(1) : [];
-        sections.forEach(section => {
-          gsap.fromTo(section,
-            { y: 28, autoAlpha: .01 },
-            {
-              y: 0,
-              autoAlpha: 1,
-              duration: .76,
-              ease: 'power3.out',
-              clearProps: 'transform,opacity,visibility',
-              scrollTrigger: { trigger: section, start: 'top 88%', once: true }
-            }
-          );
-        });
-      });
-
-      document.querySelectorAll('.motion-arrow').forEach(arrow => {
-        const control = arrow.closest('a, button');
-        if (!control) return;
-        const enter = () => gsap.to(arrow, { x: 5, y: -2, duration: .24, ease: 'power2.out' });
-        const leave = () => gsap.to(arrow, { x: 0, y: 0, duration: .3, ease: 'power2.out' });
-        ['pointerenter', 'focus'].forEach(event => {
-          control.addEventListener(event, enter);
-          listeners.push([control, event, enter]);
-        });
-        ['pointerleave', 'blur'].forEach(event => {
-          control.addEventListener(event, leave);
-          listeners.push([control, event, leave]);
-        });
-      });
-
-      ScrollTrigger.refresh();
-    });
-
+    let resumeTimer = 0;
+    const onScroll = () => {
+      document.documentElement.classList.add('is-scrolling');
+      window.clearTimeout(resumeTimer);
+      resumeTimer = window.setTimeout(() => document.documentElement.classList.remove('is-scrolling'), 160);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
     return () => {
-      window.cancelAnimationFrame(frame);
-      listeners.forEach(([element, event, handler]) => element.removeEventListener(event, handler));
-      context?.revert();
+      window.removeEventListener('scroll', onScroll);
+      window.clearTimeout(resumeTimer);
+      document.documentElement.classList.remove('is-scrolling');
     };
   }, []);
+
+
 
   return null;
 }
@@ -1751,9 +1671,89 @@ function PageFooter() {
     <footer className="footer-classic">
       <Logo />
       <div><span>Jubilee Hills, Hyderabad</span><span>Mon to Fri / 10:00 to 19:00 IST</span></div>
-      <div><a href="https://www.linkedin.com/company/modern-day/">LinkedIn <Arrow /></a><a href="tel:+919573174647">+91 95731 74647</a></div>
+      <div><a href="https://www.instagram.com/modernday_marketingagency/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://www.linkedin.com/company/modern-day/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="/pricing">Pricing</a><a href="/careers">Careers</a><a href="tel:+919573174647">+91 95731 74647</a></div>
       <span>© {new Date().getFullYear()} Modern Day</span>
     </footer>
+  );
+}
+
+const careerRoles = [
+  { title: 'Social Media Strategist', discipline: 'Digital', experience: '2 years', summary: 'Turn business ambition into a point of view people want to follow.', focus: ['Editorial thinking and platform judgment', 'Campaign and content system planning', 'Clear writing, research and presentation'] },
+  { title: 'Graphic Designer', discipline: 'Design', experience: '2 years', summary: 'Build identities and visual systems with an idea at their centre.', focus: ['Identity, typography and layout', 'Concept development and presentation', 'Care across digital and physical applications'] },
+  { title: 'Motion Graphic Designer', discipline: 'Design and Digital', experience: '2 years', summary: 'Give ideas rhythm, clarity and a reason to stay in memory.', focus: ['2D motion, type and compositing', 'Storyboards, transitions and visual pacing', 'Social films and identity motion systems'] },
+  { title: 'HR', discipline: 'Studio', experience: '1 year', summary: 'Help a demanding creative studio find, support and grow exceptional people.', focus: ['Hiring and candidate experience', 'People operations and studio culture', 'Clear communication and dependable follow through'] },
+  { title: 'Video Editor', discipline: 'Digital', experience: '3 years', summary: 'Find the strongest story inside the footage and make every second earn its place.', focus: ['Narrative editing and social formats', 'Sound, colour and finishing judgment', 'Fast, organised production workflows'] },
+  { title: 'Cinematographer', discipline: 'Digital', experience: '2 years', summary: 'Make brands, founders and places feel true before they feel polished.', focus: ['Lighting, composition and camera movement', 'Campaign, founder and product films', 'Small crew resourcefulness and visual taste'] }
+];
+
+function CareersPage() {
+  const [roleIndex, setRoleIndex] = useState(0);
+  const [application, setApplication] = useState({ name: '', email: '', location: '', portfolio: '', resume: '', note: '' });
+  const role = careerRoles[roleIndex];
+  const updateApplication = (key, value) => setApplication(current => ({ ...current, [key]: value }));
+  const sendApplication = event => {
+    event.preventDefault();
+    const subject = `Career application: ${role.title} / ${application.name}`;
+    const body = [
+      `Role: ${role.title}`,
+      `Name: ${application.name}`,
+      `Email: ${application.email}`,
+      `Location: ${application.location || 'Not provided'}`,
+      `Portfolio: ${application.portfolio || 'Not provided'}`,
+      `Resume: ${application.resume || 'Not provided'}`,
+      '',
+      'Why Modern Day:',
+      application.note
+    ].join('\n');
+    window.location.href = `mailto:work@mdma.co.in?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  };
+  return (
+    <>
+      <Seo title="Careers at Modern Day | Join Our Creative Studio" description="Explore open roles in strategy, design, motion, people, editing and cinematography at Modern Day in Hyderabad." path="/careers" />
+      <Header />
+      <main className="careers-page">
+        <section className="careers-hero">
+          <div className="careers-hero-top"><span>Modern Day / Open call</span><span>Hyderabad / India</span></div>
+          <h1>Make work{' '}worth <em>noticing.</em></h1>
+          <div className="careers-hero-foot"><p>We are building a studio for people who care about the idea, the detail and what the work changes.</p><a href="#open-roles">See open roles </a></div>
+        </section>
+
+        <section className="careers-roles" id="open-roles">
+          <header><span>Open roles / {String(careerRoles.length).padStart(2, '0')}</span><h2>Choose where{' '}you make an impact.</h2></header>
+          <div className="careers-role-grid">
+            <div className="career-role-list" role="tablist" aria-label="Open roles">
+              {careerRoles.map((item, index) => <button type="button" role="tab" aria-selected={roleIndex === index} className={roleIndex === index ? 'active' : ''} onClick={() => setRoleIndex(index)} key={item.title}><span>{String(index + 1).padStart(2, '0')}</span><strong>{item.title}</strong><small>{item.experience} minimum</small><i>↗</i></button>)}
+            </div>
+            <article className="career-role-brief" aria-live="polite">
+              <span>{role.discipline} / Full time</span><h3>{role.title}</h3><p>{role.summary}</p>
+              <strong className="career-experience">Minimum {role.experience} experience</strong>
+              <div><b>What we will notice</b>{role.focus.map(item => <span key={item}>{item}</span>)}</div>
+              <a href="#career-application">Apply for this role </a>
+            </article>
+          </div>
+        </section>
+
+        <section className="career-application" id="career-application">
+          <header><span className="section-label">Your application</span><h2>Show us how{' '}you see.</h2><p>Choose a role, share the work that represents you, then open the prepared application in your email.</p></header>
+          <div className="career-application-grid">
+            <form onSubmit={sendApplication}>
+              <label className="career-role-select"><span>Applying for</span><select value={roleIndex} onChange={event => setRoleIndex(Number(event.target.value))}>{careerRoles.map((item, index) => <option value={index} key={item.title}>{item.title}</option>)}</select></label>
+              <div className="career-fields">
+                <label><span>Your name</span><input required value={application.name} onChange={event => updateApplication('name', event.target.value)} placeholder="Name" /></label>
+                <label><span>Email</span><input required type="email" value={application.email} onChange={event => updateApplication('email', event.target.value)} placeholder="you@email.com" /></label>
+                <label><span>Location</span><input value={application.location} onChange={event => updateApplication('location', event.target.value)} placeholder="City, country" /></label>
+                <label><span>Portfolio link</span><input type="url" value={application.portfolio} onChange={event => updateApplication('portfolio', event.target.value)} placeholder="https://" /></label>
+                <label className="wide"><span>Résumé link</span><input type="url" value={application.resume} onChange={event => updateApplication('resume', event.target.value)} placeholder="Google Drive, Dropbox or website link" /></label>
+                <label className="wide"><span>Why Modern Day?</span><textarea required rows="5" value={application.note} onChange={event => updateApplication('note', event.target.value)} placeholder="Tell us what you want to make and what you care about." /></label>
+              </div>
+              <button className="career-send" type="submit"><span>Open application in email</span></button>
+            </form>
+            <aside className="career-receipt"><span>MD / Candidate file</span><strong>{role.title}</strong><p>{application.name || 'Your name'}</p><div><span>Portfolio</span><b>{application.portfolio ? 'Included' : 'Add a link'}</b></div><div><span>Résumé</span><b>{application.resume ? 'Included' : 'Add a link'}</b></div><footer>To / work@mdma.co.in</footer></aside>
+          </div>
+        </section>
+      </main>
+      <PageFooter />
+    </>
   );
 }
 
@@ -1916,17 +1916,17 @@ function ServicesPage() {
           <div className="services-experience-top"><span>Capabilities / Design + Digital</span><span>Independent partner / Hyderabad</span></div>
           <div className="services-experience-copy">
             <span>Two practices. One standard.</span>
-            <h1>Build the<br /><em>brand.</em><br />Move the<br /><strong>market.</strong></h1>
+            <h1>Build the{' '}<em>brand.</em>{' '}Move the{' '}<strong>market.</strong></h1>
             <p>Design gives the business an ownable form. Digital gives that form rhythm, reach and relevance. Engage either practice, or connect both around one market ambition.</p>
           </div>
         </section>
         <section className="services-experience-system" aria-label="Modern Day service system">
           <header><span>Choose where the change begins</span><span>Two ways in. One connected market system.</span></header>
-          <a href="/services/design" className="services-experience-design"><span>Practice / 01</span><i aria-hidden="true" /><strong>Design</strong><small>Brand strategy / Identity / Rollout</small><b>Explore Design <Arrow /></b></a>
-          <a href="/services/digital" className="services-experience-digital"><span>Practice / 02</span><i aria-hidden="true" /><strong>Digital</strong><small>Social strategy / Content / Campaigns</small><b>Explore Digital <Arrow /></b></a>
+          <a href="/services/design" className="services-experience-design"><span>Practice / 01</span><i aria-hidden="true" /><strong>Design</strong><small>Brand strategy / Identity / Rollout</small><b>Explore Design </b></a>
+          <a href="/services/digital" className="services-experience-digital"><span>Practice / 02</span><i aria-hidden="true" /><strong>Digital</strong><small>Social strategy / Content / Campaigns</small><b>Explore Digital </b></a>
         </section>
         <section className="service-signals">
-          <header><p className="section-label">When to bring us in</p><h2>The business moved.<br />The brand did not.</h2></header>
+          <header><p className="section-label">When to bring us in</p><h2>The business moved.{' '}The brand did not.</h2></header>
           <div className="service-signal-list">
             <article><span>Business / Brand</span><strong>The company has evolved. The identity has not.</strong><p>Growth, acquisition or a new category has made the existing story too small.</p></article>
             <article><span>Brand / Channel</span><strong>The strategy disappears in execution.</strong><p>Teams and partners create volume, but every channel speaks a different language.</p></article>
@@ -1937,7 +1937,7 @@ function ServicesPage() {
         <section className="operating-section">
           <p className="section-label">One operating model</p>
           <div className="operating-head">
-            <h2>From strategic tension<br />to operating momentum.</h2>
+            <h2>From strategic tension{' '}to operating momentum.</h2>
             <p>Every engagement begins with a consequential business question, then moves through a visible decision rhythm. The scope changes. Senior accountability and creative continuity do not.</p>
           </div>
           <div className="operating-steps">
@@ -1948,9 +1948,9 @@ function ServicesPage() {
           </div>
         </section>
         <section className="services-proof">
-          <div><span>Established</span><strong>2020</strong></div>
+          <div><span>Established</span><strong>2022</strong></div>
           <div><span>Completed projects</span><strong>50+</strong></div>
-          <blockquote>Senior attention.<br />Enterprise scale thinking.</blockquote>
+          <blockquote>Senior attention.{' '}Enterprise scale thinking.</blockquote>
         </section>
         <ContactBand />
       </main>
@@ -1961,9 +1961,10 @@ function ServicesPage() {
 
 function ContactBand() {
   return (
-    <section className="contact-band">
-      <p className="section-label">Start with the business change</p>
-      <div><h2>What needs to<br />move?</h2><a href="/contact">Start a conversation <Arrow /></a></div>
+    <section className="contact-band home-contact-band">
+      <p className="section-label">A Modern Day point of view</p>
+      <h2><span>Modern problems need</span><span>Modern Day thinking.</span></h2>
+      <div className="contact-band-invitation"><p>Tell us what you want to change.{' '}Let’s give your business its next direction.</p><a href="/contact"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.7"><path fill="currentColor" stroke="none" d="M12 2C6 2 1 5.7 1 11c0 3 1.6 5.5 4.2 7.2L4 23l6-3.1c7.7 1 13-3.3 13-8.9 0-5.3-5-9-11-9z"/><circle cx="7" cy="11" r="1.3" fill="var(--signal)" stroke="none"/><circle cx="12" cy="11" r="1.3" fill="var(--signal)" stroke="none"/><circle cx="17" cy="11" r="1.3" fill="var(--signal)" stroke="none"/></svg>Start a conversation</a></div>
     </section>
   );
 }
@@ -1984,34 +1985,34 @@ function ServiceDetail({ type }) {
       <Header />
       <main className={`interior-page detail-page detail-v2 detail-${type}`}>
         <section className="detail-hero-v3">
-          <div className="detail-hero-top"><span>{page.marker}</span><a href="/services">Design + Digital <Arrow /></a></div>
+          <div className="detail-hero-top"><span>{page.marker}</span><a href="/services">Design + Digital </a></div>
           <div className="detail-hero-thesis">
-            <h1>{type === 'design' ? <>Give ambition<br />an <em>ownable form.</em></> : <>Make attention<br /><em>compound.</em></>}</h1>
+            <h1>{type === 'design' ? <>Give ambition{' '}an <em>ownable form.</em></> : <>Make attention{' '}<em>compound.</em></>}</h1>
             <p>{type === 'design' ? 'We find the business truth worth building around, then turn it into positioning, identity and experience systems that create recognition across markets and teams.' : 'We turn positioning into an editorial and campaign engine that earns attention, builds memory and converts market response into the next strategic move.'}</p>
           </div>
           <div className="detail-hero-system">
-            {(type === 'design' ? ['Business truth', 'Position', 'Identity', 'Experience'] : ['Position', 'Strategy', 'Content', 'Influence']).map((item, index) => <div key={item}><span>{String(index + 1).padStart(2, '0')}</span><strong>{item}</strong>{index < 3 && <Arrow />}</div>)}
+            {(type === 'design' ? ['Business truth', 'Position', 'Identity', 'Experience'] : ['Position', 'Strategy', 'Content', 'Influence']).map((item, index) => <div key={item}><span>{String(index + 1).padStart(2, '0')}</span><strong>{item}</strong></div>)}
           </div>
         </section>
         <section className="service-context">
-          <header><p className="section-label">The conditions</p><h2>Bring us in<br />at the point of change.</h2></header>
+          <header><p className="section-label">The conditions</p><h2>Bring us in{' '}at the point of change.</h2></header>
           <div>{page.triggers.map((trigger, index) => <p key={trigger}><span>{String(index + 1).padStart(2, '0')}</span>{trigger}</p>)}</div>
         </section>
         <section className="capability-story">
-          <header><p className="section-label">The practice</p><h2>One strategic centre.<br />Every expression connected.</h2></header>
+          <header><p className="section-label">The practice</p><h2>One strategic centre.{' '}Every expression connected.</h2></header>
           <div className="capability-list">
             {page.story.map(([title, copy], index) => (
               <a className="capability-row" href={`/services/${type}/${capabilitySlug(title)}`} key={title}>
                 <span>{String(index + 1).padStart(2, '0')}</span>
                 <h2>{title}</h2>
                 <p>{copy}</p>
-                <Arrow />
+
               </a>
             ))}
           </div>
         </section>
         <section className="service-process">
-          <header><p className="section-label">How the work moves</p><h2>Momentum without<br />the black box.</h2></header>
+          <header><p className="section-label">How the work moves</p><h2>Momentum without{' '}the black box.</h2></header>
           <div>{process.map(([title, copy], index) => <article key={title}><span>{String(index + 1).padStart(2, '0')}</span><h3>{title}</h3><p>{copy}</p></article>)}</div>
         </section>
         <section className="service-engagements">
@@ -2023,7 +2024,7 @@ function ServiceDetail({ type }) {
             <p className="section-label">A useful output</p>
             <h2>{page.closing}</h2>
           </div>
-          <ul>{page.deliverables.map(item => <li key={item}>{item}<Arrow /></li>)}</ul>
+          <ul>{page.deliverables.map(item => <li key={item}>{item}</li>)}</ul>
         </section>
         <ContactBand />
       </main>
@@ -2061,7 +2062,7 @@ function CapabilityDetailPage({ slug }) {
         </section>
 
         <section className="capability-principles">
-          <header><p className="section-label">Working principles</p><h2>What cannot be lost<br />as the system grows.</h2></header>
+          <header><p className="section-label">Working principles</p><h2>What cannot be lost{' '}as the system grows.</h2></header>
           <div>{page.principles.map(([title, copy], index) => <article key={title}><span>{String(index + 1).padStart(2, '0')}</span><h3>{title}</h3><p>{copy}</p></article>)}</div>
         </section>
 
@@ -2071,7 +2072,7 @@ function CapabilityDetailPage({ slug }) {
         </section>
 
         <section className="capability-outputs">
-          <div><p className="section-label">Typical outputs</p><h2>Strategy that leaves<br />the presentation room.</h2></div>
+          <div><p className="section-label">Typical outputs</p><h2>Strategy that leaves{' '}the presentation room.</h2></div>
           <ul>{page.outputs.map(output => <li key={output}>{output}<span> ↗</span></li>)}</ul>
         </section>
 
@@ -2082,7 +2083,7 @@ function CapabilityDetailPage({ slug }) {
         <section className="capability-next">
           <span>Next capability / {wingName}</span>
           <h2>{next.title}</h2>
-          <a href={`/services/${page.wing}/${nextSlug}`}>Continue <Arrow /></a>
+          <a href={`/services/${page.wing}/${nextSlug}`}>Continue </a>
         </section>
         <ContactBand />
       </main>
@@ -2095,15 +2096,15 @@ function NotFound() {
   return (
     <>
       <Header />
-      <main className="not-found"><span>404 / Signal lost</span><h1>This page moved<br />out of range.</h1><a href="/">Return to Modern Day <Arrow /></a></main>
+      <main className="not-found"><span>404 / Signal lost</span><h1>This page moved{' '}out of range.</h1><a href="/">Return to Modern Day </a></main>
       <PageFooter />
     </>
   );
 }
 
-const codedProjects = new Set(['vilasa-social', 'decorama-social', 'evolve', 'egg-break', 'social-battery', 'sleeping-tiger', 'eagle-stone', 'the-sanctuary', 'ghar-culture', 'design-commune', 'dat-social', 'modcon-social', 'malle-social', 'helios-social', 'grey-rose-social', 'agartha-social', 'pandora', 'sasyaa', 'luma', 'millet', 'shriyasom', 'hera', 'sepal', 'briskev', 'vian-valley', 'restaurant-showcase', 'wilderness-retreat', 'orka']);
-const projectOrder = ['vilasa-social', 'decorama-social', 'evolve', 'sleeping-tiger', 'egg-break', 'social-battery', 'design-commune', 'ghar-culture', 'pandora', 'eagle-stone', 'sasyaa', 'millet', 'dat-social', 'modcon-social', 'malle-social', 'helios-social', 'grey-rose-social', 'agartha-social', 'the-sanctuary'];
-const portfolioExcludedProjects = new Set(['luma']);
+const codedProjects = new Set(['vilasa-social', 'decorama-social', 'evolve', 'social-battery-social', 'sleeping-tiger-social', 'egg-break', 'social-battery', 'sleeping-tiger', 'eagle-stone', 'the-sanctuary', 'ghar-culture', 'design-commune', 'dat-social', 'modcon-social', 'malle-social', 'helios-social', 'grey-rose-social', 'agartha-social', 'pandora', 'sasyaa', 'luma', 'millet', 'shriyasom', 'hera', 'sepal', 'briskev', 'vian-valley', 'restaurant-showcase', 'wilderness-retreat', 'orka']);
+const projectOrder = ['vilasa-social', 'decorama-social', 'evolve', 'social-battery-social', 'sleeping-tiger', 'egg-break', 'social-battery', 'design-commune', 'ghar-culture', 'pandora', 'eagle-stone', 'sasyaa', 'sleeping-tiger-social', 'dat-social', 'modcon-social', 'malle-social', 'helios-social', 'grey-rose-social', 'agartha-social'];
+const portfolioExcludedProjects = new Set(['luma', 'millet', 'briskev', 'the-sanctuary']);
 const retiredProjectEntries = new Set(['egg-break-packing-designing', 'egg-break-logo', 'fmn', 'pinnaki', 'lazy-chair', 'grey-rose', 'vianproperties', 'spice-hub', 'taamara', 'f45', 'handcraftfoods', 'autumn-leaf', 'greenpark', 'one-cloud', 'ultron', 'shriyasom', 'hera', 'sepal', 'vian-valley', 'restaurant-showcase', 'wilderness-retreat', 'orka']);
 const eggBreakProject = {
   slug: 'egg-break', title: 'EggBreak', category: 'Brand & product design', wing: 'Design',
@@ -2115,9 +2116,27 @@ const socialBatteryProject = {
   summary: 'A four flavor energy drink system imagined as a collectible power cell, built for shelves, nightlife, gaming and the city.',
   sourceUrl: '/work/social-battery'
 };
+const socialBatterySocialProject = {
+  slug: 'social-battery-social', title: 'Social Battery', category: 'Events and social media', wing: 'Digital',
+  summary: 'An ongoing public introduction through events, first encounters and social storytelling, ahead of the wider product launch after production.',
+  sourceUrl: 'https://www.instagram.com/drink_socialbattery/'
+};
 const sleepingTigerProject = {
   slug: 'sleeping-tiger', title: 'Sleeping Tiger', category: 'Brand identity and packaging', wing: 'Design',
   summary: 'A soft but fearless sleepwear identity built from a hand drawn tiger, an unmistakable wordmark and a complete tactile world.'
+};
+const sleepingTigerSocialProject = {
+  slug: 'sleeping-tiger-social', title: 'Sleeping Tiger', category: 'Instagram launch and social media', wing: 'Digital',
+  summary: 'A sleepwear brand launched on Instagram through anticipation, product stories, playful everyday content and one connected creative world.'
+};
+const decoramaProject = {
+  slug: 'decorama-social', title: 'Decorama', category: 'Social campaigns and product films', wing: 'Digital',
+  summary: 'Interior finishes told through considered rooms, material pairings, tactile details and product films.',
+  sourceUrl: 'https://www.instagram.com/decorama_luxuryliving/'
+};
+const evolveProject = {
+  slug: 'evolve', title: 'Evolve by Dsquare', category: 'Real estate launch and social content', wing: 'Digital',
+  summary: 'A premium real estate launch told through illustrated landscapes, mapped journeys, buyer questions and a connected invitation to experience the place.'
 };
 const malleProject = {
   slug: 'malle-social', title: 'Malle', category: 'Campaign photography', wing: 'Digital',
@@ -2139,7 +2158,7 @@ const heliosProject = {
   sourceUrl: 'https://www.instagram.com/heliosstone/'
 };
 const greyRoseSocialProject = {
-  slug: 'grey-rose-social', title: 'Gray Rose', category: 'Social media and brand development', wing: 'Digital',
+  slug: 'grey-rose-social', title: 'Grey Rose', category: 'Social media and brand development', wing: 'Digital',
   summary: 'A founder led reel system that turns global exposure, material knowledge and design judgment into visible authority.'
 };
 const agarthaProject = {
@@ -2151,20 +2170,13 @@ const designCommuneProject = {
   slug: 'design-commune', title: 'Design Commune', category: 'Brand identity system', wing: 'Design',
   summary: 'A modular identity where two initials become one continuous architectural space, built to connect, repeat and grow.'
 };
-const evolveProject = {
-  slug: 'evolve', title: 'Evolve by Dsquare', category: 'Real estate launch and social content', wing: 'Digital',
-  summary: 'A premium real estate launch told through illustrated landscapes, mapped journeys, buyer questions and a connected invitation to experience the place.'
-};
-const decoramaProject = {
-  slug: 'decorama-social', title: 'Decorama', category: 'Social campaigns and product films', wing: 'Digital',
-  summary: 'Interior finishes told through considered rooms, material pairings, tactile details and product films.',
-  sourceUrl: 'https://www.instagram.com/decorama_luxuryliving/'
-};
+
+
 const vilasaProject = {
   slug: 'vilasa-social', title: 'Vilasa', category: 'Social media and founder led content', wing: 'Digital',
   summary: 'A global furniture curator brought into focus through artistic social creatives, founder led films and the thinking behind each selection.'
 };
-const projects = [vilasaProject, decoramaProject, evolveProject, sleepingTigerProject, eggBreakProject, socialBatteryProject, designCommuneProject, datProject, modconProject, malleProject, heliosProject, greyRoseSocialProject, agarthaProject, ...projectCatalog.filter(project => !retiredProjectEntries.has(project.slug)).map(applyProjectCopy)].map((project, index) => ({
+const projects = [vilasaProject, decoramaProject, evolveProject, sleepingTigerProject, sleepingTigerSocialProject, eggBreakProject, socialBatteryProject, socialBatterySocialProject, designCommuneProject, datProject, modconProject, malleProject, heliosProject, greyRoseSocialProject, agarthaProject, ...projectCatalog.filter(project => !retiredProjectEntries.has(project.slug)).map(applyProjectCopy)].map((project, index) => ({
   name: project.title === 'Sanctuary' ? 'The Sanctuary' : project.title,
   type: project.category,
   wing: project.wing,
@@ -2186,24 +2198,28 @@ function WorkPage({ fixedWing = null }) {
   const [filter, setFilter] = useState(fixedWing || 'All');
   const registry = usePublishedProjectSlugs();
   const registryIsComplete = registry.loaded && registry.slugs.length >= Math.floor(projects.length * .5);
-  const activeProjects = registryIsComplete ? projects.filter(project => registry.slugs.includes(project.slug) || ['vilasa-social', 'decorama-social', 'evolve', 'design-commune', 'sleeping-tiger', 'egg-break', 'social-battery', 'ghar-culture', 'pandora', 'eagle-stone', 'sasyaa', 'millet', 'dat-social', 'modcon-social', 'grey-rose-social', 'malle-social', 'helios-social', 'agartha-social'].includes(project.slug)) : projects;
+  const activeProjects = registryIsComplete ? projects.filter(project => registry.slugs.includes(project.slug) || ['vilasa-social', 'decorama-social', 'evolve', 'social-battery-social', 'sleeping-tiger-social', 'design-commune', 'sleeping-tiger', 'egg-break', 'social-battery', 'ghar-culture', 'pandora', 'eagle-stone', 'sasyaa', 'millet', 'dat-social', 'modcon-social', 'grey-rose-social', 'malle-social', 'helios-social', 'agartha-social'].includes(project.slug)) : projects;
   const activeFilter = fixedWing || filter;
   const visibleProjects = (activeFilter === 'All' ? activeProjects : activeProjects.filter(project => project.wing === activeFilter))
     .filter(project => !portfolioExcludedProjects.has(project.slug));
   const isDesign = fixedWing === 'Design';
   const isDigital = fixedWing === 'Digital';
-  const digitalFeaturedOrder = ['vilasa-social', 'decorama-social', 'evolve', 'dat-social', 'malle-social', 'helios-social'];
-  const designFeaturedOrder = ['sleeping-tiger', 'egg-break', 'social-battery', 'design-commune', 'ghar-culture', 'pandora'];
+  const digitalFeaturedOrder = ['vilasa-social', 'decorama-social', 'evolve', 'social-battery-social', 'sleeping-tiger-social', 'dat-social', 'malle-social', 'helios-social'];
+  const designFeaturedOrder = ['sleeping-tiger', 'egg-break', 'social-battery', 'ghar-culture', 'pandora'];
+  const orderedWingProjects = order => [
+    ...order.map(slug => visibleProjects.find(project => project.slug === slug)).filter(Boolean),
+    ...visibleProjects.filter(project => !order.includes(project.slug))
+  ];
   const featured = isDigital
-    ? digitalFeaturedOrder.map(slug => visibleProjects.find(project => project.slug === slug)).filter(Boolean)
+    ? orderedWingProjects(digitalFeaturedOrder)
     : isDesign
-      ? designFeaturedOrder.map(slug => visibleProjects.find(project => project.slug === slug)).filter(Boolean)
+      ? orderedWingProjects(designFeaturedOrder)
       : visibleProjects.slice(0, 3);
   const registerProjects = fixedWing
     ? visibleProjects.filter(project => !featured.some(featuredProject => featuredProject.slug === project.slug))
     : visibleProjects;
-  const designCount = activeProjects.filter(project => project.wing === 'Design').length;
-  const digitalCount = activeProjects.filter(project => project.wing === 'Digital').length;
+  const designCount = activeProjects.filter(project => project.wing === 'Design' && !portfolioExcludedProjects.has(project.slug)).length;
+  const digitalCount = activeProjects.filter(project => project.wing === 'Digital' && !portfolioExcludedProjects.has(project.slug)).length;
   const pageTitle = isDesign ? 'Selected Design Work | Modern Day' : isDigital ? 'Selected Digital Work | Modern Day' : 'Selected Design and Digital Work | Modern Day';
   const pageDescription = isDesign
     ? 'Selected brand identity, packaging and product design work by Modern Day in Hyderabad.'
@@ -2219,7 +2235,7 @@ function WorkPage({ fixedWing = null }) {
       <main className={`interior-page work-page ${fixedWing ? `work-wing-page work-wing-${fixedWing.toLowerCase()}` : ''}`}>
         <section className="work-hero">
           <p className="eyebrow">{fixedWing ? `${fixedWing} projects / ModernDay` : 'Selected partnerships / Design + Digital'}</p>
-          <h1>{isDigital ? <>Signals that<br /><em>move markets.</em></> : isDesign ? <>Worlds built<br /><em>to be remembered.</em></> : <>Ideas made<br /><em>impossible to ignore.</em></>}</h1>
+          <h1>{isDigital ? <>Signals that{' '}<em>move markets.</em></> : isDesign ? <>Worlds built{' '}<em>to be remembered.</em></> : <>Ideas made{' '}<em>impossible to ignore.</em></>}</h1>
           <div className="work-intro">
             <p>{isDigital ? 'Social strategy, editorial systems and campaigns that turn a brand point of view into repeated attention, market memory and measurable learning.' : isDesign ? 'Strategy, identity, packaging and experience systems that give ambitious businesses an ownable form and the discipline to keep it.' : 'Brand worlds and market systems for organisations that need recognition to endure and attention to compound.'}</p>
             <span>{visibleProjects.length} {fixedWing ? fixedWing.toLowerCase() : ''} projects<br />One connected standard</span>
@@ -2238,8 +2254,7 @@ function WorkPage({ fixedWing = null }) {
           <header><span>Lead stories</span><span>Custom case studies / {String(featured.length).padStart(2, '0')}</span></header>
           <div className="featured-grid">
             {featured.map((project, index) => {
-              const presentation = {
-                'vilasa-social': {
+              const presentation = {'vilasa-social': {
                   title: <>Vilasa</>,
                   note: 'A world through her eye. Artistic social creatives and founder led films reveal the pieces, perspective and person behind a global furniture curator.'
                 },
@@ -2259,9 +2274,17 @@ function WorkPage({ fixedWing = null }) {
                   title: <>Social<br />Battery</>,
                   note: 'An energy drink recast as a collectible power cell, giving shelves, streets and screens one unmistakable charge code.'
                 },
+                'social-battery-social': {
+                  title: <>Social<br />Battery</>,
+                  note: 'First, the people. Events and social storytelling introduce the brand to the public ahead of a wider product launch once production is complete.'
+                },
                 'sleeping-tiger': {
                   title: <>Sleeping<br />Tiger</>,
                   note: 'A sleepwear world built on the tension between strength and rest, carried through character, product ritual and tactile packaging.'
+                },
+                'sleeping-tiger-social': {
+                  title: <>Sleeping<br />Tiger</>,
+                  note: 'From the first coming soon signal to a daily presence. An Instagram launch told through product carousels, reels and playful everyday stories.'
                 },
                 'eagle-stone': {
                   title: <>Eagle<br />Stone</>,
@@ -2280,7 +2303,7 @@ function WorkPage({ fixedWing = null }) {
                   note: 'A moon led identity for a hospitality world shaped by curiosity, cocktails and after dark allure.'
                 },
                 'grey-rose-social': {
-                  title: <>Gray<br />Rose</>,
+                  title: <>Grey<br />Rose</>,
                   note: 'A designer becomes the visible expert through founder led reels, international sourcing and a clear editorial point of view.'
                 },
                 'malle-social': {
@@ -2292,7 +2315,7 @@ function WorkPage({ fixedWing = null }) {
                   note: 'Founder conviction, city context and project stories brought together as one clear social media voice for a modern real estate company.'
                 },
                 'dat-social': {
-                  title: <>D<br />A T</>,
+                  title: <>DAT</>,
                   note: 'A complex spatial technology proposition made immediate through dimensional storytelling, motion led social content and a complete digital home.'
                 }
               }[project.slug] || { title: project.name, note: project.note };
@@ -2300,35 +2323,26 @@ function WorkPage({ fixedWing = null }) {
               return (
               <a id={fixedWing ? `project-${project.slug}` : undefined} className={`featured-project featured-project-${project.slug}`} href={`/work/${project.slug}`} key={project.slug}>
                 <div className="featured-meta"><span>{project.wing} / {project.type}</span><span>0{index + 1}</span></div>
-                <h2>{presentation.title}</h2>
+                <h2>{project.name}</h2>
                 <p>{presentation.note}</p>
-                <div className="featured-link">Read the case study <Arrow /></div>
+                <div className="featured-link">Read the case study </div>
               </a>
               );
             })}
           </div>
-          {isDigital && visibleProjects.length > featured.length && (
-            <a className="more-work-cue" href="#all-projects">
-              <span>Keep exploring</span>
-              <strong>Explore all {visibleProjects.length} digital projects below</strong>
-              <i aria-hidden="true">↓</i>
-            </a>
-          )}
         </section>
 
-        <section className={`work-register ${fixedWing ? 'work-register-continuation' : ''}`} id="all-projects">
-          {!fixedWing && <div className="register-head">
+        {!fixedWing && <section className="work-register" id="all-projects">
+          <div className="register-head">
             <div><span>Project register</span><h2>The wider body of work.</h2></div>
-            {!fixedWing && (
-              <div className="work-filters" aria-label="Filter projects">
-                {['All', 'Design', 'Digital'].map(option => (
-                  <button className={filter === option ? 'active' : ''} onClick={() => setFilter(option)} key={option}>
-                    {option} <span>{option === 'All' ? activeProjects.length : activeProjects.filter(project => project.wing === option).length}</span>
-                  </button>
-                ))}
-              </div>
-            )}
-          </div>}
+            <div className="work-filters" aria-label="Filter projects">
+              {['All', 'Design', 'Digital'].map(option => (
+                <button className={filter === option ? 'active' : ''} onClick={() => setFilter(option)} key={option}>
+                  {option} <span>{option === 'All' ? activeProjects.length : activeProjects.filter(project => project.wing === option).length}</span>
+                </button>
+              ))}
+            </div>
+          </div>
           <div className="project-index">
             {registerProjects.map((project, index) => (
               <article id={fixedWing ? `project-${project.slug}` : undefined} className="project-tile" key={project.slug}>
@@ -2337,12 +2351,12 @@ function WorkPage({ fixedWing = null }) {
                 <h3>{project.name}</h3>
                 <p>{project.note}</p>
                 <a className="project-link" href={project.isCoded ? `/work/${project.slug}` : project.sourceUrl} target={project.isCoded ? undefined : '_blank'} rel={project.isCoded ? undefined : 'noreferrer'}>
-                  {project.isCoded ? 'Read case study' : 'View original project'} <Arrow />
+                  {project.isCoded ? 'Read case study' : 'View original project'}
                 </a>
               </article>
             ))}
           </div>
-        </section>
+        </section>}
         <ContactBand />
       </main>
       <PageFooter />
@@ -2357,50 +2371,58 @@ function AboutPage() {
       <Header />
       <main className="interior-page about-page">
         <section className="about-hero">
-          <p className="eyebrow">Modern Day / Since 2020</p>
-          <h1>Ambition starts<br />in one mind. <em>We make</em><br />the market see it.</h1>
-          <div><p>Independent Design and Digital company.<br />Hyderabad, India.</p><p>We work at the point where founder conviction becomes organisational clarity, then build the identity and market presence that let the world feel the same ambition.</p></div>
+          <p className="eyebrow">About Modern Day</p>
+          <h1><span>Your ambition.</span>{' '}<span>Our attention.</span></h1>
+          <div><p>An independent Design and Digital company in Hyderabad.</p><p>We work directly with founders and teams to build brands people recognise and a presence they keep noticing.</p></div>
         </section>
         <section className="about-story">
           <p className="section-label">Why we exist</p>
           <div>
-            <h2>A brand should not become less itself every time it enters the market.</h2>
-            <div className="story-copy"><p>Modern Day began with one conviction: the strategic centre of a company should not disappear as the work moves through teams, channels and partners.</p><p>That is why we built two focused practices. Design gives the ambition an ownable form. Digital gives that form rhythm, cultural presence and a continuous relationship with the market.</p></div>
+            <h2>One idea, carried through.</h2>
+            <div className="story-copy"><p>Design gives your business a recognisable identity. Digital keeps that identity present through content and campaigns. Both begin with the same conviction about what makes your business matter.</p></div>
           </div>
         </section>
-        <section className="about-independence">
-          <header><p className="section-label">What independence changes</p><h2>Closer to the decision.<br />Closer to the work.</h2></header>
+        <section className="about-independence" id="independence">
+          <header><p className="section-label">Independent by choice</p><h2>Closer to your business.</h2><p>You work directly with the people responsible for the thinking and the finished work.</p></header>
           <div className="about-independence-grid">
-            <article><span>01 / Proximity</span><h3>The people you meet stay accountable.</h3><p>Senior attention does not disappear after the first conversation. We stay close to the mandate, the decisions and the quality of the work.</p></article>
-            <article><span>02 / Coherence</span><h3>One organising idea leads every expression.</h3><p>Identity, experience, editorial content and campaigns come from the same strategic centre, so every appearance deposits into the same memory structure.</p></article>
-            <article><span>03 / Momentum</span><h3>We carry it into the market.</h3><p>The work does not end at approval. We help teams launch, operate and improve the systems that keep the brand visible and coherent.</p></article>
+            <article><h3>Direct access.</h3><p>The people you meet stay involved, from the first conversation to the decisions and details that shape the work.</p></article>
+            <article><h3>One direction.</h3><p>Identity, content and campaigns begin with the same business idea. Each encounter adds to the same recognisable brand.</p></article>
+            <article><h3>Care through delivery.</h3><p>We stay close to production, rollout and handover, so the idea holds together when it reaches the world.</p></article>
           </div>
         </section>
         <section className="founder-door">
           <figure>
-            <img src="/images/founder/dharma-teja-portrait.jpg" alt="Dharma Teja, founder of Modern Day, standing in a red gallery space" loading="lazy" />
+            <img src="/portraits/dharma-teja-at-work.jpg" alt="Dharma Teja adjusting a Sleeping Tiger garment during a studio shoot" loading="lazy" />
             <figcaption><span>Founder / Creative Director</span><span>Hyderabad, India</span></figcaption>
           </figure>
           <div>
-            <p className="section-label">Meet the founder</p>
-            <h2>Dharma Teja.<br /><em>Restless</em> by design.</h2>
+            <p className="section-label">Founder and creative director</p>
+            <h2>Dharma Teja.</h2>
             <p>A filmmaker’s eye, a strategist’s discipline and a founder’s refusal to leave the important parts unfinished.</p>
-            <a href="/about/dharma-teja">Enter the founder’s room <Arrow /></a>
+            <a href="/about/dharma-teja">About Dharma</a>
           </div>
         </section>
-        <section className="fact-section">
-          <div><strong>2020</strong><span>Founded independently in Hyderabad</span></div>
-          <div><strong>85+</strong><span>Creative mandates completed</span></div>
-          <div><strong>1M+</strong><span>Views on a standout campaign</span></div>
-          <div><strong>2</strong><span>Practices. One standard.</span></div>
+        <section className="about-proof">
+          <header>
+            <h2>Modern Day in brief.</h2>
+          </header>
+          <div className="about-proof-grid">
+            <article className="about-proof-primary"><strong>85+</strong><h3>Companies helped.</h3><p>Across identity, brand systems, social media, content and campaigns.</p></article>
+            <article><strong>2022</strong><h3>Founded independently.</h3><p>Built in Hyderabad and working with ambitious companies wherever the right problem takes us.</p></article>
+          </div>
         </section>
         <section className="beliefs-section">
-          <p className="section-label">How we show up</p>
-          <div className="beliefs-grid">
-            <div><span>Clarity</span><h3>If the idea is not clear, the work is not ready.</h3></div>
-            <div><span>Conviction</span><h3>Strong work chooses a direction and commits.</h3></div>
-            <div><span>Care</span><h3>The smallest decision can change what people feel.</h3></div>
-            <div><span>Finish</span><h3>We carry the important parts across the line.</h3></div>
+          <header className="beliefs-heading"><p className="section-label">Our working character</p><h2>How we{' '}show up.</h2></header>
+          <div className="beliefs-list">
+            {[
+              ['Clarity', 'If the idea is not clear, the work is not ready.', 'Before we choose a colour, write a line or make a film, we agree on what the business needs to change. A clear idea gives every decision a purpose and gives your team a direction they can explain.'],
+              ['Conviction', 'Strong work chooses a direction and commits.', 'We explore widely, then make a choice for a reason. We test that choice against your audience, your ambition and the real world, so the work has a point of view you can stand behind.'],
+              ['Care', 'The smallest decision can change what people feel.', 'A word, a crop, a pause or a material can change the whole experience. We pay attention to those details because they are how people recognise the thought behind your business.'],
+              ['Finish', 'We carry the important parts across the line.', 'Approval is one step. The work needs to hold together when it reaches a pack, a screen, a shoot or your team. We stay close to production and handover so the original idea survives its arrival in the world.']
+            ].map(([name, title, copy]) => <details className="belief" key={name}>
+              <summary><span className="belief-name">{name}</span><h3>{title}</h3><span className="belief-toggle" aria-hidden="true" /></summary>
+              <p>{copy}</p>
+            </details>)}
           </div>
         </section>
         <ContactBand />
@@ -2448,17 +2470,17 @@ function FounderPage() {
         <section className="founder-hero">
           <div className="founder-hero-copy">
             <p className="eyebrow">Founder / Creative Director / Storyteller</p>
-            <h1>Dharma<br /><em>Teja.</em></h1>
+            <h1>Dharma{' '}<em>Teja.</em></h1>
             <p className="founder-lede">A storyteller who built an agency for founders unwilling to make ordinary companies.</p>
             <div className="founder-credentials">
-              <span>Modern Day / Since 2020</span>
+              <span>Modern Day / Since 2022</span>
               <span>New York Film Academy / 2010 to 2011</span>
               <span>Hyderabad / India</span>
             </div>
           </div>
           <figure className="founder-hero-image founder-photo">
-            <img src="/images/founder/dharma-teja-portrait.jpg" alt="Dharma Teja, founder of Modern Day, standing in a red gallery space" width="512" height="640" />
-            <figcaption><span>Frame 01 / The storyteller</span><span>Portrait from @mr.dharmateja</span></figcaption>
+            <img src="/portraits/dharma-teja-at-work.jpg" alt="Dharma Teja adjusting a Sleeping Tiger garment during a studio shoot" width="1200" height="1800" />
+            <figcaption><span>Frame 01 / The storyteller</span><span>At work in the studio</span></figcaption>
           </figure>
         </section>
 
@@ -2476,7 +2498,7 @@ function FounderPage() {
         <section className="founder-altitude">
           <header data-founder-reveal>
             <p className="section-label">Outside the studio</p>
-            <h2>Comfort is useful.<br /><em>Leaving it is better.</em></h2>
+            <h2>Comfort is useful.{' '}<em>Leaving it is better.</em></h2>
             <p>Skydiving, skiing and unfamiliar landscapes are not an escape from the work. They are how he keeps his instincts awake.</p>
           </header>
           <figure className="founder-photo founder-freefall" data-founder-reveal>
@@ -2499,7 +2521,7 @@ function FounderPage() {
         <section className="founder-code">
           <header>
             <p className="section-label">His operating code</p>
-            <h2 data-founder-reveal>Curiosity<br />with standards.</h2>
+            <h2 data-founder-reveal>Curiosity{' '}with standards.</h2>
           </header>
           <div className="founder-code-grid">
             <article data-founder-reveal><span>01 / Listen</span><h3>See the thing behind the brief.</h3><p>Founders rarely arrive with a neat problem. Dharma listens for the ambition underneath it.</p></article>
@@ -2517,12 +2539,12 @@ function FounderPage() {
         <section className="founder-links">
           <div>
             <p className="section-label">Follow the thinking</p>
-            <h2>Work in public.<br />Live in motion.</h2>
+            <h2>Work in public.{' '}Live in motion.</h2>
           </div>
           <nav aria-label="Dharma Teja’s social profiles">
-            <a href="https://www.instagram.com/mr.dharmateja/" target="_blank" rel="noreferrer"><span>Instagram</span><small>@mr.dharmateja</small><Arrow /></a>
-            <a href="https://www.linkedin.com/in/teja-dharma-8647265b/" target="_blank" rel="noreferrer"><span>LinkedIn</span><small>Dharma Teja</small><Arrow /></a>
-            <a href="/contact"><span>Start a conversation</span><small>With Modern Day</small><Arrow /></a>
+            <a href="https://www.instagram.com/mr.dharmateja/" target="_blank" rel="noreferrer"><span>Instagram</span><small>@mr.dharmateja</small></a>
+            <a href="https://www.linkedin.com/in/teja-dharma-8647265b/" target="_blank" rel="noreferrer"><span>LinkedIn</span><small>Dharma Teja</small></a>
+            <a href="/contact"><span>Start a conversation</span><small>With Modern Day</small></a>
           </nav>
         </section>
       </main>
@@ -2557,17 +2579,17 @@ function ContactPage() {
       <main className="contact-page contact-v2">
         <section className="contact-hero-v2">
           <p className="eyebrow">New mandates / India and international</p>
-          <h1>Bring us the<br /><em>consequential</em> thing.</h1>
+          <h1>Bring us the{' '}<em>consequential</em> thing.</h1>
           <div className="contact-hero-foot">
             <p>Start with the change the business cannot afford to communicate badly. We will shape the mandate together.</p>
-            <a href="#project-brief">Build a useful first note <span>↓</span></a>
+            <a href="#project-brief">Build a useful first note </a>
           </div>
         </section>
 
         <section className="contact-builder" id="project-brief">
           <header>
             <p className="section-label">A useful first note</p>
-            <h2>What needs<br />to move?</h2>
+            <h2>What needs{' '}to move?</h2>
             <p>Share the ambition, the tension and what success must change. We will turn that context into a useful first mandate.</p>
           </header>
           <div className="contact-builder-grid">
@@ -2589,7 +2611,7 @@ function ContactPage() {
                 <label><span>Timing</span><input value={brief.timing} onChange={event => updateBrief('timing', event.target.value)} placeholder="A date, quarter or open" /></label>
                 <label className="wide"><span>What is changing, stuck or newly possible?</span><textarea required rows="5" value={brief.change} onChange={event => updateBrief('change', event.target.value)} placeholder="The complicated version is welcome." /></label>
               </div>
-              <button className="contact-send" type="submit"><span>Open this brief in email</span><Arrow /></button>
+              <button className="contact-send" type="submit"><span>Open this brief in email</span></button>
             </form>
 
             <aside className="brief-receipt" aria-live="polite">
@@ -2609,17 +2631,17 @@ function ContactPage() {
         <section className="contact-direct">
           <header><p className="section-label">Prefer direct?</p><h2>That works too.</h2></header>
           <div className="contact-details">
-            <div><span>Email</span><a href="mailto:work@mdma.co.in">work@mdma.co.in <Arrow /></a></div>
-            <div><span>Phone</span><a href="tel:+919573174647">+91 95731 74647 <Arrow /></a></div>
-            <div><span>Studio</span><p>8-2-686/A11, Road No. 12<br />Jubilee Hills, Hyderabad</p></div>
-            <div><span>Hours</span><p>Monday to Friday<br />10:00 to 19:00 IST</p></div>
+            <div><span>Email</span><a href="mailto:work@mdma.co.in">work@mdma.co.in </a></div>
+            <div><span>Phone</span><a href="tel:+919573174647">+91 95731 74647 </a></div>
+            <div><span>Studio</span><p>8-2-686/A11, Road No. 12{' '}Jubilee Hills, Hyderabad</p></div>
+            <div><span>Hours</span><p>Monday to Friday{' '}10:00 to 19:00 IST</p></div>
           </div>
         </section>
 
         <section className="contact-close">
           <span>A good first conversation begins here</span>
-          <h2>The strongest work starts<br />before the answer.</h2>
-          <a href="mailto:work@mdma.co.in">work@mdma.co.in <Arrow /></a>
+          <h2>The strongest work starts{' '}before the answer.</h2>
+          <a href="mailto:work@mdma.co.in">work@mdma.co.in </a>
         </section>
       </main>
       <PageFooter />
@@ -2684,7 +2706,7 @@ function SanctuaryPage() {
           <div className="case-hero-top"><span>Hospitality / Brand content</span><span>Hyderabad / 2020</span></div>
           <h1 data-cms-field="title">{sanctuaryRecord.title.replace(' ', '\n')}</h1>
           <div className="case-hero-bottom">
-            <p>Making atmosphere<br />the main character.</p>
+            <p>Making atmosphere{' '}the main character.</p>
             <p data-cms-field="summary">{sanctuaryRecord.summary}</p>
           </div>
           <div className="ambient-orbit" aria-hidden="true"><i /><i /><i /></div>
@@ -2728,7 +2750,7 @@ function SanctuaryPage() {
         <section className="case-method">
           <p className="section-label">The creative logic</p>
           <div className="method-grid">
-            <h2>Not coverage.<br />A visual cypher.</h2>
+            <h2>Not coverage.{' '}A visual cypher.</h2>
             <div>
               <article><span>Frame</span><p>Each photograph was assigned one job: express a distinct quality of the space and its visual ambience.</p></article>
               <article><span>Sequence</span><p>The frames alternate scale, texture and light to create rhythm without repetition.</p></article>
@@ -2740,13 +2762,13 @@ function SanctuaryPage() {
         <section className="case-outcome">
           <div><span>Scope</span><p data-cms-field="scope">{sanctuaryRecord.scope.join('\n')}</p></div>
           <blockquote>“Every picture became one part of the venue’s design cypher.”</blockquote>
-          <a href="https://www.behance.net/gallery/108392565/The-Sanctuary-Bar-Kitchen-%28Outdoors%29">View original project on Behance <Arrow /></a>
+          <a href="https://www.behance.net/gallery/108392565/The-Sanctuary-Bar-Kitchen-%28Outdoors%29">View original project on Behance </a>
         </section>
 
         <section className="next-case">
           <span>Next project</span>
-          <a href="/work/design">See all design work <Arrow /></a>
-          <h2>What should<br />we frame next?</h2>
+          <a href="/work/digital">See all digital work </a>
+          <h2>What should{' '}we frame next?</h2>
         </section>
       </main>
       <PageFooter />
@@ -2800,7 +2822,7 @@ function EagleStonePage() {
         <section className="stone-system">
           <div className="stone-system-intro">
             <p className="section-label">Identity anatomy</p>
-            <h2>One mark.<br />Three ideas.</h2>
+            <h2>One mark.{' '}Three ideas.</h2>
           </div>
           <article className="stone-panel slab-one">
             <div className="slab-copy"><span>01 / Vision</span><h3>The eagle is hidden in plain sight.</h3><p>The letter A carries the silhouette of an eagle’s head in its negative space, turning a familiar character into a symbol of perspective and precision.</p></div>
@@ -2836,14 +2858,14 @@ function EagleStonePage() {
 
         <section className="eagle-outcome">
           <div><span>Scope</span><p data-cms-field="scope">{eagleRecord.scope.join('\n')}</p></div>
-          <blockquote>Built to feel elemental.<br />Designed to remain timeless.</blockquote>
-          <a href="https://www.modernday.in/project/eagle-stone">View original project <Arrow /></a>
+          <blockquote>Built to feel elemental.{' '}Designed to remain timeless.</blockquote>
+          <a href="https://www.modernday.in/project/eagle-stone">View original project </a>
         </section>
 
         <section className="eagle-next">
           <span>More work</span>
-          <h2>Different material.<br />Same standard.</h2>
-          <a href="/work/design">View design projects <Arrow /></a>
+          <h2>Different material.{' '}Same standard.</h2>
+          <a href="/work/design">View design projects </a>
         </section>
       </main>
       <PageFooter />
@@ -2907,13 +2929,13 @@ function GharCulturePage() {
             <h1 data-cms-field="title">{gharRecord.title}</h1>
             <strong>Built to outlive the moment.</strong>
             <p>Ghar means home. Culture is everything that gives a home its character. The brand turns marble into furniture, lighting, surfaces and everyday objects, so its identity had to make one idea visible: home as something we shape and pass on.</p>
-            <a href="#premise">Enter the story <Arrow /></a>
+            <a href="#premise">Enter the story </a>
           </div>
         </section>
 
         <section className="ghar-story-premise" id="premise">
           <span>The vision</span>
-          <h2>Some materials<br />do not follow time.<br /><em>They hold it.</em></h2>
+          <h2>Some materials{' '}do not follow time.{' '}<em>They hold it.</em></h2>
           <div>
             <p>In an age where trends come and go, marble remains unmoved: calm, unshaken, timeless.</p>
             <p>From a tabletop to a tissue box, a lamp to a complete room, Ghar Culture gives that permanence a place in everyday life.</p>
@@ -2923,7 +2945,7 @@ function GharCulturePage() {
         <section className="ghar-story-source">
           <header>
             <span>01 / Visual memory</span>
-            <h2>Before the mark,<br />we found its world.</h2>
+            <h2>Before the mark,{' '}we found its world.</h2>
             <p>Hand painted signs. Hindi letterforms. Textile rhythm. Architecture, ornament and the confidence of things made by hand. The moodboard did not prescribe a style. It established the memory the English wordmark needed to carry.</p>
           </header>
           <figure>
@@ -2935,7 +2957,7 @@ function GharCulturePage() {
         <section className="ghar-story-process" id="transformation">
           <header>
             <span>02 / The transformation</span>
-            <h2>Write it in English.<br />Let it remember Hindi.</h2>
+            <h2>Write it in English.{' '}Let it remember Hindi.</h2>
             <p>This is the central idea. Ghar is a Hindi word, but the brand needed to read in English. We drew the Latin letters around the visual logic of Hindi writing: a shared upper line, open circular forms, strong vertical strokes and a connected rhythm.</p>
           </header>
           <div className="ghar-script-translation">
@@ -2967,7 +2989,7 @@ function GharCulturePage() {
         </section>
 
         <section className="ghar-story-register">
-          <header><span>03 / Identity register</span><h2>One mark.<br />Three temperatures.</h2><p>The wordmark stays recognisable as its surroundings change. Warm white gives it calm. Deep red brings cultural heat. Black gives the same form ceremonial weight.</p></header>
+          <header><span>03 / Identity register</span><h2>One mark.{' '}Three temperatures.</h2><p>The wordmark stays recognisable as its surroundings change. Warm white gives it calm. Deep red brings cultural heat. Black gives the same form ceremonial weight.</p></header>
           <div className="ghar-register-grid" aria-label="Ghar Culture logo on warm white, deep red and black backgrounds">
             <div className="chalk"><img src="/images/ghar-culture/ghar-culture-logo.png" alt="Ghar Culture logo in black on warm white" /><span>Warm white</span></div>
             <div className="blood"><img src="/images/ghar-culture/ghar-culture-logo.png" alt="Ghar Culture logo in white on deep red" /><span>Deep red</span></div>
@@ -2982,7 +3004,7 @@ function GharCulturePage() {
         <section className="ghar-story-stationery" id="stationery">
           <header>
             <span>04 / Working identity</span>
-            <h2>From mark to material.<br />Documents with a job.</h2>
+            <h2>From mark to material.{' '}Documents with a job.</h2>
             <p>The stationery is written as if the brand is already at work. Material notes, finishes, dimensions, object references and project information make every sheet useful before the logo makes it recognisable.</p>
           </header>
           <div className="ghar-stationery-stage">
@@ -3032,7 +3054,7 @@ function GharCulturePage() {
         </section>
 
         <section className="ghar-story-range" id="range">
-          <header><span>05 / The world of Ghar</span><h2>One material.<br />Every scale of home.</h2><p>The identity was built for a brand that can move from the smallest daily object to the largest surface in a room.</p></header>
+          <header><span>05 / The world of Ghar</span><h2>One material.{' '}Every scale of home.</h2><p>The identity was built for a brand that can move from the smallest daily object to the largest surface in a room.</p></header>
           <div>
             <article><span>Furniture</span><h3>Tables, consoles and sculptural forms.</h3><p>Marble carries the visual weight. Proportion makes it feel at home.</p></article>
             <article><span>Lighting</span><h3>Lamps shaped around stone and glow.</h3><p>Solid bases meet soft light, giving permanence a warmer register.</p></article>
@@ -3044,7 +3066,7 @@ function GharCulturePage() {
         <section className="ghar-story-objects">
           <header>
             <span>06 / Objects</span>
-            <h2>The identity<br />entered the home.</h2>
+            <h2>The identity{' '}entered the home.</h2>
             <p>A mark for Ghar Culture could not live only on paper. It had to sit quietly on marble, respect the grain and make an everyday object feel like something worth keeping.</p>
           </header>
           <div>
@@ -3060,7 +3082,7 @@ function GharCulturePage() {
         <section className="ghar-story-world">
           <header>
             <span>07 / Image world</span>
-            <h2>Then the mark<br />found an atmosphere.</h2>
+            <h2>Then the mark{' '}found an atmosphere.</h2>
             <p>Historic colour, carved stone, shadow and stillness gave the identity a wider emotional register. The visual world makes the brand feel lived in before a single object enters the room.</p>
           </header>
           <div>
@@ -3072,7 +3094,7 @@ function GharCulturePage() {
         <section className="ghar-story-close">
           <div className="ghar-close-copy">
             <span>From vision to life</span>
-            <h2>Not simply made<br />for a home.<br /><em>Made to become part of it.</em></h2>
+            <h2>Not simply made{' '}for a home.{' '}<em>Made to become part of it.</em></h2>
             <p>The identity begins with permanence, finds its structure in Indian visual culture and proves itself on the objects people touch every day. That is how Ghar Culture moves from a name into a world.</p>
           </div>
           <div className="ghar-close-mark">
@@ -3083,14 +3105,14 @@ function GharCulturePage() {
 
         <section className="ghar-story-outcome">
           <div><span>Scope</span><p data-cms-field="scope">{gharRecord.scope.join('\n')}</p></div>
-          <blockquote>Built from memory.<br />Made to endure.</blockquote>
-          <a href="/work/design">View design projects <Arrow /></a>
+          <blockquote>Built from memory.{' '}Made to endure.</blockquote>
+          <a href="/work/design">View design projects </a>
         </section>
 
         <section className="ghar-story-next">
           <span>Build the next one</span>
-          <h2>A lasting brand<br />starts with a lasting idea.</h2>
-          <a href="/contact">Start a conversation <Arrow /></a>
+          <h2>A lasting brand{' '}starts with a lasting idea.</h2>
+          <a href="/contact">Start a conversation</a>
         </section>
       </main>
       <PageFooter />
@@ -3105,7 +3127,7 @@ const greyRoseChapters = [
     title: 'First, make the eye visible.',
     copy: 'The opening chapter gives the founder a clear voice. Taste becomes language. Design judgment becomes a reason to listen, remember and return.',
     reels: [
-      ['aesthetics-three-words', 'Aesthetics in three words', 'A concise expression of the Gray Rose visual language.'],
+      ['aesthetics-three-words', 'Aesthetics in three words', 'A concise expression of the Grey Rose visual language.'],
       ['design-influence', 'What influences the work', 'The references and experiences behind her design decisions.'],
       ['over-designed', 'When a space becomes over designed', 'An expert opinion on restraint, editing and knowing when a room has enough.'],
       ['breaking-design-rules', 'The rule worth breaking', 'Confidence built through a thoughtful challenge to design convention.']
@@ -3142,7 +3164,7 @@ const greyRoseChapters = [
     copy: 'The final chapter connects personality and perspective to real decisions. A finished home, the projects she chooses and direct answers complete the picture of a trusted creative partner.',
     reels: [
       ['sumadhura', 'Sumadhura finished home', 'A completed interior turns the content story into visible proof.'],
-      ['why-say-yes', 'Why say yes to a project', 'Values and creative alignment shape the work Gray Rose accepts.'],
+      ['why-say-yes', 'Why say yes to a project', 'Values and creative alignment shape the work Grey Rose accepts.'],
       ['design-question', 'A designer answers', 'A direct expert response builds familiarity with her voice.'],
       ['ad-01', 'Design at a glance', 'A concise campaign film that distils the studio’s promise.']
     ]
@@ -3168,9 +3190,9 @@ function GreyRoseReel({reel, index}) {
     <article className="grey-rose-reel">
       <div className="grey-rose-reel-media">
         {playing ? (
-          <video src={`/images/work/grey-rose/reels/${slug}.mp4`} poster={`/images/work/grey-rose/reels/${slug}.jpg`} controls autoPlay preload="metadata" playsInline aria-label={`Gray Rose reel: ${title}`} />
+          <video src={`/images/work/grey-rose/reels/${slug}.mp4`} poster={`/images/work/grey-rose/reels/${slug}.jpg`} controls autoPlay preload="metadata" playsInline aria-label={`Grey Rose reel: ${title}`} />
         ) : (
-          <button type="button" className="grey-rose-reel-poster" onClick={() => setPlaying(true)} aria-label={`Play Gray Rose reel: ${title}`}>
+          <button type="button" className="grey-rose-reel-poster" onClick={() => setPlaying(true)} aria-label={`Play Grey Rose reel: ${title}`}>
             <img src={`/images/work/grey-rose/reels/${slug}.jpg`} alt="" loading="lazy" />
             <span aria-hidden="true">Play</span>
           </button>
@@ -3205,7 +3227,7 @@ function GreyRoseHeroFilm() {
         loop
         playsInline
         preload="metadata"
-        aria-label="Gray Rose exploring design, culture and craft in China"
+        aria-label="Grey Rose exploring design, culture and craft in China"
       />
       <button type="button" className="grey-rose-sound-control" onClick={toggleSound} aria-pressed={!muted}>
         {muted ? 'Play sound' : 'Sound on'}
@@ -3218,14 +3240,14 @@ function GreyRoseHeroFilm() {
 function GreyRoseSocialPage() {
   return (
     <>
-      <Seo title="Gray Rose Social Media Case Study | Modern Day" description="How Modern Day built a founder led social media and brand development system for Gray Rose through expertise, international sourcing and design reels." path="/work/grey-rose-social" />
+      <Seo title="Grey Rose Social Media Case Study | Modern Day" description="How Modern Day built a founder led social media and brand development system for Grey Rose through expertise, international sourcing and design reels." path="/work/grey-rose-social" />
       <Header />
       <main className="grey-rose-story">
         <section className="grey-rose-hero">
           <GreyRoseHeroFilm />
           <div className="grey-rose-hero-copy">
             <div className="grey-rose-hero-meta"><span>Digital / Social media</span><span>Brand development / Interior design</span></div>
-            <img src="/images/work/grey-rose/grey-rose-logo-ink.png" alt="Gray Rose" className="grey-rose-wordmark" />
+            <img src="/images/work/grey-rose/grey-rose-logo-ink.png" alt="Grey Rose" className="grey-rose-wordmark" />
             <h1>We turned a designer’s eye into a point of view people could follow.</h1>
             <p>Sixteen founder led films connect design judgment, international exposure, material intelligence and finished work into one recognisable presence.</p>
           </div>
@@ -3233,8 +3255,8 @@ function GreyRoseSocialPage() {
 
         <section className="grey-rose-premise">
           <span>The mandate</span>
-          <h2>The expertise was already there.<br />The content made it visible.</h2>
-          <p>Gray Rose needed more than a polished feed. The founder needed to be recognised as the thinking behind the studio. We built a reel system where every format reveals a different layer of her authority.</p>
+          <h2>The expertise was already there.{' '}The content made it visible.</h2>
+          <p>Grey Rose needed more than a polished feed. The founder needed to be recognised as the thinking behind the studio. We built a reel system where every format reveals a different layer of her authority.</p>
         </section>
 
         <section className="grey-rose-instagram" aria-labelledby="grey-rose-instagram-title">
@@ -3247,7 +3269,7 @@ function GreyRoseSocialPage() {
             {greyRoseInstagramPosts.map((post, index) => (
               <article className={`grey-rose-post grey-rose-post-${index + 1}`} key={post.image}>
                 <figure>
-                  <img src={`/images/work/grey-rose/posts/${post.image}`} alt={`Gray Rose editorial creative: ${post.title}`} loading="lazy" />
+                  <img src={`/images/work/grey-rose/posts/${post.image}`} alt={`Grey Rose editorial creative: ${post.title}`} loading="lazy" />
                   <figcaption><span>{post.label}</span></figcaption>
                 </figure>
                 <h3>{post.title}</h3>
@@ -3257,15 +3279,15 @@ function GreyRoseSocialPage() {
           </div>
         </section>
 
-        <section className="grey-rose-identity" aria-label="Gray Rose brand identity">
+        <section className="grey-rose-identity" aria-label="Grey Rose brand identity">
           <div className="grey-rose-identity-board">
-            <img src="/images/work/grey-rose/reels/sumadhura.jpg" alt="A completed Gray Rose bedroom interior" loading="lazy" />
+            <img src="/images/work/grey-rose/reels/sumadhura.jpg" alt="A completed Grey Rose bedroom interior" loading="lazy" />
           </div>
           <div className="grey-rose-identity-copy">
             <span>One visual world</span>
-            <h2>Calm in tone.<br />Certain in voice.</h2>
-            <p>The existing Gray Rose identity gave the content its restraint. Dusty rose, warm neutrals, clean typography and considered space keep the founder’s knowledge at the centre.</p>
-            <img src="/images/work/grey-rose/grey-rose-logo-ink.png" alt="Gray Rose black logo" loading="lazy" />
+            <h2>Calm in tone.{' '}Certain in voice.</h2>
+            <p>The existing Grey Rose identity gave the content its restraint. Dusty rose, warm neutrals, clean typography and considered space keep the founder’s knowledge at the centre.</p>
+            <img src="/images/work/grey-rose/grey-rose-logo-ink.png" alt="Grey Rose black logo" loading="lazy" />
           </div>
         </section>
 
@@ -3284,31 +3306,31 @@ function GreyRoseSocialPage() {
         </div>
 
         <section className="grey-rose-global-proof">
-          <header><span>Brand development in motion</span><h2>Every trip added<br />to the authority.</h2><p>International footage creates more than visual variety. It shows an active practice of looking, learning and selecting, then connects those observations back to the spaces Gray Rose creates.</p></header>
+          <header><span>Brand development in motion</span><h2>Every trip added{' '}to the authority.</h2><p>International footage creates more than visual variety. It shows an active practice of looking, learning and selecting, then connects those observations back to the spaces Grey Rose creates.</p></header>
           <div>
-            <figure><img src="/images/work/grey-rose/reels/bali.jpg" alt="Gray Rose exploring craft and interiors in Bali" loading="lazy" /><figcaption>Bali / Atmosphere and craft</figcaption></figure>
-            <figure><img src="/images/work/grey-rose/reels/exploring-china.jpg" alt="Gray Rose exploring design districts in China" loading="lazy" /><figcaption>China / Markets and design culture</figcaption></figure>
-            <figure><img src="/images/work/grey-rose/reels/sourcing-three-countries.jpg" alt="Gray Rose examining materials for international sourcing" loading="lazy" /><figcaption>Global sourcing / Material judgment</figcaption></figure>
+            <figure><img src="/images/work/grey-rose/reels/bali.jpg" alt="Grey Rose exploring craft and interiors in Bali" loading="lazy" /><figcaption>Bali / Atmosphere and craft</figcaption></figure>
+            <figure><img src="/images/work/grey-rose/reels/exploring-china.jpg" alt="Grey Rose exploring design districts in China" loading="lazy" /><figcaption>China / Markets and design culture</figcaption></figure>
+            <figure><img src="/images/work/grey-rose/reels/sourcing-three-countries.jpg" alt="Grey Rose examining materials for international sourcing" loading="lazy" /><figcaption>Global sourcing / Material judgment</figcaption></figure>
           </div>
         </section>
 
         <section className="grey-rose-brand-system">
-          <div className="grey-rose-system-copy"><span>One connected presence</span><h2>Voice.<br />World.<br />Proof.</h2></div>
+          <div className="grey-rose-system-copy"><span>One connected presence</span><h2>Voice.{' '}World.{' '}Proof.</h2></div>
           <div className="grey-rose-system-images">
-            <img src="/images/work/grey-rose/archive/gr-03.jpg" alt="Gray Rose brand presentation" loading="lazy" />
-            <img src="/images/work/grey-rose/archive/gr-06.jpg" alt="Gray Rose colour and material system" loading="lazy" />
-            <img src="/images/work/grey-rose/archive/gr-08.jpg" alt="Gray Rose stationery applications" loading="lazy" />
+            <img src="/images/work/grey-rose/archive/gr-03.jpg" alt="Grey Rose brand presentation" loading="lazy" />
+            <img src="/images/work/grey-rose/archive/gr-06.jpg" alt="Grey Rose colour and material system" loading="lazy" />
+            <img src="/images/work/grey-rose/archive/gr-08.jpg" alt="Grey Rose stationery applications" loading="lazy" />
           </div>
           <p>The identity creates recognition. The founder creates trust. The reel system brings both together often enough to build a memorable brand in public.</p>
         </section>
 
         <section className="grey-rose-scope">
-          <div><span>Scope</span><p>Social strategy<br />Founder positioning<br />Creative direction<br />International production<br />Reels and editing<br />Brand development</p></div>
-          <blockquote>Not a designer placed in front of a camera.<br />An expert given a platform.</blockquote>
-          <a href="/contact">Build a visible point of view <Arrow /></a>
+          <div><span>Scope</span><p>Social strategy{' '}Founder positioning{' '}Creative direction{' '}International production{' '}Reels and editing{' '}Brand development</p></div>
+          <blockquote>Not a designer placed in front of a camera.{' '}An expert given a platform.</blockquote>
+          <a href="/contact">Build a visible point of view </a>
         </section>
 
-        <section className="grey-rose-next"><span>More Digital work</span><h2>Build the presence.<br />Keep it moving.</h2><a href="/work/digital">View Digital projects <Arrow /></a></section>
+        <section className="grey-rose-next"><span>More Digital work</span><h2>Build the presence.{' '}Keep it moving.</h2><a href="/work/digital">View Digital projects </a></section>
       </main>
       <PageFooter />
     </>
@@ -3384,18 +3406,18 @@ function HeliosSocialPageLegacy() {
           <div className="helios-watch-grid">
             <article>
               <iframe src="https://www.instagram.com/reel/DJEuc4Gqnbz/embed/" title="Helios Stone. Every stone has a story." loading="lazy" allowFullScreen />
-              <footer><span>01 / Origin</span><a href="https://www.instagram.com/reel/DJEuc4Gqnbz/">Open reel <Arrow /></a></footer>
+              <footer><span>01 / Origin</span><a href="https://www.instagram.com/reel/DJEuc4Gqnbz/">Open reel </a></footer>
             </article>
             <article>
               <iframe src="https://www.instagram.com/reel/DYwzCfdzw_8/embed/" title="Helios Stone. Curated marble collection." loading="lazy" allowFullScreen />
-              <footer><span>02 / Collection</span><a href="https://www.instagram.com/reel/DYwzCfdzw_8/">Open reel <Arrow /></a></footer>
+              <footer><span>02 / Collection</span><a href="https://www.instagram.com/reel/DYwzCfdzw_8/">Open reel </a></footer>
             </article>
             <article>
               <iframe src="https://www.instagram.com/p/DY2CLUdE4TC/embed/" title="Helios Stone. Material experience." loading="lazy" allowFullScreen />
-              <footer><span>03 / Experience</span><a href="https://www.instagram.com/p/DY2CLUdE4TC/">Open post <Arrow /></a></footer>
+              <footer><span>03 / Experience</span><a href="https://www.instagram.com/p/DY2CLUdE4TC/">Open post </a></footer>
             </article>
           </div>
-          <a className="helios-all-reels" href="https://www.instagram.com/heliosstone/reels/">View the full Helios reel library <Arrow /></a>
+          <a className="helios-all-reels" href="https://www.instagram.com/heliosstone/reels/">View the full Helios reel library </a>
         </section>
 
         <section className="helios-cadence">
@@ -3411,17 +3433,17 @@ function HeliosSocialPageLegacy() {
 
         <section className="helios-principle">
           <span>Social principle</span>
-          <blockquote>Do not shrink the material.<br />Use the screen to reveal its scale.</blockquote>
+          <blockquote>Do not shrink the material.{' '}Use the screen to reveal its scale.</blockquote>
         </section>
 
         <section className="helios-outcome">
           <div><span>Scope</span><p data-cms-field="scope">{heliosRecord.scope.join('\n')}</p></div>
-          <div><span>Audience</span><p>Architects<br />Interior designers<br />Homeowners<br />Material specifiers</p></div>
-          <a href="https://www.instagram.com/heliosstone/">Visit Helios on Instagram <Arrow /></a>
+          <div><span>Audience</span><p>Architects{' '}Interior designers{' '}Homeowners{' '}Material specifiers</p></div>
+          <a href="https://www.instagram.com/heliosstone/">Visit Helios on Instagram </a>
         </section>
 
         <section className="helios-next">
-          <span>More work</span><h2>Design the system.<br />Keep it moving.</h2><a href="/work/digital">View digital projects <Arrow /></a>
+          <span>More work</span><h2>Design the system.{' '}Keep it moving.</h2><a href="/work/digital">View digital projects </a>
         </section>
       </main>
       <PageFooter />
@@ -3453,16 +3475,16 @@ function HeliosSocialPage() {
       <Header />
       <main className="helios-story">
         <section className="helios-story-open">
-          <div className="helios-story-title"><span>Helios Stone / Social media</span><h1>We made stone<br />move, speak<br />and perform.</h1><p>A multi format content system engineered to turn material expertise into attention, authority and sustained market momentum.</p></div>
+          <div className="helios-story-title"><span>Helios Stone / Social media</span><h1>We made stone{' '}move, speak{' '}and perform.</h1><p>A multi format content system engineered to turn material expertise into attention, authority and sustained market momentum.</p></div>
           <div className="helios-micro"><video className="helios-micro-video" src="/images/work/helios/social/microdrama.mp4" autoPlay muted loop playsInline controls preload="metadata" aria-label="Helios Stone microdrama" /></div>
         </section>
 
         <section className="helios-story-premise">
-          <span>Opening act / Microdrama</span><h2>Start with a story.<br />Earn the product reveal.</h2><p>Instead of opening with another slab, we used microdrama to create tension, character and a reason to keep watching. The product enters as part of the narrative, giving Helios a format that behaves like entertainment while still carrying commercial intent.</p>
+          <span>Opening act / Microdrama</span><h2>Start with a story.{' '}Earn the product reveal.</h2><p>Instead of opening with another slab, we used microdrama to create tension, character and a reason to keep watching. The product enters as part of the narrative, giving Helios a format that behaves like entertainment while still carrying commercial intent.</p>
         </section>
 
         <section className="helios-grid-shift">
-          <header><span>Before / After</span><h2>From scattered posts<br />to a recognisable<br />brand world.</h2><p>Helios did not need more content. It needed coherence. We built one visual system for material, light, typography, framing and brand placement, so every post now strengthens the next.</p></header>
+          <header><span>Before / After</span><h2>From scattered posts{' '}to a recognisable{' '}brand world.</h2><p>Helios did not need more content. It needed coherence. We built one visual system for material, light, typography, framing and brand placement, so every post now strengthens the next.</p></header>
           <div className="helios-grid-comparison">
             <figure className="helios-grid-before"><figcaption><span>Before</span><div><strong>Individual posts.<br />No shared visual rhythm.</strong><p>Formats, subjects and art direction changed from post to post. The feed communicated activity, but the brand was difficult to recognise at a glance.</p></div></figcaption><div className="helios-grid-feed"><img src="/images/work/helios/social/grid-before.jpg" alt="The Helios Stone Instagram grid before Modern Day, showing inconsistent formats and visual styles" loading="lazy" /></div></figure>
             <figure className="helios-grid-after"><figcaption><span>After</span><div><strong>One feed.<br />One recognisable system.</strong><p>A controlled language of stone, light, space, type and brand placement gives the grid a clear rhythm and an unmistakable Helios presence.</p></div></figcaption><div className="helios-grid-feed"><img src="/images/work/helios/social/grid-after.jpg" alt="The Helios Stone Instagram grid maintained by Modern Day, showing a consistent and elegant visual system" loading="lazy" /></div></figure>
@@ -3470,36 +3492,36 @@ function HeliosSocialPage() {
         </section>
 
         <section className="helios-content-map">
-          <header><span>The operating system</span><h2>One feed.<br />Four engines.</h2></header>
+          <header><span>The operating system</span><h2>One feed.{' '}Four engines.</h2></header>
           <div><article><b>01</b><h3>Founder EGC</h3><p>Human authority and material education.</p></article><article><b>02</b><h3>Blender motion</h3><p>Impossible product worlds built in 3D.</p></article><article><b>03</b><h3>Photography</h3><p>Scale, craft and the store as experience.</p></article><article><b>04</b><h3>Render posts</h3><p>Controlled product desire for the daily feed.</p></article></div>
         </section>
 
         <section className="helios-renders">
-          <header><span>Product renders / Static</span><h2>Art direct<br />every surface.</h2><p>These are not catalogue images. Each render controls material, light, scale and composition so the stone reads as an object of desire before it becomes a specification.</p></header>
+          <header><span>Product renders / Static</span><h2>Art direct{' '}every surface.</h2><p>These are not catalogue images. Each render controls material, light, scale and composition so the stone reads as an object of desire before it becomes a specification.</p></header>
           <div className="helios-render-grid">{heliosRenderFrames.map((src,index)=><figure key={src}><img src={src} alt={`Helios product render ${index+1}`} loading="lazy" /></figure>)}</div>
         </section>
 
         <section className="helios-motion">
-          <header><span>Blender films / Motion</span><h2>Material,<br />directed in motion.</h2><p>Using Blender, we choreograph camera, light, reflection and transformation around the product. The resulting films make physical material behave with the pace and spectacle expected on a social screen.</p></header>
+          <header><span>Blender films / Motion</span><h2>Material,{' '}directed in motion.</h2><p>Using Blender, we choreograph camera, light, reflection and transformation around the product. The resulting films make physical material behave with the pace and spectacle expected on a social screen.</p></header>
           <div>{heliosMotion.map(([code,title])=><article key={code}><HeliosInstagram code={code} title={`Helios ${title}`} /><span>{title}</span></article>)}</div>
         </section>
 
         <section className="helios-photography">
-          <header><span>Original photography</span><h2>The store is<br />part of the story.</h2><p>Photography makes scale credible. We capture the experience centre, the material and the details that renders cannot replace, giving architects and buyers a sense of being there before they visit.</p></header>
+          <header><span>Original photography</span><h2>The store is{' '}part of the story.</h2><p>Photography makes scale credible. We capture the experience centre, the material and the details that renders cannot replace, giving architects and buyers a sense of being there before they visit.</p></header>
           <div>{heliosPhotoFrames.map((src,index)=><img src={src} alt={`Helios store and material photograph ${index+1}`} loading="lazy" key={src} />)}</div>
         </section>
 
         <section className="helios-egc">
-          <header><span>Founder led EGC</span><h2>Expertise needs<br />a human voice.</h2><p>The founder speaks directly, for good reason. Knowledge becomes accessible, conviction becomes visible and the audience learns to associate Helios with informed judgment, not just inventory.</p></header>
+          <header><span>Founder led EGC</span><h2>Expertise needs{' '}a human voice.</h2><p>The founder speaks directly, for good reason. Knowledge becomes accessible, conviction becomes visible and the audience learns to associate Helios with informed judgment, not just inventory.</p></header>
           <div>{heliosEgc.map(([code,title])=><article key={code}><HeliosInstagram code={code} title={`Helios founder EGC ${title}`} /><span>{title}</span></article>)}</div>
         </section>
 
-        <section className="helios-instagram-exit"><span>Continue exploring</span><p>See how the complete content system lives together on the Helios feed.</p><a href="https://www.instagram.com/heliosstone/" target="_blank" rel="noreferrer">Visit Helios on Instagram <Arrow /></a></section>
+        <section className="helios-instagram-exit"><span>Continue exploring</span><p>See how the complete content system lives together on the Helios feed.</p><a href="https://www.instagram.com/heliosstone/" target="_blank" rel="noreferrer">Visit Helios on Instagram </a></section>
 
         <section className="helios-publishing">
-          <span>Publishing architecture</span><h2>Reels create reach.<br />Carousels build depth.<br />Posts hold recognition.</h2><p>The formats work as a portfolio, not isolated uploads. Video earns attention. Carousels reward consideration. Static posts create rhythm and memory. Together they turn the Helios page into an always on market asset.</p>
+          <span>Publishing architecture</span><h2>Reels create reach.{' '}Carousels build depth.{' '}Posts hold recognition.</h2><p>The formats work as a portfolio, not isolated uploads. Video earns attention. Carousels reward consideration. Static posts create rhythm and memory. Together they turn the Helios page into an always on market asset.</p>
         </section>
-        <section className="helios-story-close"><span>Strategy / Creative direction / Production / Social media</span><blockquote>Not content for the calendar.<br />A system built for traction.</blockquote><a href="/contact">Build your content engine <Arrow /></a></section>
+        <section className="helios-story-close"><span>Strategy / Creative direction / Production / Social media</span><blockquote>Not content for the calendar.{' '}A system built for traction.</blockquote><a href="/contact">Build your content engine </a></section>
       </main>
       <PageFooter />
     </>
@@ -3551,7 +3573,7 @@ function AgarthaSocialPage() {
           <div className="agartha-land-note"><span>25 / Acres</span><p>The visual language stays close to the ground: mineral colour, unhurried frames and enough silence for the landscape to register.</p></div>
         </section>
         <section className="agartha-pillars">
-          <header><span>Content system</span><h2>One world.<br />Three lenses.</h2></header>
+          <header><span>Content system</span><h2>One world.{' '}Three lenses.</h2></header>
           <article><span>01 / Land</span><h3>Begin with what cannot be manufactured.</h3><p>Forest, soil, season and sky establish a sense of place before a sales message enters the frame.</p></article>
           <article><span>02 / Living</span><h3>Show the rituals, not the amenities list.</h3><p>Food forests, earthen retreats, water and wellness become moments people can imagine inhabiting.</p></article>
           <article><span>03 / Proof</span><h3>Let progress make the promise credible.</h3><p>Materials, makers and construction stories turn a forward looking vision into visible evidence.</p></article>
@@ -3564,17 +3586,17 @@ function AgarthaSocialPage() {
           <figure className="wide"><img data-cms-image="5" src={imageUrl(5)} alt={gallery[5]?.alt || ''} /><figcaption>A future made tangible</figcaption></figure>
         </section>
         <section className="agartha-watch">
-          <header><div><span>Selected social</span><h2>See the story<br />in motion.</h2></div><p>Reels move between context, craft and connectivity, each one adding a new piece to the world.</p></header>
+          <header><div><span>Selected social</span><h2>See the story{' '}in motion.</h2></div><p>Reels move between context, craft and connectivity, each one adding a new piece to the world.</p></header>
           <div className="agartha-watch-grid">
-            <article><iframe src="https://www.instagram.com/reel/DLCxMEIPO6j/embed/" title="Agartha earth construction reel" loading="lazy" allowFullScreen /><footer><span>01 / Material</span><a href="https://www.instagram.com/reel/DLCxMEIPO6j/">Open reel <Arrow /></a></footer></article>
-            <article><iframe src="https://www.instagram.com/reel/DXZVCUpE3kZ/embed/" title="Agartha Narsapur location reel" loading="lazy" allowFullScreen /><footer><span>02 / Place</span><a href="https://www.instagram.com/reel/DXZVCUpE3kZ/">Open reel <Arrow /></a></footer></article>
-            <article><iframe src="https://www.instagram.com/reel/DMfhKyYPeYG/embed/" title="Agartha sustainable community reel" loading="lazy" allowFullScreen /><footer><span>03 / Vision</span><a href="https://www.instagram.com/reel/DMfhKyYPeYG/">Open reel <Arrow /></a></footer></article>
+            <article><iframe src="https://www.instagram.com/reel/DLCxMEIPO6j/embed/" title="Agartha earth construction reel" loading="lazy" allowFullScreen /><footer><span>01 / Material</span><a href="https://www.instagram.com/reel/DLCxMEIPO6j/">Open reel </a></footer></article>
+            <article><iframe src="https://www.instagram.com/reel/DXZVCUpE3kZ/embed/" title="Agartha Narsapur location reel" loading="lazy" allowFullScreen /><footer><span>02 / Place</span><a href="https://www.instagram.com/reel/DXZVCUpE3kZ/">Open reel </a></footer></article>
+            <article><iframe src="https://www.instagram.com/reel/DMfhKyYPeYG/embed/" title="Agartha sustainable community reel" loading="lazy" allowFullScreen /><footer><span>03 / Vision</span><a href="https://www.instagram.com/reel/DMfhKyYPeYG/">Open reel </a></footer></article>
           </div>
-          <a className="agartha-instagram" href="https://www.instagram.com/agartha_by_modcon/">Visit Agartha on Instagram <Arrow /></a>
+          <a className="agartha-instagram" href="https://www.instagram.com/agartha_by_modcon/">Visit Agartha on Instagram </a>
         </section>
-        <section className="agartha-principle"><span>Digital principle</span><blockquote>Do not sell the plot.<br />Reveal the life around it.</blockquote></section>
-        <section className="agartha-outcome"><div><span>Scope</span><p data-cms-field="scope">{record.scope.join('\n')}</p></div><div><span>Audience</span><p>Second home buyers<br />Investors guided by nature<br />Families seeking retreat<br />Design conscious homeowners</p></div><a href="https://www.agartha.in/">Explore Agartha <Arrow /></a></section>
-        <section className="agartha-next"><span>More work</span><h2>Build the world.<br />Then keep it alive.</h2><a href="/work/digital">View digital projects <Arrow /></a></section>
+        <section className="agartha-principle"><span>Digital principle</span><blockquote>Do not sell the plot.{' '}Reveal the life around it.</blockquote></section>
+        <section className="agartha-outcome"><div><span>Scope</span><p data-cms-field="scope">{record.scope.join('\n')}</p></div><div><span>Audience</span><p>Second home buyers{' '}Investors guided by nature{' '}Families seeking retreat{' '}Design conscious homeowners</p></div><a href="https://www.agartha.in/">Explore Agartha </a></section>
+        <section className="agartha-next"><span>More work</span><h2>Build the world.{' '}Then keep it alive.</h2><a href="/work/digital">View digital projects </a></section>
       </main>
       <PageFooter />
     </>
@@ -3664,13 +3686,13 @@ function EggBreakPage() {
             <h1 data-cms-field="title">{record.title}</h1>
             <strong>From one crack, an entire world.</strong>
             <p data-cms-field="summary">{record.summary}</p>
-            <a href="#world">Enter the world <Arrow /></a>
+            <a href="#world">Enter the world </a>
           </div>
         </section>
 
         <section className="egg-thesis" id="world">
           <span className="egg-kicker">The premise</span>
-          <h2>One unfamiliar product.<br />One instantly familiar world.</h2>
+          <h2>One unfamiliar product.{' '}One instantly familiar world.</h2>
           <p>Liquid egg can sound industrial. EggBreak needed to feel precise enough for a production kitchen, simple enough for a first time buyer and memorable enough to create its own category. So every useful answer became a designed touchpoint.</p>
           <div><span>Object</span><span>Identity</span><span>Characters</span><span>Story</span><span>Movement</span></div>
         </section>
@@ -3684,7 +3706,7 @@ function EggBreakPage() {
         </section>
 
         <section className="egg-identity">
-          <header><span>01 / Identity</span><h2>The name is<br />inside the mark.</h2><p>EggBreak did not need an abstract symbol. It needed an idea people could decode in seconds. The mark turns the name, the product and the act of using it into one compact piece of recognition.</p></header>
+          <header><span>01 / Identity</span><h2>The name is{' '}inside the mark.</h2><p>EggBreak did not need an abstract symbol. It needed an idea people could decode in seconds. The mark turns the name, the product and the act of using it into one compact piece of recognition.</p></header>
           <div className="egg-logo-anatomy">
             <article>
               <figure><img data-cms-image="28" src={imageUrl(28)} alt={gallery[28]?.alt || ''} loading="lazy" /></figure>
@@ -3724,7 +3746,7 @@ function EggBreakPage() {
         </section>
 
         <section className="egg-development">
-          <header><span>Object archive / Development</span><h2>Designed in<br />three dimensions.</h2><p>The label came after the object. We worked through proportion, shoulder transition, grip clearance, wall thickness, cap geometry and the relationship between the measurement scale and the hand.</p></header>
+          <header><span>Object archive / Development</span><h2>Designed in{' '}three dimensions.</h2><p>The label came after the object. We worked through proportion, shoulder transition, grip clearance, wall thickness, cap geometry and the relationship between the measurement scale and the hand.</p></header>
           <div>
             <figure><img data-cms-image="23" src={imageUrl(23)} alt={gallery[23]?.alt || ''} loading="lazy" /><figcaption><span>Development plate 01</span><span>Orthographic / Grip / Shoulder</span></figcaption></figure>
             <figure><img data-cms-image="24" src={imageUrl(24)} alt={gallery[24]?.alt || ''} loading="lazy" /><figcaption><span>Development plate 02</span><span>Wireframe / Clay / Production form</span></figcaption></figure>
@@ -3732,7 +3754,7 @@ function EggBreakPage() {
         </section>
 
         <section className="egg-use">
-          <header><span>04 / Object evidence</span><h2>Three actions.<br />One resolved object.</h2><p>Every formal decision earns its place through use. The bottle makes weight manageable, quantity visible and movement direct.</p></header>
+          <header><span>04 / Object evidence</span><h2>Three actions.{' '}One resolved object.</h2><p>Every formal decision earns its place through use. The bottle makes weight manageable, quantity visible and movement direct.</p></header>
           <div className="egg-use-grid">
             <article>
               <figure><img data-cms-image="25" src={imageUrl(25)} alt={gallery[25]?.alt || ''} loading="lazy" /></figure>
@@ -3745,14 +3767,14 @@ function EggBreakPage() {
           </div>
           <div className="egg-use-footer">
             <article><span>03 / Pour</span><h3>From cold storage to service in one move.</h3><p>The stable square base, broad shoulder and direct cap geometry create a controlled path from carrying to opening to pouring.</p></article>
-            <div className="egg-metric"><span>30</span><p>whole eggs<br />in one handled format</p></div>
+            <div className="egg-metric"><span>30</span><p>whole eggs{' '}in one handled format</p></div>
           </div>
         </section>
 
         <section className="egg-characters">
           <header>
             <span>05 / Character world</span>
-            <h2>Five voices.<br />One family.</h2>
+            <h2>Five voices.{' '}One family.</h2>
             <p>Technical products ask for explanation. We gave EggBreak a cast that could do it with expression, timing and point of view. Each character carries a different conversational role; together they make the brand feel alive.</p>
           </header>
           <div className="egg-character-stage">
@@ -3766,7 +3788,7 @@ function EggBreakPage() {
         </section>
 
         <section className="egg-brochure">
-          <header><span>06 / Editorial system</span><h2>A brochure<br />that talks back.</h2><p>Most brochures speak at the reader. This one stages a conversation. Cut in the silhouette of an egg, its characters ask what a buyer would ask, answer without jargon, then reveal the source, process and proof of the cold chain. Information becomes dialogue; the brochure becomes another character.</p></header>
+          <header><span>06 / Editorial system</span><h2>A brochure{' '}that talks back.</h2><p>Most brochures speak at the reader. This one stages a conversation. Cut in the silhouette of an egg, its characters ask what a buyer would ask, answer without jargon, then reveal the source, process and proof of the cold chain. Information becomes dialogue; the brochure becomes another character.</p></header>
           <figure className="egg-brochure-hero"><img data-cms-image="6" src={imageUrl(6)} alt={gallery[6]?.alt || ''} loading="lazy" /><figcaption><span>Editorial object cut to shape</span><span>Cover / Dialogue / Process</span></figcaption></figure>
           <div className="egg-brochure-spreads">
             <figure><img data-cms-image="13" src={imageUrl(13)} alt={gallery[13]?.alt || ''} loading="lazy" /><figcaption><span>01 / Conversation</span><span>Doubt  → answer  → confidence</span></figcaption></figure>
@@ -3783,7 +3805,7 @@ function EggBreakPage() {
         </section>
 
         <section className="egg-fleet">
-          <header><span>08 / Fleet</span><h2>The world<br />went to work.</h2><p>The system left the page and entered the city. Refrigerated trucks became the largest objects in the identity: yellow moving rooms where the logo, the question and the character family could be read at traffic speed.</p></header>
+          <header><span>08 / Fleet</span><h2>The world{' '}went to work.</h2><p>The system left the page and entered the city. Refrigerated trucks became the largest objects in the identity: yellow moving rooms where the logo, the question and the character family could be read at traffic speed.</p></header>
           <figure>
             <img data-cms-image="27" src={imageUrl(27)} alt={gallery[27]?.alt || ''} loading="lazy" />
             <figcaption><span>3D fleet installation</span><span>Both sides / Cab / Rear doors</span></figcaption>
@@ -3792,14 +3814,14 @@ function EggBreakPage() {
 
         <section className="egg-outcome">
           <div><span>Scope</span><p data-cms-field="scope">{record.scope.join('\n')}</p></div>
-          <blockquote>Not a pack.<br />A whole world.</blockquote>
-          <a href="/work/design">View design projects <Arrow /></a>
+          <blockquote>Not a pack.{' '}A whole world.</blockquote>
+          <a href="/work/design">View design projects </a>
         </section>
 
         <section className="egg-next">
           <span>More work</span>
-          <h2>When the category is new,<br />design every way in.</h2>
-          <a href="/contact">Build the next one <Arrow /></a>
+          <h2>When the category is new,{' '}design every way in.</h2>
+          <a href="/contact">Build the next one </a>
         </section>
       </main>
       <PageFooter />
@@ -3906,38 +3928,38 @@ function PandoraPage() {
         <section className="pandora-premise">
           <p className="pandora-label">The premise</p>
           <div className="pandora-orbit" aria-hidden="true"><i><b /></i></div>
-          <div className="pandora-premise-copy pandora-reveal"><h2>The night needed<br />its own gravity.</h2><p>Pandora was conceived as a premium tap room and cocktail bar where mystery feels inviting, not obscure. The identity uses the moon as a point of recognition: a symbol of rhythm, transformation and the promise that something begins after sunset.</p></div>
+          <div className="pandora-premise-copy pandora-reveal"><h2>The night needed{' '}its own gravity.</h2><p>Pandora was conceived as a premium tap room and cocktail bar where mystery feels inviting, not obscure. The identity uses the moon as a point of recognition: a symbol of rhythm, transformation and the promise that something begins after sunset.</p></div>
         </section>
 
         <section className="pandora-logo-story">
-          <header className="pandora-reveal"><span>01 / Identity</span><h2>The moon<br />completes<br />the name.</h2><p>Placed inside the wordmark, the moon is both letterform and atmosphere. It gives a poised serif identity one unforgettable interruption.</p></header>
+          <header className="pandora-reveal"><span>01 / Identity</span><h2>The moon{' '}completes{' '}the name.</h2><p>Placed inside the wordmark, the moon is both letterform and atmosphere. It gives a poised serif identity one unforgettable interruption.</p></header>
           <figure><img src={pandoraImages[2]} alt="Pandora wordmark system and red menu applications" loading="lazy" /></figure>
         </section>
 
         <section className="pandora-eclipse">
-          <div className="pandora-eclipse-copy pandora-reveal"><span>02 / Colour</span><h2>Black holds the mystery.<br />Red brings the heat.</h2><p>Night black creates depth. Eclipse red carries appetite, energy and theatrical tension. Moon white keeps the identity legible at its most atmospheric.</p></div>
+          <div className="pandora-eclipse-copy pandora-reveal"><span>02 / Colour</span><h2>Black holds the mystery.{' '}Red brings the heat.</h2><p>Night black creates depth. Eclipse red carries appetite, energy and theatrical tension. Moon white keeps the identity legible at its most atmospheric.</p></div>
           <figure><img src={pandoraImages[3]} alt="Moonrise and cocktail still life in Pandora's orange red palette" loading="lazy" /></figure>
         </section>
 
         <section className="pandora-nightlife">
-          <header className="pandora-reveal"><span>03 / Image world</span><h2>Every drink<br />becomes a phase.</h2><p>Hard light, deep shadow, red warmth and reflective glass turn ordinary service moments into scenes from a night already in motion.</p></header>
+          <header className="pandora-reveal"><span>03 / Image world</span><h2>Every drink{' '}becomes a phase.</h2><p>Hard light, deep shadow, red warmth and reflective glass turn ordinary service moments into scenes from a night already in motion.</p></header>
           <div className="pandora-night-grid"><figure><img src={pandoraImages[1]} alt="Pandora cocktail art direction and social imagery" loading="lazy" /></figure><figure><img src={pandoraImages[4]} alt="Pandora cocktail triptych with lunar wordmark" loading="lazy" /></figure></div>
         </section>
 
         <section className="pandora-menu">
           <figure><img src={pandoraImages[5]} alt="Pandora cocktail menu and moon wordmark applications" loading="lazy" /></figure>
-          <div className="pandora-reveal"><span>04 / Menu system</span><h2>The identity arrives<br />before the order.</h2><p>The menu carries the same restraint as the wordmark, letting the moon, glassware and warm reflections turn the table into a branded surface.</p></div>
+          <div className="pandora-reveal"><span>04 / Menu system</span><h2>The identity arrives{' '}before the order.</h2><p>The menu carries the same restraint as the wordmark, letting the moon, glassware and warm reflections turn the table into a branded surface.</p></div>
         </section>
 
         <section className="pandora-world">
           <img src={pandoraImages[6]} alt="Pandora hospitality experience, menu and overhead drinks" loading="lazy" />
-          <div><span>05 / Brand world</span><h2>Designed to be<br />felt before<br />it is visited.</h2></div>
+          <div><span>05 / Brand world</span><h2>Designed to be{' '}felt before{' '}it is visited.</h2></div>
         </section>
 
         <section className="pandora-close">
           <span>Identity / Art direction / Menu system / Brand world</span>
-          <blockquote>Not simply a bar.<br />A world with its own moon.</blockquote>
-          <a href="/contact">Build the next world <Arrow /></a>
+          <blockquote>Not simply a bar.{' '}A world with its own moon.</blockquote>
+          <a href="/contact">Build the next world </a>
         </section>
       </main>
       <PageFooter />
@@ -4009,7 +4031,7 @@ function DesignCommunePage() {
           <div className="dc-hero-grid" aria-hidden="true" />
           <div className="dc-hero-copy">
             <span>Brand identity / Spatial design</span>
-            <h1>Two initials.<br />One continuous<br /><em>space.</em></h1>
+            <h1>Two initials.{' '}One continuous{' '}<em>space.</em></h1>
             <p>Design Commune needed more than a signature. It needed a structure that could hold architecture, collaboration and the possibility of what comes next.</p>
           </div>
           <div className="dc-hero-symbol">
@@ -4028,7 +4050,7 @@ function DesignCommunePage() {
         <section className="dc-sketch-story">
           <header className="dc-reveal">
             <span>Exploration / 02</span>
-            <h2>The spark was not a shape.<br />It was a connection.</h2>
+            <h2>The spark was not a shape.{' '}It was a connection.</h2>
             <p>The sketches tested four ideas at once: pure initials, architectural forms, community, and a continuous path. The selected direction holds all four without forcing any one of them.</p>
           </header>
           <figure>
@@ -4038,7 +4060,7 @@ function DesignCommunePage() {
         </section>
 
         <section className="dc-modular">
-          <header className="dc-reveal"><span>Construction / 03</span><h2>One module.<br />A complete system.</h2><p>A single rounded unit establishes the width, corner logic and rhythm. Repetition builds the field. Subtraction reveals the mark.</p></header>
+          <header className="dc-reveal"><span>Construction / 03</span><h2>One module.{' '}A complete system.</h2><p>A single rounded unit establishes the width, corner logic and rhythm. Repetition builds the field. Subtraction reveals the mark.</p></header>
           <div className="dc-module-stage" aria-label="The Design Commune mark assembled from a modular grid">
             <div className="dc-module-grid">{moduleMap.map((active, index) => <i className={`dc-module ${active ? 'on' : ''}`} key={index} />)}</div>
             <div className="dc-module-key"><i /><span>Base module<br /><b>X × X</b></span></div>
@@ -4046,7 +4068,7 @@ function DesignCommunePage() {
         </section>
 
         <section className="dc-continuity">
-          <div className="dc-continuity-copy dc-reveal"><span>Continuity / 04</span><h2>Designed<br />without end.</h2><p>A path travels through D and C, passes the interlock, and returns. It expresses a studio built on conversation, evolution and work that connects rather than concludes.</p></div>
+          <div className="dc-continuity-copy dc-reveal"><span>Continuity / 04</span><h2>Designed{' '}without end.</h2><p>A path travels through D and C, passes the interlock, and returns. It expresses a studio built on conversation, evolution and work that connects rather than concludes.</p></div>
           <div className="dc-path-stage">
             <DcMark className="dc-path-mark" />
             <svg viewBox="0 0 1000 700" aria-hidden="true"><path className="dc-path-line" d="M420 120 C180 70 100 180 105 350 C110 570 330 625 470 510 C565 430 405 305 495 185 C620 20 900 105 905 330 C910 540 735 630 590 535 C480 462 620 310 522 210 C460 146 390 170 420 120Z" /></svg>
@@ -4055,7 +4077,7 @@ function DesignCommunePage() {
         </section>
 
         <section className="dc-space">
-          <header className="dc-reveal"><span>Negative space / 05</span><h2>The voids<br />became rooms.</h2><p>The internal openings mirror the studio’s own subject: kitchens, wardrobes, rooms and the connections between them. Empty space becomes usable meaning.</p></header>
+          <header className="dc-reveal"><span>Negative space / 05</span><h2>The voids{' '}became rooms.</h2><p>The internal openings mirror the studio’s own subject: kitchens, wardrobes, rooms and the connections between them. Empty space becomes usable meaning.</p></header>
           <div className="dc-room-mark">
             <div className="dc-room dc-room-kitchen"><b>Kitchen</b><i /><i /><i /><i /></div>
             <div className="dc-room dc-room-wardrobe"><b>Wardrobe</b><i /><i /><i /><i /><i /></div>
@@ -4064,17 +4086,17 @@ function DesignCommunePage() {
         </section>
 
         <section className="dc-pattern">
-          <div className="dc-pattern-copy dc-reveal"><span>Pattern / 06</span><h2>Built to repeat.<br />Never made generic.</h2><p>The same connection point extends into a pattern language. On paper it guides rhythm. In space it becomes a screen. In leather it becomes texture.</p></div>
+          <div className="dc-pattern-copy dc-reveal"><span>Pattern / 06</span><h2>Built to repeat.{' '}Never made generic.</h2><p>The same connection point extends into a pattern language. On paper it guides rhythm. In space it becomes a screen. In leather it becomes texture.</p></div>
           <div className="dc-pattern-field" aria-hidden="true">{Array.from({ length: 48 }, (_, index) => <DcMark key={index} />)}</div>
         </section>
 
         <section className="dc-identity">
           <div className="dc-lockup-stage"><img src="/images/design-commune/logo-lockup.svg" alt="Design Commune full logo lockup" loading="lazy" /></div>
-          <div className="dc-identity-copy dc-reveal"><span>Identity / 07</span><h2>One symbol.<br />Many readings.</h2><p>D and C. Two rooms. A continuous route. A community held by a shared centre. The mark stays simple because the idea inside it is rich.</p><div className="dc-swatches"><i /><i /><i /><b>#CC0017 / #000000 / #F4F3F0</b></div></div>
+          <div className="dc-identity-copy dc-reveal"><span>Identity / 07</span><h2>One symbol.{' '}Many readings.</h2><p>D and C. Two rooms. A continuous route. A community held by a shared centre. The mark stays simple because the idea inside it is rich.</p><div className="dc-swatches"><i /><i /><i /><b>#CC0017 / #000000 / #F4F3F0</b></div></div>
         </section>
 
         <section className="dc-applications">
-          <header className="dc-reveal"><span>Applications / 08</span><h2>The system leaves<br />the drawing board.</h2><p>Embossed, printed, repeated or reduced to a small centre mark, the identity keeps its recognition across every physical touchpoint.</p></header>
+          <header className="dc-reveal"><span>Applications / 08</span><h2>The system leaves{' '}the drawing board.</h2><p>Embossed, printed, repeated or reduced to a small centre mark, the identity keeps its recognition across every physical touchpoint.</p></header>
           <div className="dc-application-grid">
             <figure className="wide"><img src="/images/design-commune/diary-red.png" alt="Red Design Commune diaries with embossed modular pattern" loading="lazy" /></figure>
             <figure><img src="/images/design-commune/card-white.png" alt="White Design Commune visiting cards with repeated mark pattern" loading="lazy" /></figure>
@@ -4088,7 +4110,7 @@ function DesignCommunePage() {
         <section className="dc-close">
           <span>Strategy / Identity / Modular system / Stationery</span>
           <blockquote><span>Designing together.</span><span>Growing together.</span></blockquote>
-          <div><a href="/work/design">View Design work <Arrow /></a><a href="/contact">Build the next world <Arrow /></a></div>
+          <div><a href="/work/design">View Design work </a><a href="/contact">Build the next world </a></div>
         </section>
       </main>
       <PageFooter />
@@ -4097,17 +4119,17 @@ function DesignCommunePage() {
 }
 
 const socialBatteryFlavors = [
-  { name: 'Cranberry and lime', code: 'Charge 01', color: 'Pink pulse', label: '/images/social-battery/labels/label-1.jpg' },
-  { name: 'Orange and cream', code: 'Charge 02', color: 'Orange boost', label: '/images/social-battery/labels/label-2.jpg' },
-  { name: 'Blueberry and vanilla', code: 'Charge 03', color: 'Violet focus', label: '/images/social-battery/labels/label-3.jpg' },
-  { name: 'Guava and chilli', code: 'Charge 04', color: 'Green surge', label: '/images/social-battery/labels/label-4.jpg' }
+  { name: 'Cranberry and lime', code: 'Charge 01', color: 'Pink pulse', label: '/social-battery/labels/label-1.jpg' },
+  { name: 'Orange and cream', code: 'Charge 02', color: 'Orange boost', label: '/social-battery/labels/label-2.jpg' },
+  { name: 'Blueberry and vanilla', code: 'Charge 03', color: 'Violet focus', label: '/social-battery/labels/label-3.jpg' },
+  { name: 'Guava and chilli', code: 'Charge 04', color: 'Green surge', label: '/social-battery/labels/label-4.jpg' }
 ];
 
 const socialBatteryMockups = [
-  ['/images/social-battery/generated/lineup-light-v2.jpg', 'Four Social Battery cans photographed in a bright white studio', 'The complete flavor family'],
-  ['/images/social-battery/generated/single-pink-v2.jpg', 'Pink cranberry and lime Social Battery can photographed on pale aluminum', 'Single can study'],
-  ['/images/social-battery/generated/steps-light-v2.jpg', 'Four Social Battery flavors arranged on pale aluminum steps', 'Stepped product study'],
-  ['/images/social-battery/generated/ice.jpg', 'Pink cranberry and lime Social Battery can set in crushed ice', 'Cold charge']
+  ['/social-battery/product-correct/cranberry-lime.png', 'Cranberry and lime Social Battery bottle in a red illuminated product setting', 'Cranberry and lime'],
+  ['/social-battery/product-correct/orange-cream.png', 'Orange and cream Social Battery bottle on a white studio background', 'Orange and cream'],
+  ['/social-battery/product-correct/blueberry-vanilla.png', 'Blueberry and vanilla Social Battery bottle in a violet liquid world', 'Blueberry and vanilla'],
+  ['/social-battery/product-correct/guava-chilli.png', 'Guava and chilli Social Battery bottle in a green liquid world', 'Guava and chilli']
 ];
 
 function SocialBatteryPage() {
@@ -4128,6 +4150,23 @@ function SocialBatteryPage() {
     return () => context.revert();
   }, []);
 
+  useEffect(() => {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const videos = Array.from(page.current?.querySelectorAll('.sb-campaign-video') || []);
+    if (reduced) return undefined;
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const video = entry.target;
+        if (!video.src) video.src = video.dataset.src;
+        video.play().catch(() => {});
+        observer.unobserve(video);
+      });
+    }, { rootMargin: '500px 0px' });
+    videos.forEach(video => observer.observe(video));
+    return () => observer.disconnect();
+  }, []);
+
   const gallery = (items, className = '') => (
     <div className={`sb-gallery ${className}`}>
       {items.map(([src, alt, caption], index) => (
@@ -4145,16 +4184,17 @@ function SocialBatteryPage() {
       <Header />
       <main className="sb-case" ref={page}>
         <section className="sb-hero">
-          <img src="/images/social-battery/generated/hero-lineup.jpg" alt="Four Social Battery energy drink cans in pink, orange, violet and green inside an arcade inspired power chamber" />
+          <img src="/social-battery/generated/hero-lineup.jpg" alt="Four Social Battery energy drink cans in pink, orange, violet and green inside an arcade inspired power chamber" />
           <div className="sb-hero-hud" aria-hidden="true"><span>Player energy</span><i /><i /><i /><i /></div>
         </section>
 
         <section className="sb-opening">
-          <div className="sb-opening-mark"><img src="/images/social-battery/logo/social-battery-black.jpg" alt="Social Battery" /></div>
+          <div className="sb-opening-mark"><img src="/social-battery/logo/social-battery-black.jpg" alt="Social Battery" /></div>
           <div className="sb-opening-copy">
             <span>Brand identity / Packaging / Campaign world</span>
-            <h1>Energy became<br />a <em>power up.</em></h1>
-            <p>Social Battery was built like an object from a game world. A drink you find, collect and activate when the room gets louder and your charge runs low.</p>
+            <h1>Energy became{' '}a <em>power up.</em></h1>
+            <p>An identity built like an object from a game world. Social Battery is now meeting people through events and social storytelling, with the wider product launch to follow once production is complete.</p>
+            <div className="sb-design-digital-link"><a href="/work/social-battery-social">See how we are taking it public </a></div>
           </div>
         </section>
 
@@ -4166,7 +4206,7 @@ function SocialBatteryPage() {
           </header>
           <div className="sb-identity-grid">
             <figure>
-              <img src="/images/social-battery/logo/social-battery-black.jpg" alt="Social Battery pixel wordmark in black" loading="lazy" />
+              <img src="/social-battery/logo/social-battery-black.jpg" alt="Social Battery pixel wordmark in black" loading="lazy" />
               <figcaption><span>Primary wordmark</span><span>Pixel built / Screen native</span></figcaption>
             </figure>
             <div className="sb-type-notes">
@@ -4184,8 +4224,17 @@ function SocialBatteryPage() {
           <div className="sb-charge-bar" aria-label="Social Battery fully charged"><i /><i /><i /><i /><i /><i /><i /><i /></div>
         </section>
 
+        <figure className="sb-campaign-drop sb-drop-exit">
+          <img src="/social-battery/campaign/exit-status.png" alt="Exit sign connected to a neon cable with the message Exit status temporarily unavailable" loading="lazy" decoding="async" />
+          <figcaption className="sb-drop-copy">
+            <span>Social Battery / After hours</span>
+            <h3>The plan is{' '}still <em>on.</em></h3>
+            <p>A visual language for the moment between almost cancelling and showing up anyway.</p>
+          </figcaption>
+        </figure>
+
         <section className="sb-flavors">
-          <header className="sb-reveal"><span>Packaging system / 03</span><h2>Four flavors.<br />Four charge modes.</h2><p>The complete supplied label artwork remains the source of truth. Each flavor changes color while the battery architecture, information grid and pixel voice stay locked.</p></header>
+          <header className="sb-reveal"><span>Packaging system / 03</span><h2>Four flavors.{' '}Four charge modes.</h2><p>The complete supplied label artwork remains the source of truth. Each flavor changes color while the battery architecture, information grid and pixel voice stay locked.</p></header>
           <div className="sb-label-grid">
             {socialBatteryFlavors.map((flavor, index) => (
               <figure key={flavor.name}>
@@ -4197,20 +4246,51 @@ function SocialBatteryPage() {
           </div>
         </section>
 
-        <section className="sb-world sb-world-studio">
-          <header className="sb-reveal"><span>Product studies / 04</span><h2>Let the pack<br />hold the frame.</h2><p>Bright light, accurate scale and very little else. The quieter the scene becomes, the more clearly the battery structure does its work.</p></header>
-          {gallery(socialBatteryMockups, 'sb-gallery-studio')}
-        </section>
+        <figure className="sb-campaign-drop sb-drop-show-up">
+          <img className="sb-drop-character" src="/social-battery/campaign/social-battery-character.png" alt="Social Battery star character" loading="lazy" decoding="async" />
+          <img src="/social-battery/campaign/just-show-up.png" alt="Social Battery creative with the message No jitters. No big speech. Just show up." loading="lazy" decoding="async" />
+        </figure>
+
+        <figure className="sb-film-layer sb-film-layer-one">
+          <div className="sb-film-media"><video className="sb-campaign-video" data-src="/social-battery/films/sb00o0.mp4" poster="/social-battery/films/sb00o0-poster.jpg" muted loop playsInline preload="none" aria-label="Social Battery campaign film 01" /><figcaption><span>Film / 01</span><span>The plan arrives</span></figcaption></div>
+          <div className="sb-film-copy"><span>Incoming plan</span><h3>A plan lands.{' '}The battery answers.</h3><p>Motion turns the social promise into a live moment. The invitation arrives, the character chooses yes and the night moves forward.</p></div>
+        </figure>
+
+        <figure className="sb-campaign-drop sb-drop-plan">
+          <img src="/social-battery/campaign/dont-kill-the-plan.png" alt="Social Battery character holding Cancel above Plan with the message Don’t kill the plan." loading="lazy" decoding="async" />
+        </figure>
+
+        <figure className="sb-film-layer sb-film-layer-two">
+          <div className="sb-film-media"><video className="sb-campaign-video" data-src="/social-battery/films/sbpop.mp4" poster="/social-battery/films/sbpop-poster.jpg" muted loop playsInline preload="none" aria-label="Social Battery campaign film 02" /><figcaption><span>Film / 02</span><span>The signal switches on</span></figcaption></div>
+          <div className="sb-film-copy"><span>Signal found</span><h3>The signal{' '}takes over.</h3><p>Glitch, pixel light and the wordmark move as one system. It feels native to the feed because motion belongs to the identity.</p></div>
+        </figure>
+
+        <figure className="sb-campaign-drop sb-drop-caffeine">
+          <img src="/social-battery/campaign/clean-caffeine.png" alt="Social Battery creative with the message Clean caffeine for the 8:30 decision." loading="lazy" decoding="async" />
+          <figcaption className="sb-caffeine-copy">
+            <span>Decision mode / 08:30</span>
+            <h3>Clean charge.{' '}<em>Clear plan.</em></h3>
+            <p>Energy for the decision to stay in, step out or keep the night moving.</p>
+          </figcaption>
+        </figure>
+
+        <figure className="sb-film-layer sb-film-layer-three">
+          <div className="sb-film-media"><video className="sb-campaign-video" data-src="/social-battery/films/sfb.mp4" poster="/social-battery/films/sfb-poster.jpg" muted loop playsInline preload="none" aria-label="Social Battery campaign film 03" /><figcaption><span>Film / 03</span><span>What is in the battery</span></figcaption></div>
+          <div className="sb-film-copy"><span>Inside the charge</span><h3>Energy. Balance.{' '}Backup.</h3><p>The formula becomes a machine people can read in seconds. Each ingredient has one clear role inside the charge.</p></div>
+        </figure>
 
         <section className="sb-application">
-          <header className="sb-reveal"><span>One application / 05</span><h2>One can.<br />One clear line.</h2><p>The subway application uses the product as the main object. No flavor wall, no repeated poster system, no visual noise.</p></header>
-          <figure><img src="/images/social-battery/generated/subway-light-v2.jpg" alt="Minimal Social Battery subway lightbox with one pink can and the Social Battery wordmark" loading="lazy" /><figcaption><span>Subway lightbox</span><span>Charged with intention</span></figcaption></figure>
+          <header className="sb-reveal"><span>One application / 06</span><h2>One bottle.{' '}One clear line.</h2><p>The subway application gives the product one job: make Social Battery recognisable in a single glance.</p></header>
+          <figure>
+            <img src="/social-battery/generated/subway-light-v5-character.png" alt="Social Battery star character skateboarding across a Y2K subway lightbox" loading="lazy" decoding="async" />
+            <figcaption><span>Subway lightbox</span><span>Charged with intention</span></figcaption>
+          </figure>
         </section>
 
         <section className="sb-close">
           <span>Identity / Packaging / Art direction / Product rendering</span>
-          <blockquote>Low charge.<br /><em>High intent.</em></blockquote>
-          <div><p>A focused product world built from one recognisable object: the battery you can drink.</p><a href="/contact">Build the next world <Arrow /></a></div>
+          <blockquote>Low charge.{' '}<em>High intent.</em></blockquote>
+          <div><p>A focused product world built from one recognisable object: the battery you can drink.</p><a href="/contact">Build the next world </a></div>
         </section>
       </main>
       <PageFooter />
@@ -4257,9 +4337,9 @@ function SleepingTigerPage() {
         <section className="st-hero">
           <div className="st-hero-copy">
             <div className="st-meta"><span>Brand identity / Packaging / Launch world</span><span>Modern Day / Hyderabad</span></div>
-            <h1>Sleeping<br />Tiger</h1>
+            <h1>Sleeping{' '}Tiger</h1>
             <p>A majestic animal. Completely at ease. We built a sleepwear identity around the confidence of having nothing to prove.</p>
-            <a href="#st-story">Enter the story <span>↓</span></a>
+            <a href="#st-story">Enter the story </a>
           </div>
           <div className="st-hero-stage">
             <span>Rest is a power pose.</span>
@@ -4270,7 +4350,7 @@ function SleepingTigerPage() {
 
         <section className="st-premise" id="st-story">
           <span>Premise / 01</span>
-          <h2 className="st-reveal">Strength,<br /><em>at rest.</em></h2>
+          <h2 className="st-reveal">Strength,{' '}<em>at rest.</em></h2>
           <div className="st-reveal">
             <p>Sleepwear often speaks in whispers. Tiger identities often shout. Sleeping Tiger had to live in the beautiful tension between them.</p>
             <p>The character needed to feel powerful without aggression, warm without becoming childish, and memorable without turning every surface into a mascot moment.</p>
@@ -4278,7 +4358,7 @@ function SleepingTigerPage() {
         </section>
 
         <section className="st-research">
-          <header className="st-reveal"><span>Finding our tiger / 02</span><h2>We started with<br />what the category repeats.</h2><p>Bengal realism. Generic cat illustration. Cartoon mascot. Tribal symbol. Seeing the familiar routes clearly helped us choose a more ownable one.</p></header>
+          <header className="st-reveal"><span>Finding our tiger / 02</span><h2>We started with{' '}what the category repeats.</h2><p>Bengal realism. Generic cat illustration. Cartoon mascot. Tribal symbol. Seeing the familiar routes clearly helped us choose a more ownable one.</p></header>
           <div className="st-research-grid">
             <figure><img src="/images/sleeping-tiger/process/page-03.jpg" alt="Study comparing familiar tiger identity conventions" loading="lazy" /><figcaption>Category conventions</figcaption></figure>
             <figure><img src="/images/sleeping-tiger/process/page-04.jpg" alt="Visual research into tiger illustration styles" loading="lazy" /><figcaption>Reference study</figcaption></figure>
@@ -4286,7 +4366,7 @@ function SleepingTigerPage() {
         </section>
 
         <section className="st-making">
-          <header className="st-reveal"><span>Making the character / 03</span><h2>Drawn slowly.<br />Recognised instantly.</h2><p>The tiger began in pencil, found its rhythm through the stripes, then moved into vector. The moon shaped eyes, softened paws and sleeping posture hold the character together.</p></header>
+          <header className="st-reveal"><span>Making the character / 03</span><h2>Drawn slowly.{' '}Recognised instantly.</h2><p>The tiger began in pencil, found its rhythm through the stripes, then moved into vector. The moon shaped eyes, softened paws and sleeping posture hold the character together.</p></header>
           <div className="st-process-grid">
             {sleepingTigerProcess.map(([src, alt, caption], index) => (
               <figure key={src} className="st-reveal"><img src={src} alt={alt} loading="lazy" /><figcaption><span>{String(index + 1).padStart(2, '0')}</span><strong>{caption}</strong></figcaption></figure>
@@ -4295,12 +4375,12 @@ function SleepingTigerPage() {
         </section>
 
         <section className="st-wordmark">
-          <div className="st-wordmark-copy st-reveal"><span>Wordmark / 04</span><h2>Type that could<br />curl around a tiger.</h2><p>We wanted the lettering to feel thick, cosy and distinctly strange. Its uneven rhythm carries the looseness of sleep while keeping enough weight to lead a label, a bag or a storefront.</p></div>
+          <div className="st-wordmark-copy st-reveal"><span>Wordmark / 04</span><h2>Type that could{' '}curl around a tiger.</h2><p>We wanted the lettering to feel thick, cosy and distinctly strange. Its uneven rhythm carries the looseness of sleep while keeping enough weight to lead a label, a bag or a storefront.</p></div>
           <figure><img src="/images/sleeping-tiger/process/page-11.jpg" alt="Development of the thick Sleeping Tiger wordmark" loading="lazy" /></figure>
         </section>
 
         <section className="st-placement">
-          <header className="st-reveal"><span>Placement trials / 05</span><h2>Three ways in.<br />None were final.</h2><p>We tried the tiger curled beside the name, hidden through the letters and resting across the wordmark. These were decisions in motion, not alternate logos.</p></header>
+          <header className="st-reveal"><span>Placement trials / 05</span><h2>Three ways in.{' '}None were final.</h2><p>We tried the tiger curled beside the name, hidden through the letters and resting across the wordmark. These were decisions in motion, not alternate logos.</p></header>
           <div className="st-placement-grid">
             {sleepingTigerPlacements.map(([src, alt, number, name]) => (
               <figure key={src}><img src={src} alt={alt} loading="lazy" /><figcaption><span>{number} / Work in progress</span><strong>{name}</strong></figcaption></figure>
@@ -4309,34 +4389,34 @@ function SleepingTigerPage() {
         </section>
 
         <section className="st-final">
-          <div className="st-final-intro st-reveal"><span>Final identity / 06</span><h2>Then everything<br />fell into place.</h2><p>The final lockup lets the orange wordmark carry the voice while the blue sleeping tiger settles into its centre. One holds attention. The other rewards the closer look.</p></div>
+          <div className="st-final-intro st-reveal"><span>Final identity / 06</span><h2>Then everything{' '}fell into place.</h2><p>The final lockup lets the orange wordmark carry the voice while the blue sleeping tiger settles into its centre. One holds attention. The other rewards the closer look.</p></div>
           <figure className="st-final-logo"><img src="/images/sleeping-tiger/logo-color-hq.png" alt="Final Sleeping Tiger logo with orange wordmark and blue sleeping tiger" loading="lazy" /></figure>
           <div className="st-palette" aria-label="Sleeping Tiger colour palette"><i><span>Sunset Dream</span><b>#FC5F1A</b></i><i><span>Deep Slumber</span><b>#0261D5</b></i><i><span>Midnight Black</span><b>#000000</b></i><i><span>Pillow Cloud</span><b>#FFFFFF</b></i></div>
         </section>
 
         <section className="st-system">
-          <header className="st-reveal"><span>Identity system / 07</span><h2>A character with<br />more than one mood.</h2><p>The sleeping pose anchors recognition. Supporting expressions and monochrome treatments widen the world without weakening the master logo.</p></header>
+          <header className="st-reveal"><span>Identity system / 07</span><h2>A character with{' '}more than one mood.</h2><p>The sleeping pose anchors recognition. Supporting expressions and monochrome treatments widen the world without weakening the master logo.</p></header>
           <div className="st-system-grid"><figure><img src="/images/sleeping-tiger/brand/page-07.jpg" alt="Sleeping Tiger illustration family and character studies" loading="lazy" /></figure><figure><img src="/images/sleeping-tiger/brand/page-10.jpg" alt="Sleeping Tiger logo colour variations" loading="lazy" /></figure><figure><img src="/images/sleeping-tiger/brand/page-11.jpg" alt="Sleeping Tiger monochrome logo system" loading="lazy" /></figure></div>
         </section>
 
         <section className="st-collection">
-          <header className="st-reveal"><span>Launch collection / 08</span><h2>Matcha meets<br />strawberry.</h2><p>Dusty strawberry cotton, matcha green stripes, two balanced chest pockets and relaxed wide leg trousers give the first collection a clear signature without placing the tiger on every garment.</p></header>
+          <header className="st-reveal"><span>Launch collection / 08</span><h2>Matcha meets{' '}strawberry.</h2><p>Dusty strawberry cotton, matcha green stripes, two balanced chest pockets and relaxed wide leg trousers give the first collection a clear signature without placing the tiger on every garment.</p></header>
           <figure className="st-collection-hero"><img src="/images/sleeping-tiger/campaign/faceless-duo.jpg" alt="Faceless campaign image of two women in strawberry pink and matcha striped sleepwear" loading="lazy" /></figure>
-          <div className="st-collection-detail"><figure><img src="/images/sleeping-tiger/campaign/pajama-flatlay.jpg" alt="Strawberry pink and matcha striped pajama set arranged as a flat lay" loading="lazy" /></figure><div><span>Garment language</span><h3>Cute, considered,<br />never crowded.</h3><p>The clothing carries the collection through colour, proportion, piping and pocket placement. Branding stays where it belongs: at the neck, on the tag and in the unboxing.</p></div></div>
+          <div className="st-collection-detail"><figure><img src="/images/sleeping-tiger/campaign/pajama-flatlay.jpg" alt="Strawberry pink and matcha striped pajama set arranged as a flat lay" loading="lazy" /></figure><div><span>Garment language</span><h3>Cute, considered,{' '}never crowded.</h3><p>The clothing carries the collection through colour, proportion, piping and pocket placement. Branding stays where it belongs: at the neck, on the tag and in the unboxing.</p></div></div>
         </section>
 
         <section className="st-labels">
-          <header className="st-reveal"><span>At the neck / 09</span><h2>The smallest surface<br />still carries the whole idea.</h2></header>
+          <header className="st-reveal"><span>At the neck / 09</span><h2>The smallest surface{' '}still carries the whole idea.</h2></header>
           <div className="st-label-grid"><figure><img src="/images/sleeping-tiger/objects/woven-label-reference.jpg" alt="Sleeping Tiger woven neck label stitched into blue gingham sleepwear" loading="lazy" /><figcaption>Woven neck label / Size tab</figcaption></figure><div className="st-label-note"><span>One mark is enough.</span><p>The full colour lockup appears once, framed by the garment and finished with a compact orange size tab. The cloth remains the hero.</p></div></div>
         </section>
 
         <section className="st-craft">
           <figure><img src="/images/sleeping-tiger/objects/craft-bag-design-crop.png" alt="Sleeping Tiger craft bag artwork with three illustrated tigers among branches" loading="lazy" /></figure>
-          <div className="st-craft-copy st-reveal"><span>Craft bag / 10</span><h2>A quieter layer<br />of the wild.</h2><p>Warm kraft colour turns the bag into a softer chapter of the identity. White line work lets three tiger moods live together while the final mark holds the centre.</p></div>
+          <div className="st-craft-copy st-reveal"><span>Craft bag / 10</span><h2>A quieter layer{' '}of the wild.</h2><p>Warm kraft colour turns the bag into a softer chapter of the identity. White line work lets three tiger moods live together while the final mark holds the centre.</p></div>
         </section>
 
         <section className="st-packaging">
-          <header className="st-reveal"><span>Packaging ritual / 11</span><h2>From cloth<br />to complete world.</h2><p>The garment folds into a frosted inner bag. A tactile hang tag carries the character. The outer bag brings the orange and blue identity into the street. Each layer has a different job.</p></header>
+          <header className="st-reveal"><span>Packaging ritual / 11</span><h2>From cloth{' '}to complete world.</h2><p>The garment folds into a frosted inner bag. A tactile hang tag carries the character. The outer bag brings the orange and blue identity into the street. Each layer has a different job.</p></header>
           <figure className="st-packaging-hero"><img src="/images/sleeping-tiger/campaign/complete-packaging.jpg" alt="Complete Sleeping Tiger unboxing with sleepwear, frosted bag, hang tag, stickers and door hanger" loading="lazy" /></figure>
           <div className="st-packaging-steps">
             <figure><img src="/images/sleeping-tiger/campaign/frosted-bag.jpg" alt="Pink striped sleepwear protected inside a frosted Sleeping Tiger garment bag" loading="lazy" /><figcaption><span>01</span><strong>Protect the cloth</strong></figcaption></figure>
@@ -4345,23 +4425,23 @@ function SleepingTigerPage() {
         </section>
 
         <section className="st-tags">
-          <div className="st-tags-copy st-reveal"><span>Hang tag / 12</span><h2>Character in front.<br />Confidence behind.</h2><p>The die cut tiger creates the first tactile encounter. Turn it over and the orange wordmark takes the full surface, finished with the brand address.</p></div>
+          <div className="st-tags-copy st-reveal"><span>Hang tag / 12</span><h2>Character in front.{' '}Confidence behind.</h2><p>The die cut tiger creates the first tactile encounter. Turn it over and the orange wordmark takes the full surface, finished with the brand address.</p></div>
           <div className="st-tag-pair"><figure><img src="/images/sleeping-tiger/objects/hangtag-front.png" alt="Front of the Sleeping Tiger die cut hang tag" loading="lazy" /><figcaption>Front</figcaption></figure><figure><img src="/images/sleeping-tiger/objects/hangtag-back.png" alt="Back of the Sleeping Tiger die cut hang tag" loading="lazy" /><figcaption>Back</figcaption></figure></div>
         </section>
 
         <section className="st-door">
-          <header className="st-reveal"><span>Door hanger / 13</span><h2>Sleep became<br />the invitation.</h2><p>A do not disturb card was the natural merchandise object for a brand called Sleeping Tiger. It is useful, playful and tied directly to the category.</p></header>
+          <header className="st-reveal"><span>Door hanger / 13</span><h2>Sleep became{' '}the invitation.</h2><p>A do not disturb card was the natural merchandise object for a brand called Sleeping Tiger. It is useful, playful and tied directly to the category.</p></header>
           <div className="st-door-grid"><figure className="st-door-context"><img src="/images/sleeping-tiger/objects/door-hanger-context.jpg" alt="Sleeping Tiger door hanger designs with measurements" loading="lazy" /></figure><figure><img src="/images/sleeping-tiger/objects/door-hanger-back.png" alt="Back artwork of the Sleeping Tiger door hanger" loading="lazy" /></figure></div>
         </section>
 
         <section className="st-stickers">
-          <div className="st-stickers-copy st-reveal"><span>Sticker sheet / 14</span><h2>One place<br />for the whole cast.</h2><p>The complete supplied sticker sheet is shown together. The illustrations can be peeled away one by one, so the variety belongs here rather than being repeated across every product.</p></div>
+          <div className="st-stickers-copy st-reveal"><span>Sticker sheet / 14</span><h2>One place{' '}for the whole cast.</h2><p>The complete supplied sticker sheet is shown together. The illustrations can be peeled away one by one, so the variety belongs here rather than being repeated across every product.</p></div>
           <figure><img src="/images/sleeping-tiger/objects/sticker-sheet-hq.png" alt="Complete Sleeping Tiger peelable sticker sheet" loading="lazy" /></figure>
         </section>
 
         <section className="st-close">
           <img src="/images/sleeping-tiger/campaign/faceless-shopping.jpg" alt="Faceless Sleeping Tiger shopping campaign in matcha and strawberry colours" loading="lazy" />
-          <div className="st-close-copy"><span>Strategy / Identity / Character / Packaging / Art direction</span><blockquote>Soft on skin.<br />Wild at heart.</blockquote><a href="/contact">Build the next world <Arrow /></a></div>
+          <div className="st-close-copy"><span>Strategy / Identity / Character / Packaging / Art direction</span><blockquote>Soft on skin.{' '}Wild at heart.</blockquote><a href="/work/sleeping-tiger-social">Explore the Instagram launch </a><a href="/contact">Build the next world </a></div>
         </section>
       </main>
       <PageFooter />
@@ -4374,7 +4454,7 @@ const compactBrandConfigs = {
   millet: { tone:'millet', eyebrow:'Brand identity / Healthy snacking', thesis:'Wholesome energy made bright, modern and immediately approachable.', statement:'Goodness with appetite.', detail:'Millet 9 brings warmth and momentum to a nutrition led proposition, using an energetic identity system built for shelves, packs and everyday recognition.' }
 };
 
-const sasyaImages = Array.from({length:6},(_,index) => `/images/work/sasya/sasya-${String(index+1).padStart(2,'0')}.jpg`);
+const sasyaImages = Array.from({length:6},(_,index) => `/images/work/sasyaa/sasyaa-${String(index+1).padStart(2,'0')}.jpg`);
 
 function SasyaPage() {
   useEffect(() => {
@@ -4387,42 +4467,42 @@ function SasyaPage() {
   },[]);
   return (
     <>
-      <Seo title="Sasya Brand Identity and Plant Commerce | Modern Day" description="A floral brand identity, digital commerce system and living visual world for Sasya, an online destination for plants." path="/work/sasyaa" />
+      <Seo title="Sasyaa Brand Identity and Plant Commerce | Modern Day" description="A floral brand identity, digital commerce system and living visual world for Sasyaa, an online destination for plants." path="/work/sasyaa" />
       <Header />
       <main className="sasya-page">
         <section className="sasya-hero">
-          <img src={sasyaImages[0]} alt="Sasya plant store and flower identity" />
+          <img src={sasyaImages[0]} alt="Sasyaa plant store and flower identity" />
         </section>
-        <section className="case-opening-band sasya-opening"><span>Brand identity / Digital commerce</span><h1>Sasya</h1><p>A living identity for a digital plant store, built to make discovering, understanding and bringing home plants feel beautifully natural.</p></section>
+        <section className="case-opening-band sasya-opening"><span>Brand identity / Digital commerce</span><h1>Sasyaa</h1><p>A living identity for a digital plant store, built to make discovering, understanding and bringing home plants feel beautifully natural.</p></section>
         <section className="sasya-premise">
-          <span>Root idea / 01</span><div className="sasya-orbit"><img src={sasyaImages[1]} alt="Original Sasya heart petal flower symbol" /></div>
-          <div className="sasya-reveal"><h2>Growth became<br />the interface.</h2><p>Sasya sells plants online, but the proposition is larger than a product grid. We shaped an identity and commerce world that helps people choose confidently, care intelligently and build a lasting relationship with what they bring home.</p></div>
+          <span>Root idea / 01</span><div className="sasya-orbit"><img src={sasyaImages[1]} alt="Original Sasyaa heart petal flower symbol" /></div>
+          <div className="sasya-reveal"><h2>Growth became{' '}the interface.</h2><p>Sasyaa sells plants online, but the proposition is larger than a product grid. We shaped an identity and commerce world that helps people choose confidently, care intelligently and build a lasting relationship with what they bring home.</p></div>
         </section>
         <section className="sasya-mark">
-          <div className="sasya-mark-copy sasya-reveal"><span>Identity / 02</span><h2>Eight petals.<br />Infinite growth.</h2><p>The flower symbol is constructed from one repeated organic form. Its rhythm gives the mark recognition at a glance, while the open centre keeps it light, generous and alive.</p></div>
-          <div className="sasya-mark-stage"><img src={sasyaImages[5]} alt="Original Sasya logo and wordmark system" /></div>
+          <div className="sasya-mark-copy sasya-reveal"><span>Identity / 02</span><h2>Eight petals.{' '}Infinite growth.</h2><p>The flower symbol is constructed from one repeated organic form. Its rhythm gives the mark recognition at a glance, while the open centre keeps it light, generous and alive.</p></div>
+          <div className="sasya-mark-stage"><img src={sasyaImages[5]} alt="Original Sasyaa logo and wordmark system" /></div>
         </section>
         <section className="sasya-object">
-          <figure><img src={sasyaImages[1]} alt="Sasya flower mark and wordmark on a sculptural plant pot" loading="lazy" /></figure>
-          <div className="sasya-reveal"><span>Application / 03</span><h2>The mark belongs<br />among the leaves.</h2><p>Quiet enough for a sculptural pot. Distinct enough for a delivery box. The identity sits naturally beside the product instead of competing with it.</p></div>
+          <figure><img src={sasyaImages[1]} alt="Sasyaa flower mark and wordmark on a sculptural plant pot" loading="lazy" /></figure>
+          <div className="sasya-reveal"><span>Application / 03</span><h2>The mark belongs{' '}among the leaves.</h2><p>Quiet enough for a sculptural pot. Distinct enough for a delivery box. The identity sits naturally beside the product instead of competing with it.</p></div>
         </section>
         <section className="sasya-commerce">
-          <header className="sasya-reveal"><span>Commerce / 04</span><h2>Choose with<br />confidence.</h2><p>Plant care becomes part of the buying experience. Sunlight, watering and growth information are treated as primary product attributes, helping every customer find the right plant for the right place.</p></header>
-          <figure><img src={sasyaImages[2]} alt="Sasya online plant store shown on a laptop" loading="lazy" /></figure>
+          <header className="sasya-reveal"><span>Commerce / 04</span><h2>Choose with{' '}confidence.</h2><p>Plant care becomes part of the buying experience. Sunlight, watering and growth information are treated as primary product attributes, helping every customer find the right plant for the right place.</p></header>
+          <figure><img src={sasyaImages[2]} alt="Sasyaa online plant store shown on a laptop" loading="lazy" /></figure>
           <div className="sasya-care"><span>Light</span><b>4 to 5 hours</b><span>Water</span><b>Every 7 days</b><span>Outcome</span><b>A better match</b></div>
         </section>
         <section className="sasya-palette">
-          <figure><img src={sasyaImages[4]} alt="Sasya botanical colour palette" loading="lazy" /></figure>
-          <div className="sasya-reveal"><span>Visual world / 05</span><h2>Colour sampled<br />from living things.</h2><p>Misted pear, almond cream, pebble path and vintage lichen create a palette that feels grown rather than selected. The result is calm enough for commerce and rich enough for storytelling.</p></div>
+          <figure><img src={sasyaImages[4]} alt="Sasyaa botanical colour palette" loading="lazy" /></figure>
+          <div className="sasya-reveal"><span>Visual world / 05</span><h2>Colour sampled{' '}from living things.</h2><p>Misted pear, almond cream, pebble path and vintage lichen create a palette that feels grown rather than selected. The result is calm enough for commerce and rich enough for storytelling.</p></div>
         </section>
         <section className="sasya-mobile">
-          <img src={sasyaImages[3]} alt="Sasya mobile identity on a phone among green surfaces" loading="lazy" />
-          <div><span>Digital expression / 06</span><h2>A bloom<br />in your hand.</h2></div>
+          <img src={sasyaImages[3]} alt="Sasyaa mobile identity on a phone among green surfaces" loading="lazy" />
+          <div><span>Digital expression / 06</span><h2>A bloom{' '}in your hand.</h2></div>
         </section>
         <section className="sasya-close">
           <span>Identity / Ecommerce / Plant care / Packaging / Art direction</span>
-          <blockquote>Bring nature home.<br />Know how to keep it growing.</blockquote>
-          <a href="/contact">Build the next world <Arrow /></a>
+          <blockquote>Bring nature home.{' '}Know how to keep it growing.</blockquote>
+          <a href="/contact">Build the next world </a>
         </section>
       </main>
       <PageFooter />
@@ -4459,10 +4539,10 @@ function CompactBrandPage({slug}) {
         <section className="brand-case-feature"><img src={image(1)} alt={`${record.title} identity application`} loading="lazy" /></section>
         <section className="brand-case-pair"><figure><img src={image(2)} alt={`${record.title} visual identity detail`} loading="lazy" /></figure><figure><img src={image(3)} alt={`${record.title} brand world`} loading="lazy" /></figure></section>
         <section className="brand-case-system">
-          <header className="brand-case-reveal"><span>Identity in use</span><h2>One idea.<br />Every expression.</h2></header>
+          <header className="brand-case-reveal"><span>Identity in use</span><h2>One idea.{' '}Every expression.</h2></header>
           <div>{gallery.slice(4,7).map((item,index) => <figure key={item.path}><img src={item.path} alt={item.alt || `${record.title} application ${index+1}`} loading="lazy" /></figure>)}</div>
         </section>
-        <section className="brand-case-close"><span>Brand identity / Visual system / Applications</span><blockquote>{config.statement}</blockquote><a href="/work/design">View Design work <Arrow /></a></section>
+        <section className="brand-case-close"><span>Brand identity / Visual system / Applications</span><blockquote>{config.statement}</blockquote><a href="/work/design">View Design work </a></section>
       </main>
       <PageFooter />
     </>
@@ -4482,7 +4562,7 @@ function MalleSocialPage() {
         <section className="malle-hero">
           <div className="malle-hero-copy">
             <span>Campaign photography / Malle</span>
-            <h1>Two games.<br />One golden<br />hour.</h1>
+            <h1>Two games.{' '}One golden{' '}hour.</h1>
             <p>We built two distinct sporting worlds in a single shoot. Golf holds the last light. Pickleball turns up the colour, movement and attitude.</p>
           </div>
           <figure className="malle-hero-image">
@@ -4493,14 +4573,14 @@ function MalleSocialPage() {
 
         <section className="malle-premise">
           <span>The mandate</span>
-          <h2>Nothing added.<br />Everything felt.</h2>
+          <h2>Nothing added.{' '}Everything felt.</h2>
           <p>Our mandate was the photoshoot. That made light, timing, casting and composition the whole language. We used the sun as it fell, then let each sport set a different tempo for the collection.</p>
         </section>
 
         <section className="malle-golf-chapter">
           <header className="malle-chapter-head">
             <span>Set one / Golf</span>
-            <h2>Dress the<br />last light.</h2>
+            <h2>Dress the{' '}last light.</h2>
             <p>Golf needed patience. Long shadows, quiet confidence and space around every look turned the course into an editorial stage.</p>
           </header>
           <figure className="malle-golf-wide">
@@ -4523,14 +4603,14 @@ function MalleSocialPage() {
 
         <section className="malle-change-ends" aria-label="Transition from golf to pickleball">
           <div><span>Golf</span><strong>Hold the light.</strong></div>
-          <p>Same collection.<br />A different pulse.</p>
+          <p>Same collection.{' '}A different pulse.</p>
           <div><span>Pickleball</span><strong>Release the colour.</strong></div>
         </section>
 
         <section className="malle-pickle-chapter">
           <header className="malle-chapter-head">
             <span>Set two / Pickleball</span>
-            <h2>Make the court<br />feel alive.</h2>
+            <h2>Make the court{' '}feel alive.</h2>
             <p>Pickleball called for a quicker eye. Graphic paddles, bright stripes and bodies in motion make the clothes feel social, playful and ready to move.</p>
           </header>
           <figure className="malle-pickle-hero">
@@ -4551,8 +4631,8 @@ function MalleSocialPage() {
 
         <section className="malle-close">
           <span>Shoot direction / Photography / Natural light</span>
-          <blockquote>One collection.<br />Two ways to play.</blockquote>
-          <a href="/work/digital">View Digital work <Arrow /></a>
+          <blockquote>One collection.{' '}Two ways to play.</blockquote>
+          <a href="/work/digital">View Digital work </a>
         </section>
       </main>
       <PageFooter />
@@ -4669,7 +4749,7 @@ function DatSocialPage() {
         <section className="dat-hero">
           <div className="dat-hero-copy">
             <span>Modern Day / Digital / DAT</span>
-            <h1>Make the<br />future feel<br /><em>close.</em></h1>
+            <h1>Make the{' '}future feel{' '}<em>close.</em></h1>
             <p>DAT works in spatial technology. We built a digital presence that makes complex ideas clear, tactile and worth stopping for.</p>
             <div className="dat-hero-readout"><span>04 carousel stories</span><span>03 motion reels</span><span>01 complete website</span></div>
           </div>
@@ -4686,22 +4766,22 @@ function DatSocialPage() {
         </section>
 
         <section className="dat-site">
-          <header><span>The digital home</span><h2>One website.<br />A complete world.</h2><p>Modern Day designed and built the full DAT website around one clear proposition: redefining realities with spatial technology.</p></header>
+          <header><span>The digital home</span><h2>One website.{' '}A complete world.</h2><p>Modern Day designed and built the full DAT website around one clear proposition: redefining realities with spatial technology.</p></header>
           <a className="dat-browser" href="https://deftntact.com/" target="_blank" rel="noreferrer" aria-label="Explore the DAT website">
             <div><span>deftntact.com</span><i /><i /><i /></div>
             <img src="/images/work/dat-social/dat-website.jpg" alt="DAT website homepage designed by Modern Day" loading="lazy" />
-            <strong>Explore the live website <Arrow /></strong>
+            <strong>Explore the live website </strong>
           </a>
           <div className="dat-site-notes" aria-label="DAT website design highlights"><span>UI / UX</span><p>We shaped the product story into a clear path: understand the technology, see it in action, then know where it fits.</p><p>Purposeful motion, clear page hierarchy and concise calls to action help a complex offer feel easy to explore.</p></div>
         </section>
 
         <section className="dat-carousels">
-          <header><span>Social system / Carousels</span><h2>Swipe stories.<br />Built with depth.</h2><p>Each carousel has its own narrative rhythm. Static frames, animated transitions and short films work together as one elegant sequence.</p></header>
+          <header><span>Social system / Carousels</span><h2>Swipe stories.{' '}Built with depth.</h2><p>Each carousel has its own narrative rhythm. Static frames, animated transitions and short films work together as one elegant sequence.</p></header>
           <div>{datCarouselStories.map(story => <DatCarousel story={story} key={story.number} />)}</div>
         </section>
 
         <section className="dat-reels">
-          <header><span>Motion system / Reels</span><h2>Short films.<br /><em>Exact signals.</em></h2><p>Three concise reels give DAT a moving language for products, ideas and the future facing character of the company.</p></header>
+          <header><span>Motion system / Reels</span><h2>Short films.{' '}<em>Exact signals.</em></h2><p>Three concise reels give DAT a moving language for products, ideas and the future facing character of the company.</p></header>
           <div className="dat-reel-grid">{[1, 2, 3].map((number, index) => (
             <figure key={number} className={index === 1 ? 'dat-reel-offset' : ''}>
               <video src={`/images/work/dat-social/reels/reel-0${number}.mp4`} poster={`/images/work/dat-social/reels/reel-0${number}-poster.jpg`} controls playsInline preload="metadata" aria-label={`DAT social media reel ${number}`} />
@@ -4711,9 +4791,9 @@ function DatSocialPage() {
         </section>
 
         <section className="dat-scope">
-          <div><span>Scope</span><p>Social media direction<br />Carousel design<br />Motion reels<br />Website design<br />Website development</p></div>
-          <blockquote>Complex work.<br />Made <em>immediate.</em></blockquote>
-          <div className="dat-scope-links"><a href="https://deftntact.com/" target="_blank" rel="noreferrer">Visit DAT <Arrow /></a><a href="/work/digital">View Digital work <Arrow /></a></div>
+          <div><span>Scope</span><p>Social media direction{' '}Carousel design{' '}Motion reels{' '}Website design{' '}Website development</p></div>
+          <blockquote>Complex work.{' '}Made <em>immediate.</em></blockquote>
+          <div className="dat-scope-links"><a href="https://deftntact.com/" target="_blank" rel="noreferrer">Visit DAT </a><a href="/work/digital">View Digital work </a></div>
         </section>
       </main>
       <PageFooter />
@@ -4737,8 +4817,8 @@ function DigitalStoryPage({slug}) {
         <section className="digital-story-thesis"><span>The mandate</span><h2>{config.statement}</h2><p>{record.summary}</p></section>
         <section className="digital-story-feature"><img src={image(1)} alt={`${record.title} content direction`} loading="lazy" /></section>
         <section className="digital-story-pair"><figure><img src={image(2)} alt={`${record.title} content frame one`} loading="lazy" /></figure><figure><img src={image(3)} alt={`${record.title} content frame two`} loading="lazy" /></figure></section>
-        <section className="digital-story-system"><header><span>Content system</span><h2>Build memory<br />across the feed.</h2><p>Hero moments interrupt. Supporting stories build meaning. Repetition turns one campaign look into a recognisable editorial property the brand can keep growing.</p></header><div>{gallery.slice(4,8).map((item,index)=><figure key={item.path}><img src={item.path} alt={item.alt || `${record.title} content application ${index+1}`} loading="lazy" /></figure>)}</div></section>
-        <section className="digital-story-close"><span>Strategy / Creative direction / Content production</span><blockquote>{config.statement}</blockquote><a href="/work/digital">View digital work <Arrow /></a></section>
+        <section className="digital-story-system"><header><span>Content system</span><h2>Build memory{' '}across the feed.</h2><p>Hero moments interrupt. Supporting stories build meaning. Repetition turns one campaign look into a recognisable editorial property the brand can keep growing.</p></header><div>{gallery.slice(4,8).map((item,index)=><figure key={item.path}><img src={item.path} alt={item.alt || `${record.title} content application ${index+1}`} loading="lazy" /></figure>)}</div></section>
+        <section className="digital-story-close"><span>Strategy / Creative direction / Content production</span><blockquote>{config.statement}</blockquote><a href="/work/digital">View digital work </a></section>
       </main>
       <PageFooter />
     </>
@@ -4801,7 +4881,7 @@ function ModconSocialPage() {
       <main className="modcon-story">
         <section className="modcon-hero">
           <div className="modcon-hero-top"><span>Modern Day / Digital</span><span>Social media / Real estate</span></div>
-          <div className="modcon-hero-copy"><span>ModCon Builders</span><h1>Build trust.<br />Then build<br /><em>the future.</em></h1><p>A social media system that connects a founder people can believe, a city people are watching and projects they can understand.</p></div>
+          <div className="modcon-hero-copy"><span>ModCon Builders</span><h1>Build trust.{' '}Then build{' '}<em>the future.</em></h1><p>A social media system that connects a founder people can believe, a city people are watching and projects they can understand.</p></div>
           <figure><img src="/images/work/modcon-social/posters/founder-perspective.jpg" alt="Manikanta of ModCon speaking in a founder led social media reel" /><figcaption>Founder voice / Market perspective / Project stories</figcaption></figure>
         </section>
 
@@ -4812,7 +4892,7 @@ function ModconSocialPage() {
         </section>
 
         <section className="modcon-system">
-          <header><span>The content system</span><h2>One voice.<br />Four jobs.</h2></header>
+          <header><span>The content system</span><h2>One voice.{' '}Four jobs.</h2></header>
           <div>
             <article><b>01</b><h3>Founder voice</h3><p>Turn experience and conviction into a reason to trust.</p></article>
             <article><b>02</b><h3>City context</h3><p>Explain how infrastructure changes where value can grow.</p></article>
@@ -4822,28 +4902,28 @@ function ModconSocialPage() {
         </section>
 
         <section className="modcon-founder">
-          <header><span>Chapter 01 / Founder led</span><div><h2>Put conviction<br />on camera.</h2><p>The founder films are the centre of gravity. Manikanta speaks directly about trust, design, location and growth. Each film begins with a useful idea, then brings in place and project evidence to hold attention.</p></div></header>
+          <header><span>Chapter 01 / Founder led</span><div><h2>Put conviction{' '}on camera.</h2><p>The founder films are the centre of gravity. Manikanta speaks directly about trust, design, location and growth. Each film begins with a useful idea, then brings in place and project evidence to hold attention.</p></div></header>
           <div className="modcon-founder-grid">{modconFounderReels.map((reel,index) => <ModconReel reel={reel} feature={index === 0} key={reel.file} />)}</div>
         </section>
 
         <section className="modcon-context">
-          <header><span>Chapter 02 / City context</span><h2>Make the map<br />mean something.</h2><p>Connectivity can become a blur of road names and distances. These reels turn Hyderabad infrastructure into short visual arguments about movement, access and where the city is heading.</p></header>
+          <header><span>Chapter 02 / City context</span><h2>Make the map{' '}mean something.</h2><p>Connectivity can become a blur of road names and distances. These reels turn Hyderabad infrastructure into short visual arguments about movement, access and where the city is heading.</p></header>
           <div>{modconContextReels.map(reel => <ModconReel reel={reel} key={reel.file} />)}</div>
         </section>
 
         <section className="modcon-projects">
-          <header><span>Chapter 03 / Project stories</span><h2>From proposition<br />to possibility.</h2><p>Each project gets a distinct reason to matter. Living, location and commercial growth are expressed through different pacing, imagery and narrative, while the ModCon voice stays recognisable.</p></header>
+          <header><span>Chapter 03 / Project stories</span><h2>From proposition{' '}to possibility.</h2><p>Each project gets a distinct reason to matter. Living, location and commercial growth are expressed through different pacing, imagery and narrative, while the ModCon voice stays recognisable.</p></header>
           <div>{modconProjectReels.map((reel,index) => <ModconReel reel={reel} feature={index === 2} key={reel.file} />)}</div>
         </section>
 
         <section className="modcon-moment">
-          <div className="modcon-moment-copy"><span>Chapter 04 / Company moments</span><h2>Progress should<br />be seen.</h2><p>A milestone is more useful when it becomes evidence. The inauguration film brings people, place and momentum together in one brand moment.</p></div>
+          <div className="modcon-moment-copy"><span>Chapter 04 / Company moments</span><h2>Progress should{' '}be seen.</h2><p>A milestone is more useful when it becomes evidence. The inauguration film brings people, place and momentum together in one brand moment.</p></div>
           <ModconReel reel={modconMomentReel} feature />
         </section>
 
-        <section className="modcon-principle"><span>Social principle</span><blockquote>Do not only show<br />what is being built.<br /><em>Show why it matters.</em></blockquote></section>
-        <section className="modcon-scope"><div><span>Scope</span><p>Social strategy<br />Editorial direction<br />Founder led content<br />Reel production<br />Campaign storytelling</p></div><div><span>Content library</span><p>11 finished reels<br />4 founder led films<br />7 campaign stories<br />One connected voice</p></div><a href="https://www.modconbuilders.com/" target="_blank" rel="noreferrer">Visit ModCon Builders <Arrow /></a></section>
-        <section className="modcon-close"><span>Modern Day / Digital / Social media</span><h2>Build the company.<br />Build the conversation.</h2><a href="/work/digital">View digital work <Arrow /></a></section>
+        <section className="modcon-principle"><span>Social principle</span><blockquote>Do not only show{' '}what is being built.{' '}<em>Show why it matters.</em></blockquote></section>
+        <section className="modcon-scope"><div><span>Scope</span><p>Social strategy{' '}Editorial direction{' '}Founder led content{' '}Reel production{' '}Campaign storytelling</p></div><div><span>Content library</span><p>11 finished reels{' '}4 founder led films{' '}7 campaign stories{' '}One connected voice</p></div><a href="https://www.modconbuilders.com/" target="_blank" rel="noreferrer">Visit ModCon Builders </a></section>
+        <section className="modcon-close"><span>Modern Day / Digital / Social media</span><h2>Build the company.{' '}Build the conversation.</h2><a href="/work/digital">View digital work </a></section>
       </main>
       <PageFooter />
     </>
@@ -4853,6 +4933,7 @@ function ModconSocialPage() {
 function Router() {
   const path = window.location.pathname.replace(/\/+$/, '') || '/';
   if (path === '/') return <HomePage />;
+  if (path === '/pricing') return <PricingPage Seo={Seo} />;
   if (path === '/services') return <ServicesPage />;
   if (path === '/services/design') return <ServiceDetail type="design" />;
   if (path === '/services/digital') return <ServiceDetail type="digital" />;
@@ -4861,12 +4942,14 @@ function Router() {
   if (path === '/work') return <WorkPage />;
   if (path === '/work/design') return <WorkPage fixedWing="Design" />;
   if (path === '/work/digital') return <WorkPage fixedWing="Digital" />;
-  if (path === '/work/vilasa-social') return <VilasaCase Seo={Seo} PageFooter={PageFooter} />;
-  if (path === '/work/decorama-social') return <DecoramaCase Header={DecoramaHeader} Seo={Seo} PageFooter={PageFooter} />;
+if (path === '/work/vilasa-social') return <VilasaCase Seo={Seo} PageFooter={PageFooter} />;
+  if (path === '/work/decorama-social') return <DecoramaCase Header={Header} Seo={Seo} PageFooter={PageFooter} />;
   if (path === '/work/evolve') return <EvolveLaunch Header={Header} Seo={Seo} PageFooter={PageFooter} />;
   if (path === '/work/egg-break') return <EggBreakPage />;
   if (path === '/work/social-battery') return <SocialBatteryPage />;
+  if (path === '/work/social-battery-social') return <SocialBatterySocialCase Header={Header} Seo={Seo} PageFooter={PageFooter} />;
   if (path === '/work/sleeping-tiger') return <SleepingTigerPage />;
+  if (path === '/work/sleeping-tiger-social') return <SleepingTigerSocial Header={Header} Seo={Seo} PageFooter={PageFooter} />;
   if (path === '/work/the-sanctuary') return <SanctuaryPage />;
   if (path === '/work/eagle-stone') return <EagleStonePage />;
   if (path === '/work/ghar-culture') return <GharCulturePage />;
@@ -4879,12 +4962,15 @@ function Router() {
   if (path === '/work/agartha-social') return <AgarthaSocialPage />;
   if (path === '/work/pandora') return <PandoraPage />;
   if (path === '/work/sasyaa') return <SasyaPage />;
+
+
   const digitalStoryMatch = path.match(/^\/work\/(shriyasom|hera|sepal|briskev|vian-valley|restaurant-showcase|wilderness-retreat|orka)$/);
   if (digitalStoryMatch) return <DigitalStoryPage slug={digitalStoryMatch[1]} />;
   const compactBrandMatch = path.match(/^\/work\/(luma|millet)$/);
   if (compactBrandMatch) return <CompactBrandPage slug={compactBrandMatch[1]} />;
   if (path === '/about') return <AboutPage />;
   if (path === '/about/dharma-teja') return <FounderPage />;
+  if (path === '/careers') return <CareersPage />;
   if (path === '/contact') return <ContactPage />;
   if (path === '/studio') return <React.Suspense fallback={<main className="studio-loading">Opening Studio…</main>}><Studio /></React.Suspense>;
   return <NotFound />;

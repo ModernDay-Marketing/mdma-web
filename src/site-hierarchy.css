@@ -1,0 +1,139 @@
+/* One reading hierarchy for the public website. Client artwork keeps its authored typography. */
+:root {
+  --type-display: clamp(48px, 7vw, 104px);
+  --type-section: clamp(32px, 4.2vw, 64px);
+  --type-subheading: clamp(22px, 2.2vw, 30px);
+  --type-body: clamp(16px, 1.1vw, 18px);
+  --type-label: 12px;
+  --reading-space: clamp(48px, 5vw, 80px);
+}
+
+#root main:not([class*="studio-"]) :is(h1, h2, h3) {
+  font-family: Manrope, sans-serif;
+  font-weight: 550;
+  text-wrap: initial;
+  overflow-wrap: break-word;
+}
+#root main:not([class*="studio-"]) h1 { font-size: var(--type-display); line-height: 1.1; letter-spacing: -.055em; }
+#root main:not([class*="studio-"]) h2 { font-size: var(--type-section); line-height: 1.16; letter-spacing: -.045em; }
+#root main:not([class*="studio-"]) h3 { font-size: var(--type-subheading); line-height: 1.24; letter-spacing: -.025em; }
+#root main:not([class*="studio-"]) :is(h1, h2, h3) em { font-size: inherit; font-weight: inherit; font-style: normal; }
+#root main:not([class*="studio-"]) p { font-family: Manrope, sans-serif; font-size: var(--type-body); line-height: 1.65; letter-spacing: -.01em; text-transform: none; }
+#root main:not([class*="studio-"]) blockquote { font-family: Manrope, sans-serif; font-size: var(--type-subheading); line-height: 1.45; letter-spacing: -.025em; }
+#root main:not([class*="studio-"]) :is(.eyebrow, .section-label, [class$="-kicker"]) { margin: 0 0 16px; font: 500 var(--type-label)/1.5 "DM Mono", monospace; letter-spacing: .025em; text-transform: uppercase; }
+#root main section > header:has(h2) { margin-bottom: 36px; gap: 28px; align-items: start; }
+#root main article:not(:has(img, video, canvas, svg)) { min-height: 0; }
+#root main article:not(:has(img, video, canvas, svg)) h3 { margin: 0 0 12px; }
+#root main article > span:first-child { font-size: var(--type-label); line-height: 1.5; }
+#root main article > span:first-child + h3 { margin-top: 16px; }
+#root main :is(small, figcaption, figcaption > span, figcaption small, [class$="-meta"] > span, [class$="-top"] > span, [class$="-head"] > span, [class$="-copy"] > span:first-child) { font-size: var(--type-label); line-height: 1.5; }
+#root main :is(label > span, legend) { font-size: 14px; line-height: 1.5; }
+#root .careers-roles :is(header > span, button > span) { font-size: var(--type-label); line-height: 1.5; }
+#root a .motion-arrow { display: none; }
+
+/* Ordinary studio pages read as content, rather than a succession of full screen displays. */
+#root :is(.interior-page, .founder-page, .contact-page, .careers-page) > section { padding-top: var(--reading-space) !important; padding-bottom: var(--reading-space) !important; }
+#root :is(.work-hero, .about-hero, .services-hero-v3, .detail-hero-v3, .contact-hero-v2, .careers-hero) { min-height: 0; }
+#root :is(.work-hero, .about-hero, .contact-hero-v2, .careers-hero) h1 { margin: 20px 0 28px; max-width: 18ch; }
+#root :is(.work-intro, .about-hero > div, .contact-hero-foot, .careers-hero-foot) { gap: 24px; }
+#root :is(.services-hero-thesis, .detail-hero-thesis) { margin: 36px 0; gap: 32px; }
+#root :is(.services-hero-thesis, .detail-hero-thesis) > p { max-width: 48ch; }
+#root :is(.capability-hero-copy, .detail-hero-copy, .services-hero-copy) { min-height: 0; justify-content: center; padding-block: var(--reading-space); }
+#root :is(.capability-hero-copy, .detail-hero-copy, .services-hero-copy) h1 { margin: 24px 0 28px; }
+#root .founder-hero-copy h1 { margin: 24px 0 28px; }
+#root .founder-hero-copy { justify-content: center; }
+
+/* Reduce empty text chapters while leaving image, film and interactive stages at their native sizes. */
+#root main:not(#top):not([class*="studio-"]) > section:where(:has(> h2), :has(> header h2), :has(> .section-label)) {
+  padding-top: var(--reading-space) !important;
+  padding-bottom: var(--reading-space) !important;
+  min-height: 0;
+}
+#root main :is([class$="-premise"], [class$="-brief"], [class$="-overview"]) { min-height: 0; }
+#root main :is([class$="-premise"], [class$="-brief"], [class$="-overview"]) h2 { margin-top: 0; }
+
+/* The identity exhibition uses the same reading roles around its presentation viewer. */
+#root main.nn-exhibition :is(.nnx-section-head, .nnx-scope, .nnx-close) h2 { font-size: var(--type-section); line-height: 1.16; letter-spacing: -.045em; }
+#root main.nn-exhibition .nnx-direction h3 { font-size: var(--type-subheading); line-height: 1.24; letter-spacing: -.025em; }
+#root main.nn-exhibition :is(.nnx-intro, .nnx-direction p, .nnx-close p) { font-size: var(--type-body); line-height: 1.65; }
+
+/* Home: the headline and the two entrances carry the expression. Everything after them is quiet. */
+#root .brand-world-home .bw-opening h1 { font-size: clamp(60px, 8.8vw, 152px); line-height: 1.08; letter-spacing: -.065em; font-weight: 500; }
+#root .brand-world-home .bw-gate-heading h2 { font-size: clamp(18px, 1.6vw, 23px); line-height: 1.3; letter-spacing: -.03em; font-weight: 550; }
+#root .brand-world-home .bw-practice-title h3 { margin: 0; font-size: clamp(34px, 4.5vw, 64px); line-height: 1.1; letter-spacing: -.05em; font-weight: 500; }
+#root .brand-world-home .bw-play-note { font-size: 12px; line-height: 1.5; }
+#root .brand-world-home .bw-promise { font-size: 14px; line-height: 1.5; font-weight: 600; }
+#root .brand-world-home .bw-scope { font-size: 14px; line-height: 1.5; }
+#root .brand-world-home .bw-gate-foot p { font-size: clamp(15px, 1.6vw, 24px); line-height: 1.5; }
+#root .brand-world-home .bw-project-name h3 { margin: 0 0 10px; }
+#root .brand-world-home .bw-project-name p { font-size: 16px; line-height: 1.55; }
+
+/* About: one section heading, three smaller article headings, then readable body copy. */
+#root .about-page .about-hero { gap: 0; }
+#root .about-page .about-hero h1 { max-width: none; }
+#root .about-page .about-hero h1 > span { display: inline-block; }
+#root .about-page .about-hero::before, #root .about-page .about-hero::after { display: none; }
+#root .about-page .about-hero > div { border: 0; padding: 0; }
+#root .about-page .about-hero > div p { max-width: 54ch; text-transform: none; }
+#root .about-page .about-story { display: block; background: var(--paper); }
+#root .about-page .about-story > div { margin: 0; }
+#root .about-page .about-story h2 { max-width: 23ch; margin: 0 0 24px; }
+#root .about-page .story-copy { display: block; max-width: 64ch; margin: 0; }
+#root .about-page .about-independence { scroll-margin-top: 100px; }
+#root .about-page .about-independence header { display: block; max-width: 800px; }
+#root .about-page .about-independence .section-label { color: var(--line); margin: 0 0 16px; }
+#root .about-page .about-independence h2 { max-width: 24ch; margin: 0 0 20px; }
+#root .about-page .about-independence header > p:last-child { max-width: 58ch; color: var(--line); margin: 0; }
+#root .about-page .about-independence-grid { border: 0; gap: 40px; }
+#root .about-page .about-independence article { padding: 0; min-height: 0; border: 0; }
+#root .about-page .about-independence h3 { color: inherit; max-width: none; margin: 0 0 12px; }
+#root .about-page .about-independence article p { max-width: 44ch; color: var(--line); }
+#root .about-page .founder-door { padding: 0 !important; }
+#root .about-page .founder-door > div { padding: 40px; }
+#root .about-page .founder-door h2 { margin: 20px 0; }
+#root .about-page .founder-door a { width: fit-content; margin-top: 24px; padding: 10px 0; border: 0; font-size: 16px; text-decoration: underline; text-underline-offset: 5px; }
+#root .about-page .about-proof > header { display: block; margin-bottom: 32px; }
+#root .about-page .about-proof-grid { border: 0; gap: 40px; }
+#root .about-page .about-proof-grid article { min-height: 0; padding: 0; border: 0; }
+#root .about-page .about-proof-grid strong { display: block; font: 550 var(--type-section)/1.12 Manrope, sans-serif; letter-spacing: -.045em; margin-bottom: 20px; }
+#root .about-page .about-proof-grid h3 { margin-bottom: 12px; }
+#root .about-page .beliefs-heading { display: block; margin-bottom: 24px; }
+#root .about-page .beliefs-heading .section-label { margin-bottom: 12px; }
+#root .about-page .belief summary h3 { margin: 0; font-size: var(--type-subheading); line-height: 1.3; }
+#root .about-page .belief > p { max-width: 65ch; }
+
+/* Work indexes: titles and descriptions occupy their own rows, without empty grid tracks. */
+#root .work-page .featured-project { min-height: 0; padding: 32px; display: flex; flex-direction: column; align-items: flex-start; gap: 0; }
+#root .work-page .featured-project h2 { max-width: none; margin: 28px 0 20px; }
+#root .work-page .featured-project p { margin: 0; max-width: 40ch; }
+#root .work-page .featured-project .featured-link { margin-top: 24px; padding-top: 12px; font-size: 14px; }
+#root .work-page .project-tile { min-height: 0; padding-block: 24px; }
+#root .work-page .project-tile h3 { margin: 0; }
+#root .contact-band.home-contact-band { padding-block: var(--reading-space) !important; }
+#root .contact-band.home-contact-band > .section-label { margin-bottom: 20px; }
+#root .contact-band.home-contact-band > .contact-band-invitation { margin-top: 28px; padding-top: 24px; gap: 24px; }
+#root .contact-band.home-contact-band .contact-band-invitation a { font-size: 18px; font-weight: 600; }
+#root .footer-classic { text-transform: none; letter-spacing: 0; }
+#root .footer-classic :is(a, span) { font-size: 12px; line-height: 1.5; text-transform: none; letter-spacing: 0; }
+
+@media (max-width: 900px) {
+  #root .about-page .about-story { grid-template-columns: 1fr; gap: 20px; }
+  #root .about-page .about-independence-grid { gap: 28px; }
+  #root .about-page .about-proof-grid { gap: 32px; }
+}
+@media (max-width: 620px) {
+  #root .brand-world-home .bw-opening h1 { font-size: clamp(46px, 13.5vw, 80px); }
+  #root .brand-world-home .bw-practice-title h3 { font-size: clamp(34px, 10vw, 52px); }
+  #root .brand-world-home .bw-promise { font-size: 12px; }
+  #root .brand-world-home .bw-scope { font-size: 12px; }
+  #root .brand-world-home .bw-gate-foot p { font-size: clamp(14px, 4.1vw, 24px); white-space: nowrap; }
+  #root .brand-world-home .bw-project-name h3 { font-size: 24px; }
+  #root .brand-world-home .bw-project-name p { font-size: 15px; }
+  #root .about-page .founder-door > div { padding: 32px 22px; }
+  #root .about-page .about-independence article h3 { margin-bottom: 12px; }
+  #root .about-page .about-proof-grid strong { font-size: 42px; }
+  #root .work-page .featured-project { padding: 26px 22px; }
+  #root .work-page .featured-project h2 { margin-top: 24px; }
+  #root .work-page .project-tile h3 { margin-top: 0; }
+  #root .contact-band.home-contact-band > .contact-band-invitation { margin-top: 24px; }
+}

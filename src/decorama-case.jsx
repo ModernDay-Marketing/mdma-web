@@ -1,16 +1,10 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { stories, films } from './decorama-data';
-import SiteNavigation from './site-navigation';
-import WorkBack from './work-back';
 import './decorama-case.css';
 
 const base = '/decorama/';
 const allFrames = Object.values(stories).flatMap(story => story.frames.map(frame => ({ ...frame, story: story.name })));
 const frameIndex = frame => allFrames.findIndex(item => item.file === frame.file);
-
-export function DecoramaHeader() {
-  return <><SiteNavigation /><WorkBack path={window.location.pathname} wing="Digital" /><a className="wing-switch-tab wing-switch-design" href="/work/design"><span>Switch to Design</span><i>↔</i></a></>;
-}
 
 function Direction({ previous = false }) {
   return <svg viewBox="0 0 24 24" aria-hidden="true" style={previous ? { transform: 'rotate(180deg)' } : undefined}><path d="M4 12h15m-6-6 6 6-6 6" /></svg>;
