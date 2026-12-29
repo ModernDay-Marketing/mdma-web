@@ -22,7 +22,9 @@ html:has(.agartha-exhibition), body:has(.agartha-exhibition), #root:has(.agartha
 .ag-artwork img { display: block; width: 100%; height: auto; }
 .ag-enlarge { position: absolute; right: 10px; bottom: 10px; width: 44px; height: 44px; display: grid; place-items: center; border: 0; padding: 10px; background: var(--paper); color: var(--ink) !important; cursor: zoom-in; }
 .ag-enlarge svg, .ag-directions svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.4; }
-.ag-mandate { display: grid; grid-template-columns: 1fr 1fr; gap: 8vw; border-top: 1px solid #b9b1a3; }
+.ag-mandate { display: grid; grid-template-columns: 1fr .85fr; align-items: center; gap: 8vw; border-top: 1px solid #b9b1a3; }
+.ag-mandate > figure { width: min(100%,560px); justify-self: center; }
+.ag-mandate:not(:has(> figure)) { grid-template-columns: 1fr; }
 .ag-mandate h2 { max-width: 17ch; }
 .ag-mandate > div { max-width: 56ch; }
 .ag-mandate p + p { margin-top: 20px; }

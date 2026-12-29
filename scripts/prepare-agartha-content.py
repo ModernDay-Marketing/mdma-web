@@ -61,7 +61,7 @@ REPLACEMENT_STORIES = [
         'An earth home framed by trees introduces a life closer to nature',
         'The farm plot and custom farmhouse proposition in Agartha’s social carousel',
         'Edible landscapes, a pool, clubhouse and outdoor gym presented as one estate experience',
-        'A mapped route through the forest connects the retreat to a city routine',
+        'Close enough to be part of your routine. A mapped route through the forest connects Agartha to Hyderabad.',
         'A shaded path and an invitation to walk the Agartha land'])
 ]
 FILMS = [

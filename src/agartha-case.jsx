@@ -7,6 +7,7 @@ import WorkBack from './work-back';
 import './agartha-case.css';
 
 const stories = Object.fromEntries(content.stories.map(story => [story.id, story]));
+const openingArtwork = stories['closer-to-nature'].frames[3];
 const motion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
 
 export function AgarthaHeader() {
@@ -134,12 +135,12 @@ export default function AgarthaCase({ record, gallery = content.gallery, Seo, Pa
     <main className="agartha-exhibition">
       <section className="ag-opening">
         <div className="ag-opening-copy"><span className="ag-project" data-cms-field="title">{record.title}</span><h1 data-cms-field="brief_title">{record.brief_title}</h1><p data-cms-field="summary">{record.summary}</p><span className="ag-credit">Social media and content by Modern Day</span></div>
-        {!gallery[content.singles['land-unbuilt']]?.removed && <figure><Artwork index={content.singles['land-unbuilt']} gallery={gallery} open={open} eager /></figure>}
+        {!gallery[openingArtwork]?.removed && <figure><Artwork index={openingArtwork} gallery={gallery} open={open} eager /></figure>}
       </section>
 
       <section className="ag-section ag-mandate">
-        <h2>Make a different way of living feel real.</h2>
-        <div data-cms-field="brief_body">{record.brief_body.split(/\n\n+/).filter(Boolean).map(paragraph => <p key={paragraph}>{paragraph}</p>)}</div>
+        <div className="ag-story-copy"><h2>Make a different way of living feel real.</h2><div data-cms-field="brief_body">{record.brief_body.split(/\n\n+/).filter(Boolean).map(paragraph => <p key={paragraph}>{paragraph}</p>)}</div></div>
+        {!gallery[content.singles['land-unbuilt']]?.removed && <figure><Artwork index={content.singles['land-unbuilt']} gallery={gallery} open={open} /></figure>}
       </section>
 
       <section className="ag-section ag-materials">
