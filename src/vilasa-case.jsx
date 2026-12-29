@@ -76,6 +76,7 @@ function Carousel({ story, open }) {
 
 function Film({ film }) {
   const video = useRef(null);
+  const poster = `${base}${film.poster || `${film.id}.webp`}`;
   const [playing, setPlaying] = useState(false);
   const [failed, setFailed] = useState(false);
   useEffect(() => {
@@ -88,10 +89,10 @@ function Film({ film }) {
   }, [playing]);
   return <figure className="vl-film">
     <div className="vl-film-stage">
-      {playing ? <video ref={video} src={`${base}${film.id}.mp4`} poster={`${base}${film.id}.webp`} width="900" height="1600" controls autoPlay playsInline preload="metadata" aria-label={film.name} onError={() => setFailed(true)} onPlay={event => {
+      {playing ? <video ref={video} src={`${base}${film.id}.mp4`} poster={poster} width="900" height="1600" controls autoPlay playsInline preload="metadata" aria-label={film.name} onError={() => setFailed(true)} onPlay={event => {
         document.querySelectorAll('.vilasa-case video').forEach(element => { if (element !== event.currentTarget) element.pause(); });
       }} /> : <button className="vl-film-button" type="button" aria-label={`Play film: ${film.name}`} onClick={() => setPlaying(true)}>
-        <img src={`${base}${film.id}.webp`} width={film.width} height={film.height} alt={film.alt} loading="lazy" decoding="async" />
+        <img src={poster} width={film.width} height={film.height} alt={film.alt} loading="lazy" decoding="async" style={film.posterScale ? { transform: `scale(${film.posterScale})`, transformOrigin: film.posterOrigin || 'center' } : undefined} />
         <span className="vl-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 11 7-11 7z" /></svg>Play film</span>
       </button>}
     </div>

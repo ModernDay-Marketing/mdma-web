@@ -58,7 +58,7 @@ body:has(.vilasa-case), body:has(.vilasa-case) #root { overflow-x: clip; overflo
 .vl-directions button:not(:disabled):hover { background: var(--panel); }
 .vl-world { background: var(--vl-plum); color: var(--paper); }
 .vl-world-films { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(22px, 3vw, 48px); width: min(100%, 1250px); margin-inline: auto; }
-.vl-film-stage { aspect-ratio: 9 / 16; background: var(--ink); }
+.vl-film-stage { aspect-ratio: 9 / 16; background: var(--ink); overflow: hidden; }
 .vl-film-stage :is(img, video) { display: block; width: 100%; height: 100%; object-fit: contain; }
 .vl-film-button { position: relative; display: block; width: 100%; height: 100%; padding: 0; border: 0; background: transparent; cursor: pointer; }
 .vl-play { position: absolute; bottom: 18px; left: 18px; display: inline-flex; align-items: center; gap: 10px; min-height: 46px; padding: 12px 18px; background: var(--paper); color: var(--ink); font-size: 14px; line-height: 1.4; }

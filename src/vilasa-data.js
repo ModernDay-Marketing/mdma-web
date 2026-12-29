@@ -41,9 +41,9 @@ export const vilasaStories = [
 ];
 
 export const vilasaFilms = {
-  introduction: { id: 'meet-manasa', name: 'Meet Manasa', duration: '1:12', width: 900, height: 1600, alt: 'Manasa Vadepally introducing herself and Vilasa in the original founder film' },
-  milan: { id: 'milan', name: 'From Milan, with perspective', duration: '0:43', width: 900, height: 1600, alt: 'Manasa outside Salone del Mobile in Milan' },
-  expertise: { id: 'different-expertise', name: 'Different places. Different expertise.', duration: '0:41', width: 900, height: 1600, alt: 'Manasa presenting a founder led story about furniture sourcing and expertise' },
-  maker: { id: 'curator-meets-creator', name: 'Curator meets creator', duration: '0:57', width: 1080, height: 1920, alt: 'The supplied Curator meets creator cover with Manasa and a furniture maker' },
+  introduction: { id: 'global-curators', poster: 'global-curators-cover.webp', name: 'A global eye for furniture', duration: '0:30', width: 900, height: 1600, alt: 'Manasa Vadepally in a white outfit introducing global furniture curation' },
+  milan: { id: 'milan', poster: 'milan-cover-v2.webp', name: 'From Milan, with perspective', duration: '0:43', width: 900, height: 1600, alt: 'Manasa smiling while exploring material samples at a Milan design exhibition' },
+  expertise: { id: 'different-expertise', poster: 'different-expertise-cover-v2.webp', name: 'Different places. Different expertise.', duration: '0:41', width: 900, height: 1600, alt: 'Manasa presenting her perspective on global furniture sourcing' },
+  maker: { id: 'curator-meets-creator', poster: 'curator-meets-creator-cover-v2.webp', posterScale: 1.28, posterOrigin: '50% 85%', name: 'Curator meets creator', duration: '0:57', width: 900, height: 1600, alt: 'Manasa in conversation with a furniture maker in the showroom' },
   curation: { id: 'art-of-curating', name: 'The art of curating a space', duration: '0:57', width: 900, height: 1600, alt: 'Manasa in her studio explaining her approach to curating a space' }
 };
