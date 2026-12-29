@@ -651,6 +651,8 @@ Five complete source films cover Manasa’s introduction, Salone del Mobile in M
 
 Use the shared reading hierarchy, Manrope, DM Mono and existing studio colours. Local plum `#5c1734` is sampled from the supplied How a curator pairs artwork and stays scoped to this exhibition. The shared navigation remains sticky, with Back and the practice switch in a compact sticky row beneath it. Keep Digital work and the main work index image free. The isolated release builder is `.codex-build/vilasa-production/build-case.mjs`; production integration must reuse the current production files so the approved homepage, existing exhibitions and unrelated pending work remain intact.
 
+Published on the primary website on 29 December 2026 at `https://moderndaymarketingagency.com/work/vilasa-social`, with Vilasa leading Digital work and included in the main work index and sitemap. All five films are served as 720 by 1280 web copies with complete source durations and unchanged audio. The production addition reuses the existing live files, preserving the homepage and earlier exhibitions. Sites source pushes have a 64 MiB per push limit: transfer media in separate source commits when needed, then build and publish only the complete case study.
+
 ## 8. Services architecture
 
 ### 8.1 Overview routes
