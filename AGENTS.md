@@ -621,6 +621,22 @@ The public scope is “Social media content”. Dharma asked to keep this as one
 
 Dharma approved the green first arrangement for publication on the main website on 29 December 2026. The public address is `https://moderndaymarketingagency.com/work/evolve`, with entries in Digital work, the main work index and the sitemap. Production releases must preserve the current live homepage, existing case studies, private pricing and review routing, and unrelated pending work. The initial release adds the approved Evolve entry and media to the existing static production deployment rather than deploying the entire dirty workspace. Its release builder is `.codex-build/evolve-production/build-release.mjs`; the isolated review builder remains `.codex-build/evolve-review/build.mjs`. Keep the normal source route and project registry in `src/main.jsx` for subsequent full source builds.
 
+## 7M. Decorama social campaigns
+
+Decorama has a custom Digital exhibition at `/work/decorama-social`, implemented in `src/decorama-case.jsx`, `src/decorama-data.js` and its scoped stylesheet. Dharma supplied the campaign archive and Instagram account and explicitly asked for a strict visual edit: use only the most beautiful work and make the presentation elegant and rich.
+
+Decorama offers interior finishes and decorative products. The exhibition connects material to room and room to feeling. Its opening line is “A feeling for living.” Keep the narrative compact and image led, with natural title wrapping and the shared public type hierarchy.
+
+The current selection contains eight complete carousel stories, twenty five frames and two complete films. Preserve their authored frame order and full proportions. The stories are stone louvre, The details make the space, marble with wood, marble with rattan, cane laminate, texture laminate, architectural louvres and Kalamkari. The selected films are the revised Hybrid Laminate reel and the Cane Webbing reel. Keep routine greetings, reference sheets, screenshots, source editing packages, raw catalogue assets and busier unselected campaign work outside the public exhibition. Do not automatically add the rest of the Drive archive.
+
+Local optimised artwork and films live under `public/decorama`. Original downloads, the archive inventory and curation records remain outside public assets. Existing Manrope, DM Mono and shared colour tokens remain in use. Local umber `#433c33` and linen `#e7dfd2` come from the supplied campaign artwork and stay scoped to this exhibition.
+
+Carousels and artwork rails support touch scrolling, buttons and keyboard navigation. Material studies have accessible tabs for Cane, Texture and Louvres. The full frame viewer supports keyboard navigation, swipe, Escape and focus restoration. Films load posters first, create players only when chosen and pause the other film when played. Preserve both complete source edits and their audio. Do not invent sales, engagement, media spend, business results, product guarantees, interior design authorship or a Decorama identity mandate.
+
+Dharma approved publication into Digital on 29 December 2026. The public address is `https://moderndaymarketingagency.com/work/decorama-social`, with an entrance in Digital work, the main work index and the sitemap. Preserve the approved production homepage, earlier exhibitions, private pricing, client review routing and unrelated pending work. The production builder is `.codex-build/decorama-production/build-release.mjs`; it adds the approved case entry and media to the current live static deployment and updates the work registry. Keep the normal source route and project registry in `src/main.jsx` for subsequent source builds. The isolated review remains available through `.codex-build/decorama-review/build.mjs` and `https://modern-nf26mshqy-moderdaymarketing.vercel.app/work/decorama-social`.
+
+Use the `dcr-` selector prefix within `.decorama-case`; the earlier `dc-` prefix belongs to Design Commune. On this exhibition, allow the body and root to use horizontal clipping without creating a nested scroll container so the shared navigation stays sticky. On mobile, keep the practice switch within the Back row, clear of headings and artwork. Desktop and mobile checks passed at 1920 by 1080, 1440 by 900, 1024 by 768 and 390 by 844. Both full film durations and the original audio payloads were verified after web optimisation.
+
 ## 8. Services architecture
 
 ### 8.1 Overview routes
