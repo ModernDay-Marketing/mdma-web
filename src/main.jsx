@@ -11,6 +11,8 @@ import EvolveLaunch from './evolve-launch';
 
 import DecoramaCase, { DecoramaHeader } from './decorama-case';
 import VilasaCase from './vilasa-case';
+import AgarthaCase from './agartha-case';
+import agarthaContent from './agartha-content.json';
 
 gsap.registerPlugin(ScrollTrigger);
 const Studio = React.lazy(() => import('./cms'));
@@ -2102,7 +2104,7 @@ function NotFound() {
 }
 
 const codedProjects = new Set(['vilasa-social', 'decorama-social', 'evolve', 'egg-break', 'social-battery', 'sleeping-tiger', 'eagle-stone', 'the-sanctuary', 'ghar-culture', 'design-commune', 'dat-social', 'modcon-social', 'malle-social', 'helios-social', 'grey-rose-social', 'agartha-social', 'pandora', 'sasyaa', 'luma', 'millet', 'shriyasom', 'hera', 'sepal', 'briskev', 'vian-valley', 'restaurant-showcase', 'wilderness-retreat', 'orka']);
-const projectOrder = ['vilasa-social', 'decorama-social', 'evolve', 'sleeping-tiger', 'egg-break', 'social-battery', 'design-commune', 'ghar-culture', 'pandora', 'eagle-stone', 'sasyaa', 'millet', 'dat-social', 'modcon-social', 'malle-social', 'helios-social', 'grey-rose-social', 'agartha-social', 'the-sanctuary'];
+const projectOrder = ['agartha-social', 'vilasa-social', 'decorama-social', 'evolve', 'sleeping-tiger', 'egg-break', 'social-battery', 'design-commune', 'ghar-culture', 'pandora', 'eagle-stone', 'sasyaa', 'millet', 'dat-social', 'malle-social', 'helios-social', 'grey-rose-social', 'the-sanctuary'];
 const portfolioExcludedProjects = new Set(['luma']);
 const retiredProjectEntries = new Set(['egg-break-packing-designing', 'egg-break-logo', 'fmn', 'pinnaki', 'lazy-chair', 'grey-rose', 'vianproperties', 'spice-hub', 'taamara', 'f45', 'handcraftfoods', 'autumn-leaf', 'greenpark', 'one-cloud', 'ultron', 'shriyasom', 'hera', 'sepal', 'vian-valley', 'restaurant-showcase', 'wilderness-retreat', 'orka']);
 const eggBreakProject = {
@@ -2144,7 +2146,7 @@ const greyRoseSocialProject = {
 };
 const agarthaProject = {
   slug: 'agartha-social', title: 'Agartha', category: 'Social media', wing: 'Digital',
-  summary: 'A content world shaped by nature for an earth home community outside Hyderabad.',
+  summary: 'An earth home community made tangible through material stories, outdoor rituals, thoughtful site visit guides and community films.',
   sourceUrl: 'https://www.instagram.com/agartha_by_modcon/'
 };
 const designCommuneProject = {
@@ -2174,6 +2176,8 @@ const projects = [vilasaProject, decoramaProject, evolveProject, sleepingTigerPr
   sourceUrl: project.sourceUrl,
   isCoded: codedProjects.has(project.slug)
 })).sort((a, b) => {
+  if (a.slug === 'modcon-social') return b.slug === 'modcon-social' ? 0 : 1;
+  if (b.slug === 'modcon-social') return -1;
   const aIndex = projectOrder.indexOf(a.slug);
   const bIndex = projectOrder.indexOf(b.slug);
   if (aIndex === -1 && bIndex === -1) return 0;
@@ -2192,10 +2196,10 @@ function WorkPage({ fixedWing = null }) {
     .filter(project => !portfolioExcludedProjects.has(project.slug));
   const isDesign = fixedWing === 'Design';
   const isDigital = fixedWing === 'Digital';
-  const digitalFeaturedOrder = ['vilasa-social', 'decorama-social', 'evolve', 'dat-social', 'malle-social', 'helios-social'];
+  const digitalFeaturedOrder = ['agartha-social', 'vilasa-social', 'decorama-social', 'evolve', 'dat-social', 'malle-social', 'helios-social'];
   const designFeaturedOrder = ['sleeping-tiger', 'egg-break', 'social-battery', 'design-commune', 'ghar-culture', 'pandora'];
   const featured = isDigital
-    ? digitalFeaturedOrder.map(slug => visibleProjects.find(project => project.slug === slug)).filter(Boolean)
+    ? [...digitalFeaturedOrder.map(slug => visibleProjects.find(project => project.slug === slug)).filter(Boolean), ...visibleProjects.filter(project => !digitalFeaturedOrder.includes(project.slug) && project.slug !== 'modcon-social'), ...visibleProjects.filter(project => project.slug === 'modcon-social')]
     : isDesign
       ? designFeaturedOrder.map(slug => visibleProjects.find(project => project.slug === slug)).filter(Boolean)
       : visibleProjects.slice(0, 3);
@@ -2239,6 +2243,10 @@ function WorkPage({ fixedWing = null }) {
           <div className="featured-grid">
             {featured.map((project, index) => {
               const presentation = {
+                'agartha-social': {
+                  title: <>Agartha</>,
+                  note: 'Life, closer to the earth. Material stories, outdoor rituals, useful site visit guides and community films give a different way of living a recognisable presence.'
+                },
                 'vilasa-social': {
                   title: <>Vilasa</>,
                   note: 'A world through her eye. Artistic social creatives and founder led films reveal the pieces, perspective and person behind a global furniture curator.'
@@ -3506,79 +3514,35 @@ function HeliosSocialPage() {
   );
 }
 
-const agarthaFallbackGallery = [
-  { path: '/images/work/agartha/agartha-28.jpg', alt: 'The sculptural entrance to Agartha' },
-  { path: '/images/work/agartha/agartha-20.jpg', alt: 'Earth architecture and natural pool at Agartha' },
-  { path: '/images/work/agartha/agartha-13.jpg', alt: 'Earth retreat social space at Agartha' },
-  { path: '/images/work/agartha/agartha-16.jpg', alt: 'Architecture shaped by nature at Agartha' },
-  { path: '/images/work/agartha/agartha-22.jpg', alt: 'Agartha landscape and community architecture' },
-  { path: '/images/work/agartha/agartha-24.jpg', alt: 'Agartha resort amenity' }
-];
+const agarthaDefaults = {
+  title: 'Agartha', category: 'Social media', year: '2026', location: 'Narsapur / Hyderabad',
+  summary: 'An earth home community made tangible through material stories, outdoor rituals and the people who bring the place to life.',
+  brief_title: 'Life, closer to the earth.',
+  brief_body: 'Agartha brings 36 earth home plots into 25 acres near the Narsapur forest. Our social media work gives that proposition a presence people can understand and feel.\n\nWe build the story around what makes the place distinct: the materials, the choices in a home, the life outdoors and the invitation to experience it for yourself.',
+  overview_title: 'Let the detail carry the promise.',
+  overview_body: 'Mud gives a wall depth. Bamboo gives a roof rhythm. Lime softens a finish. One material per frame turns an architectural proposition into something visible, before the story invites people to see it at full scale.',
+  scope: ['Social strategy', 'Creative direction', 'Content production', 'Reels', 'Campaign design'],
+  theme: 'agartha-editorial-2026-r2'
+};
+const agarthaPreviousCopy = {
+  summary: 'A digital world for 36 earth home plots where the product is not square footage. It is a quieter way to live.',
+  brief_title: 'Make the life feel real.',
+  brief_body: 'Agartha is a 25 acre earth home community beside the Narsapur forest: architecture shaped by bamboo, mud and lime, private food forests, and a resort designed around restoration.\n\nOur task is to translate that layered proposition into social content people can feel before the place is complete. Not another stream of property claims, but an accumulating portrait of the land, its rituals and the life it makes possible.',
+  overview_title: 'From masterplan to living world.',
+  overview_body: 'The feed moves between atmosphere and evidence. Landscape establishes emotion. Architecture gives the vision form. Progress, material and maker stories build trust. Together, they make a future place feel specific, credible and close.'
+};
 
 function AgarthaSocialPage() {
   const cms = useCaseStudy('agartha-social');
-  const record = cms || {
-    title: 'Agartha', category: 'Social media', year: '2025', location: 'Narsapur / Hyderabad',
-    summary: 'A digital world for 36 earth home plots where the product is not square footage. It is a quieter way to live.',
-    brief_title: 'Make the life feel real.',
-    brief_body: 'Agartha is a 25 acre earth home community beside the Narsapur forest: architecture shaped by bamboo, mud and lime, private food forests, and a resort designed around restoration.\n\nOur task is to translate that layered proposition into social content people can feel before the place is complete. Not another stream of property claims, but an accumulating portrait of the land, its rituals and the life it makes possible.',
-    overview_title: 'From masterplan to living world.',
-    overview_body: 'The feed moves between atmosphere and evidence. Landscape establishes emotion. Architecture gives the vision form. Progress, material and maker stories build trust. Together, they make a future place feel specific, credible and close.',
-    scope: ['Social strategy', 'Creative direction', 'Content production', 'Reels', 'Campaign design'], theme: 'agartha-social'
-  };
-  const gallery = cms?.gallery?.length ? cms.gallery : agarthaFallbackGallery;
-  const imageUrl = index => publicAssetUrl(gallery[index]?.path, agarthaFallbackGallery[index]?.path);
-  const paragraphs = record.brief_body.split(/\n\n+/).filter(Boolean);
-  return (
-    <>
-      <Seo title="Agartha Social Media Case Study | Modern Day" description="Modern Day's social media and digital storytelling for Agartha, a 25 acre earth home community beside Narsapur forest near Hyderabad." path="/work/agartha-social" />
-      <Header />
-      <EditBar slug="agartha-social" record={record} gallery={gallery} />
-      <main className="agartha-case">
-        <section className="agartha-hero">
-          <div className="agartha-kicker"><span>Digital / Social media</span><span>25 acres / 36 earth-home plots</span></div>
-          <h1 data-cms-field="title">{record.title}</h1>
-          <div className="agartha-thesis"><strong>Roots<br />of earth.</strong><p data-cms-field="summary">{record.summary}</p></div>
-          <figure><img data-cms-image="0" src={imageUrl(0)} alt={gallery[0]?.alt || ''} /><figcaption>01 / The threshold</figcaption></figure>
-        </section>
-        <section className="agartha-brief">
-          <p className="section-label">The mandate</p>
-          <div><h2 data-cms-field="brief_title">{record.brief_title}</h2><div data-cms-field="brief_body">{paragraphs.map(p => <p key={p}>{p}</p>)}</div></div>
-        </section>
-        <section className="agartha-land">
-          <header><span>A place before a product</span><span>Narsapur / Telangana</span></header>
-          <figure><img data-cms-image="1" src={imageUrl(1)} alt={gallery[1]?.alt || ''} /><figcaption>Earth architecture, native landscape and water.</figcaption></figure>
-          <div className="agartha-land-note"><span>25 / Acres</span><p>The visual language stays close to the ground: mineral colour, unhurried frames and enough silence for the landscape to register.</p></div>
-        </section>
-        <section className="agartha-pillars">
-          <header><span>Content system</span><h2>One world.<br />Three lenses.</h2></header>
-          <article><span>01 / Land</span><h3>Begin with what cannot be manufactured.</h3><p>Forest, soil, season and sky establish a sense of place before a sales message enters the frame.</p></article>
-          <article><span>02 / Living</span><h3>Show the rituals, not the amenities list.</h3><p>Food forests, earthen retreats, water and wellness become moments people can imagine inhabiting.</p></article>
-          <article><span>03 / Proof</span><h3>Let progress make the promise credible.</h3><p>Materials, makers and construction stories turn a forward looking vision into visible evidence.</p></article>
-        </section>
-        <section className="agartha-gallery">
-          <figure className="wide"><img data-cms-image="2" src={imageUrl(2)} alt={gallery[2]?.alt || ''} /><figcaption>Shared rituals / Resort life</figcaption></figure>
-          <figure><img data-cms-image="3" src={imageUrl(3)} alt={gallery[3]?.alt || ''} /><figcaption>Built from the earth</figcaption></figure>
-          <div className="agartha-gallery-copy"><span>Editorial direction</span><h2 data-cms-field="overview_title">{record.overview_title}</h2><p data-cms-field="overview_body">{record.overview_body}</p></div>
-          <figure><img data-cms-image="4" src={imageUrl(4)} alt={gallery[4]?.alt || ''} /><figcaption>Landscape as identity</figcaption></figure>
-          <figure className="wide"><img data-cms-image="5" src={imageUrl(5)} alt={gallery[5]?.alt || ''} /><figcaption>A future made tangible</figcaption></figure>
-        </section>
-        <section className="agartha-watch">
-          <header><div><span>Selected social</span><h2>See the story<br />in motion.</h2></div><p>Reels move between context, craft and connectivity, each one adding a new piece to the world.</p></header>
-          <div className="agartha-watch-grid">
-            <article><iframe src="https://www.instagram.com/reel/DLCxMEIPO6j/embed/" title="Agartha earth construction reel" loading="lazy" allowFullScreen /><footer><span>01 / Material</span><a href="https://www.instagram.com/reel/DLCxMEIPO6j/">Open reel <Arrow /></a></footer></article>
-            <article><iframe src="https://www.instagram.com/reel/DXZVCUpE3kZ/embed/" title="Agartha Narsapur location reel" loading="lazy" allowFullScreen /><footer><span>02 / Place</span><a href="https://www.instagram.com/reel/DXZVCUpE3kZ/">Open reel <Arrow /></a></footer></article>
-            <article><iframe src="https://www.instagram.com/reel/DMfhKyYPeYG/embed/" title="Agartha sustainable community reel" loading="lazy" allowFullScreen /><footer><span>03 / Vision</span><a href="https://www.instagram.com/reel/DMfhKyYPeYG/">Open reel <Arrow /></a></footer></article>
-          </div>
-          <a className="agartha-instagram" href="https://www.instagram.com/agartha_by_modcon/">Visit Agartha on Instagram <Arrow /></a>
-        </section>
-        <section className="agartha-principle"><span>Digital principle</span><blockquote>Do not sell the plot.<br />Reveal the life around it.</blockquote></section>
-        <section className="agartha-outcome"><div><span>Scope</span><p data-cms-field="scope">{record.scope.join('\n')}</p></div><div><span>Audience</span><p>Second home buyers<br />Investors guided by nature<br />Families seeking retreat<br />Design conscious homeowners</p></div><a href="https://www.agartha.in/">Explore Agartha <Arrow /></a></section>
-        <section className="agartha-next"><span>More work</span><h2>Build the world.<br />Then keep it alive.</h2><a href="/work/digital">View digital projects <Arrow /></a></section>
-      </main>
-      <PageFooter />
-    </>
-  );
+  const record = { ...agarthaDefaults, ...cms, theme: agarthaDefaults.theme };
+  // Refresh the former default copy while retaining text an owner has edited.
+  for (const [field, previous] of Object.entries(agarthaPreviousCopy)) {
+    if (!cms?.[field] || cms[field] === previous) record[field] = agarthaDefaults[field];
+  }
+  const gallery = cms?.theme === agarthaDefaults.theme && Array.isArray(cms.gallery)
+    ? agarthaContent.gallery.map((frame, index) => cms.gallery.find(image => image.slot === index) || { ...frame, path: '', removed: true })
+    : agarthaContent.gallery;
+  return <><EditBar slug="agartha-social" record={record} gallery={gallery} /><AgarthaCase record={record} gallery={gallery} Seo={Seo} PageFooter={PageFooter} /></>;
 }
 
 const eggBreakFallbackGallery = [

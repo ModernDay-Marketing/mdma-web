@@ -1,0 +1,448 @@
+{
+  "gallery": [
+    {
+      "slot": 0,
+      "path": "/agartha/land-unbuilt.webp",
+      "alt": "Leave some land unbuilt. A garden, fruit trees and room for changing seasons.",
+      "width": 1080,
+      "height": 1350,
+      "smallWidth": 640
+    },
+    {
+      "slot": 1,
+      "path": "/agartha/weekend-address-01.webp",
+      "alt": "A curved earth home surrounded by trees in Agartha’s weekend address creative",
+      "width": 1080,
+      "height": 1350,
+      "smallWidth": 640
+    },
+    {
+      "slot": 2,
+      "path": "/agartha/closer-to-nature-01.webp",
+      "alt": "An earth home framed by trees introduces a life closer to nature",
+      "width": 1080,
+      "height": 1350,
+      "smallWidth": 640
+    },
+    {
+      "slot": 3,
+      "path": "/agartha/materials-01.webp",
+      "alt": "Mud, bamboo and lime introduced through the curves of an Agartha earth home",
+      "width": 1080,
+      "height": 1350,
+      "smallWidth": 640
+    },
+    {
+      "slot": 4,
+      "path": "/agartha/materials-02.webp",
+      "alt": "The texture and tonal variation of a mud wall in the Agartha material story",
+      "width": 1080,
+      "height": 1350,
+      "smallWidth": 640
+    },
+    {
+      "slot": 5,
+      "path": "/agartha/materials-03.webp",
+      "alt": "Exposed bamboo and the rhythm of the roof structure",
+      "width": 1080,
+      "height": 1350,
+      "smallWidth": 640
+    },
+    {
+      "slot": 6,
+      "path": "/agartha/materials-04.webp",
+      "alt": "The soft matte surface of a lime finished wall",
+      "width": 1080,
+      "height": 1350,
+      "smallWidth": 640
+    },
+    {
+      "slot": 7,
+      "path": "/agartha/materials-05.webp",
+      "alt": "An invitation to see the materials at full scale on a site visit",
+      "width": 1080,
+      "height": 1350,
+      "smallWidth": 640
+    },
+    {
+      "slot": 8,
+      "path": "/agartha/outdoor-gym-01.webp",
+      "alt": "The open sided bamboo and thatch gym in Agartha’s outdoor living carousel",
+      "width": 1080,
+      "height": 1350,
+      "smallWidth": 640
+    },
+    {
+      "slot": 9,
+      "path": "/agartha/outdoor-gym-02.webp",
+      "alt": "An outdoor training area overlooking a shaded garden",
+      "width": 1080,
+      "height": 1350,
+      "smallWidth": 640
+    },
+    {
+      "slot": 10,
+      "path": "/agartha/outdoor-gym-03.webp",
+      "alt": "Bamboo roof construction and daylight in the open sided gym",
+      "width": 1080,
+      "height": 1350,
+      "smallWidth": 640
+    },
+    {
+      "slot": 11,
+      "path": "/agartha/outdoor-gym-04.webp",
+      "alt": "A training routine framed as part of an unhurried weekend",
+      "width": 1080,
+      "height": 1350,
+      "smallWidth": 640
+    },
+    {
+      "slot": 12,
+      "path": "/agartha/outdoor-gym-05.webp",
+      "alt": "An invitation to explore the gym during an Agartha site visit",
+      "width": 1080,
+      "height": 1350,
+      "smallWidth": 640
+    },
+    {
+      "slot": 13,
+      "path": "/agartha/before-you-choose-01.webp",
+      "alt": "A farmhouse framed by a quiet guide to choosing a plot",
+      "width": 1080,
+      "height": 1350,
+      "smallWidth": 640
+    },
+    {
+      "slot": 14,
+      "path": "/agartha/before-you-choose-02.webp",
+      "alt": "Check the light, the first prompt in Agartha’s site visit carousel",
+      "width": 1080,
+      "height": 1350,
+      "smallWidth": 640
+    },
+    {
+      "slot": 15,
+      "path": "/agartha/before-you-choose-03.webp",
+      "alt": "Walk the approach, a prompt to notice the routes around a home",
+      "width": 1080,
+      "height": 1350,
+      "smallWidth": 640
+    },
+    {
+      "slot": 16,
+      "path": "/agartha/before-you-choose-04.webp",
+      "alt": "Make room outdoors, a prompt to imagine the garden and seating",
+      "width": 1080,
+      "height": 1350,
+      "smallWidth": 640
+    },
+    {
+      "slot": 17,
+      "path": "/agartha/before-you-choose-05.webp",
+      "alt": "Walk the land before you decide, the closing invitation in the carousel",
+      "width": 1080,
+      "height": 1350,
+      "smallWidth": 640
+    },
+    {
+      "slot": 18,
+      "path": "/agartha/earth-intelligence-01.webp",
+      "alt": "A textured editorial cover introducing the intelligence of mud houses",
+      "width": 1080,
+      "height": 1350,
+      "smallWidth": 640
+    },
+    {
+      "slot": 19,
+      "path": "/agartha/earth-intelligence-02.webp",
+      "alt": "Hands holding soil in the From Earth to Architecture creative",
+      "width": 1080,
+      "height": 1350,
+      "smallWidth": 640
+    },
+    {
+      "slot": 20,
+      "path": "/agartha/earth-intelligence-03.webp",
+      "alt": "Earth construction and roof detail in the Built to Last Generations creative",
+      "width": 1080,
+      "height": 1350,
+      "smallWidth": 640
+    },
+    {
+      "slot": 21,
+      "path": "/agartha/earth-intelligence-04.webp",
+      "alt": "Earthen arches and naturally comfortable interiors in an educational creative",
+      "width": 1080,
+      "height": 1350,
+      "smallWidth": 640
+    },
+    {
+      "slot": 22,
+      "path": "/agartha/earth-intelligence-05.webp",
+      "alt": "A bamboo and mud home closing the story of building with nature",
+      "width": 1080,
+      "height": 1350,
+      "smallWidth": 640
+    },
+    {
+      "slot": 23,
+      "path": "/agartha/reason-to-pause-01.webp",
+      "alt": "Aerial view of earth architecture introducing a reason to pause",
+      "width": 1080,
+      "height": 1350,
+      "smallWidth": 640
+    },
+    {
+      "slot": 24,
+      "path": "/agartha/reason-to-pause-02.webp",
+      "alt": "The season’s first harvest and fresh fruit growing on the land",
+      "width": 1080,
+      "height": 1350,
+      "smallWidth": 640
+    },
+    {
+      "slot": 25,
+      "path": "/agartha/reason-to-pause-03.webp",
+      "alt": "Cows grazing in shade in Agartha’s everyday living story",
+      "width": 1080,
+      "height": 1350,
+      "smallWidth": 640
+    },
+    {
+      "slot": 26,
+      "path": "/agartha/reason-to-pause-04.webp",
+      "alt": "Birdsong and dawn presented through an intimate nature creative",
+      "width": 1080,
+      "height": 1350,
+      "smallWidth": 640
+    },
+    {
+      "slot": 27,
+      "path": "/agartha/reason-to-pause-05.webp",
+      "alt": "People sharing a meal outside during an Agartha gathering",
+      "width": 1080,
+      "height": 1350,
+      "smallWidth": 640
+    },
+    {
+      "slot": 28,
+      "path": "/agartha/reason-to-pause-06.webp",
+      "alt": "An earth home and an invitation to find a pause at Agartha",
+      "width": 1080,
+      "height": 1350,
+      "smallWidth": 640
+    },
+    {
+      "slot": 29,
+      "path": "/agartha/weekend-address-02.webp",
+      "alt": "A nest and birds presented as neighbours in the Agartha nature story",
+      "width": 1080,
+      "height": 1350,
+      "smallWidth": 640
+    },
+    {
+      "slot": 30,
+      "path": "/agartha/weekend-address-03.webp",
+      "alt": "Papaya growing on the land in a creative about living with the seasons",
+      "width": 1080,
+      "height": 1350,
+      "smallWidth": 640
+    },
+    {
+      "slot": 31,
+      "path": "/agartha/weekend-address-04.webp",
+      "alt": "Earth homes and a shaded garden close the story of belonging beyond the weekend",
+      "width": 1080,
+      "height": 1350,
+      "smallWidth": 640
+    },
+    {
+      "slot": 32,
+      "path": "/agartha/closer-to-nature-02.webp",
+      "alt": "The farm plot and custom farmhouse proposition in Agartha’s social carousel",
+      "width": 1080,
+      "height": 1350,
+      "smallWidth": 640
+    },
+    {
+      "slot": 33,
+      "path": "/agartha/closer-to-nature-03.webp",
+      "alt": "Edible landscapes, a pool, clubhouse and outdoor gym presented as one estate experience",
+      "width": 1080,
+      "height": 1350,
+      "smallWidth": 640
+    },
+    {
+      "slot": 34,
+      "path": "/agartha/closer-to-nature-04.webp",
+      "alt": "A mapped route through the forest connects the retreat to a city routine",
+      "width": 1080,
+      "height": 1350,
+      "smallWidth": 640
+    },
+    {
+      "slot": 35,
+      "path": "/agartha/closer-to-nature-05.webp",
+      "alt": "A shaded path and an invitation to walk the Agartha land",
+      "width": 1080,
+      "height": 1350,
+      "smallWidth": 640
+    }
+  ],
+  "singles": {
+    "land-unbuilt": 0
+  },
+  "stories": [
+    {
+      "id": "materials",
+      "name": "Mud. Bamboo. Lime.",
+      "frames": [
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "id": "outdoor-gym",
+      "name": "A routine with room to breathe.",
+      "frames": [
+        8,
+        9,
+        10,
+        11,
+        12
+      ]
+    },
+    {
+      "id": "before-you-choose",
+      "name": "Before you choose a farmhouse plot.",
+      "frames": [
+        13,
+        14,
+        15,
+        16,
+        17
+      ]
+    },
+    {
+      "id": "earth-intelligence",
+      "name": "The intelligence of mud houses.",
+      "frames": [
+        18,
+        19,
+        20,
+        21,
+        22
+      ]
+    },
+    {
+      "id": "reason-to-pause",
+      "name": "A reason to pause.",
+      "frames": [
+        23,
+        24,
+        25,
+        26,
+        27,
+        28
+      ]
+    },
+    {
+      "id": "weekend-address",
+      "name": "A home beyond the weekend.",
+      "frames": [
+        1,
+        29,
+        30,
+        31
+      ]
+    },
+    {
+      "id": "closer-to-nature",
+      "name": "Closer to nature.",
+      "frames": [
+        2,
+        32,
+        33,
+        34,
+        35
+      ]
+    }
+  ],
+  "films": [
+    {
+      "id": "a-reason-to-slow-down",
+      "name": "A reason to slow down.",
+      "width": 900,
+      "height": 1600,
+      "poster": "a-reason-to-slow-down-cover-02.webp",
+      "posterWidth": 360,
+      "posterHeight": 640,
+      "duration": "0:29",
+      "seconds": 29.866667,
+      "alt": "Agartha’s published architectural reel cover with a centred brand mark"
+    },
+    {
+      "id": "room-to-breathe",
+      "name": "Room to breathe.",
+      "width": 900,
+      "height": 1600,
+      "poster": "room-to-breathe-cover-02.webp",
+      "posterWidth": 360,
+      "posterHeight": 640,
+      "duration": "0:30",
+      "seconds": 30.037333,
+      "alt": "A bird among green leaves on Agartha’s published nature reel cover"
+    },
+    {
+      "id": "a-sense-of-scale",
+      "name": "A sense of scale.",
+      "width": 900,
+      "height": 1600,
+      "poster": "a-sense-of-scale-cover-02.webp",
+      "posterWidth": 360,
+      "posterHeight": 640,
+      "duration": "0:54",
+      "seconds": 54.08,
+      "alt": "Agartha’s landscape and pavilion on its published aerial reel cover"
+    },
+    {
+      "id": "making-with-nature",
+      "name": "Making with nature.",
+      "width": 900,
+      "height": 1600,
+      "poster": "making-with-nature-cover-02.webp",
+      "posterWidth": 900,
+      "posterHeight": 1600,
+      "duration": "0:58",
+      "seconds": 58.825442,
+      "alt": "Botanical prints on fabric with the original Agartha mark at the close of the workshop film"
+    },
+    {
+      "id": "curiosity-outside",
+      "name": "Curiosity, outside.",
+      "width": 900,
+      "height": 1600,
+      "poster": "curiosity-outside-cover-02.webp",
+      "posterWidth": 1080,
+      "posterHeight": 1920,
+      "duration": "0:37",
+      "seconds": 37.077333,
+      "alt": "A child observing flowers on the supplied Agartha workshop cover"
+    },
+    {
+      "id": "an-invitation-to-the-land",
+      "name": "An invitation to the land.",
+      "width": 900,
+      "height": 1600,
+      "poster": "an-invitation-to-the-land-cover-02.webp",
+      "posterWidth": 360,
+      "posterHeight": 640,
+      "duration": "0:46",
+      "seconds": 46.69665,
+      "alt": "A green approach through Agartha on its published invitation reel cover"
+    }
+  ]
+}

@@ -31,7 +31,8 @@ export default function CaseEditBar({ slug, record, gallery }) {
     media.current = gallery.map(image => ({
       path: image.path || image.src,
       alt: image.alt || '',
-      caption: image.caption || ''
+      caption: image.caption || '',
+      ...(Number.isInteger(image.slot) ? { slot: image.slot } : {})
     }));
   }, [record?.id, slug]);
 
