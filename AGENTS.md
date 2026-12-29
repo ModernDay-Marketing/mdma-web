@@ -691,6 +691,8 @@ The artwork rails support native scrolling, swipe, keyboard navigation and visib
 
 Local review copies must include the complete `public/social-battery` directory for both linked exhibitions. A preview containing only the new `social` and `logo` directories breaks the existing Design labels, campaign artwork and films. Verify actual image and video responses on both routes before returning a review link. A successful application build alone does not verify those assets.
 
+The approved release is live at `https://moderndaymarketingagency.com/work/social-battery-social` and the equivalent Vercel route. Publication includes the reviewed homepage, About hierarchy and shared inline Back navigation. The production release retains the existing exhibition files, private pricing and client review routing. Live navigation, artwork loading, the nine film controls and the removal of both running low variants were verified. The application source is recorded in commit `4c43be249d0ac59c7db27f9c3d6b54b39771ba68`; production deployment `dpl_9zpCBhyPjNWMCkyANPJ1BFU1ATN9` is ready.
+
 ## 8. Services architecture
 
 ### 8.1 Overview routes
