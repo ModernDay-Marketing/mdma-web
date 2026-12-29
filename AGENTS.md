@@ -637,6 +637,8 @@ Dharma approved publication into Digital on 29 December 2026. The public address
 
 Use the `dcr-` selector prefix within `.decorama-case`; the earlier `dc-` prefix belongs to Design Commune. On this exhibition, allow the body and root to use horizontal clipping without creating a nested scroll container so the shared navigation stays sticky. On mobile, keep the practice switch within the Back row, clear of headings and artwork. Desktop and mobile checks passed at 1920 by 1080, 1440 by 900, 1024 by 768 and 390 by 844. Both full film durations and the original audio payloads were verified after web optimisation.
 
+Decorama is published on the canonical domain and the equivalent Vercel route. The release preserves the previous homepage HTML and existing exhibition files, adds the two work index entrances and sitemap entry, and serves all fifty four selected media assets locally. Live media responses and film range playback were verified. The primary source commit is `ec6c6b3ae8122b6efb898bba72b0f39cc8b9f71e`. The secondary Sites publication also succeeded, from source commit `1977ff632242e590ff2614cf9c550e96375bbef0`, while retaining its existing homepage and access settings.
+
 ## 8. Services architecture
 
 ### 8.1 Overview routes
