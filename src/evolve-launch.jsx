@@ -151,7 +151,7 @@ export default function EvolveLaunch({ Header, Seo, PageFooter }) {
     <Header />
     <main className="evolve-case">
       <section className="evolve-opening" aria-labelledby="evolve-title">
-        <div className="evolve-opening-copy"><p className="evolve-project-name">Evolve by Dsquare<span>Premium real estate launch</span></p><h1 id="evolve-title">Land with a larger story.</h1><p className="evolve-opening-intro">We launched Evolve with a connected story of place, possibility and the people behind it.</p><a className="evolve-link" href="#evolve-detail">Explore the launch</a><div className="evolve-opening-credit"><span>Modern Day / Digital</span><span>Launch strategy and social content</span></div></div>
+        <div className="evolve-opening-copy"><p className="evolve-project-name">Evolve by Dsquare<span>Premium real estate launch</span></p><h1 id="evolve-title">Land with a larger story.</h1><p className="evolve-opening-intro">We launched Evolve with a connected story of place, possibility and the people behind it.</p><a className="evolve-link" href="#evolve-detail">Explore the launch</a><div className="evolve-opening-credit"><span>Modern Day / Digital</span><span>Social media content</span></div></div>
         <button type="button" className="evolve-opening-art evolve-artwork-button" onClick={() => openFrame('post-09-01')} aria-label="View the A longer view launch creative"><Artwork frame={launchPosts[8].frames[0]} eager sizes="(max-width: 620px) calc(100vw - 44px), (max-width: 900px) 47vw, 43vw" /></button>
       </section>
 
@@ -179,7 +179,7 @@ export default function EvolveLaunch({ Header, Seo, PageFooter }) {
         <div className="evolve-triptych"><LaunchPost number={1} openFrame={openFrame} /><LaunchPost number={2} openFrame={openFrame} /><LaunchPost number={3} openFrame={openFrame} /></div>
       </section>
 
-      <section className="evolve-scope evolve-section"><div><h2>One place. A connected launch.</h2><button type="button" className="evolve-link" onClick={() => openFrame(launchFrames[0].id)}>View the complete launch <span className="evolve-archive-count">13 posts / 36 frames</span></button></div><ul aria-label="Modern Day’s scope"><li>Launch strategy</li><li>Creative direction</li><li>Social content</li><li>Carousel design</li></ul></section>
+      <section className="evolve-scope evolve-section"><div><h2>One place. A connected launch.</h2><button type="button" className="evolve-link" onClick={() => openFrame(launchFrames[0].id)}>View the complete launch <span className="evolve-archive-count">13 posts / 36 frames</span></button></div><ul aria-label="Modern Day’s scope"><li>Social media content</li></ul></section>
 
       <section className="evolve-close evolve-section"><h2>Make your entrance count.</h2><div><a className="evolve-link" href="/contact">Start a conversation</a><a className="evolve-link" href="/work/digital">More Digital work</a></div></section>
       <LaunchViewer selected={selected} onSelect={setSelected} onClose={() => setSelected(null)} />
